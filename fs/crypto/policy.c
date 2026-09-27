@@ -13,6 +13,9 @@
 #include <linux/string.h>
 #include <linux/mount.h>
 #include "fscrypt_private.h"
+#ifdef CONFIG_FS_CRYPTO_SEC_EXTENSION
+#include "crypto_sec.h"
+#endif
 
 /*
  * check whether an encryption policy is consistent with an encryption context
@@ -30,10 +33,21 @@ static bool is_encryption_context_consistent_with_policy(
 		 policy->filenames_encryption_mode);
 }
 
+static inline int set_nonce(char *nonce)
+{
+#ifdef CONFIG_FS_CRYPTO_SEC_EXTENSION
+	return fscrypt_sec_set_key_aes(nonce);
+#else
+	get_random_bytes(nonce, FS_KEY_DERIVATION_NONCE_SIZE);
+	return 0;
+#endif /* CONFIG FS_CRYPTO_SEC_EXTENSION */
+}
+
 static int create_encryption_context_from_policy(struct inode *inode,
 				const struct fscrypt_policy *policy)
 {
 	struct fscrypt_context ctx;
+	int res;
 
 	ctx.format = FS_ENCRYPTION_CONTEXT_FORMAT_V1;
 	memcpy(ctx.master_key_descriptor, policy->master_key_descriptor,
@@ -50,9 +64,22 @@ static int create_encryption_context_from_policy(struct inode *inode,
 	ctx.filenames_encryption_mode = policy->filenames_encryption_mode;
 	ctx.flags = policy->flags;
 	BUILD_BUG_ON(sizeof(ctx.nonce) != FS_KEY_DERIVATION_NONCE_SIZE);
-	get_random_bytes(ctx.nonce, FS_KEY_DERIVATION_NONCE_SIZE);
+	res = set_nonce(ctx.nonce);
+	if (res) {
+		printk(KERN_ERR
+			"%s: Failed to set nonce (err:%d)\n", __func__, res);
+		return res;
+	}
 
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	BUILD_BUG_ON((sizeof(ctx) - sizeof(ctx.knox_flags))
+			!= offsetof(struct fscrypt_context, knox_flags));
+	ctx.knox_flags = 0;
+	return inode->i_sb->s_cop->set_context(
+			inode, &ctx, offsetof(struct fscrypt_context, knox_flags), NULL);
+#else
 	return inode->i_sb->s_cop->set_context(inode, &ctx, sizeof(ctx), NULL);
+#endif
 }
 
 int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg)
@@ -62,14 +89,23 @@ int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg)
 	int ret;
 	struct fscrypt_context ctx;
 
-	if (copy_from_user(&policy, arg, sizeof(policy)))
+	if (copy_from_user(&policy, arg, sizeof(policy))) {
+		printk(KERN_ERR
+			"fscrypt_ioctl_set_policy copy_from_user failed\n");
 		return -EFAULT;
+	}
 
-	if (!inode_owner_or_capable(inode))
+	if (!inode_owner_or_capable(inode)) {
+		printk(KERN_ERR
+			"fscrypt_ioctl_set_policy inode_owner_or_capable failed\n");
 		return -EACCES;
+	}
 
-	if (policy.version != 0)
+	if (policy.version != 0) {
+		printk(KERN_ERR
+			"fscrypt_ioctl_set_policy policy.version != 0\n");
 		return -EINVAL;
+	}
 
 	ret = mnt_want_write_file(filp);
 	if (ret)
@@ -78,6 +114,12 @@ int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg)
 	inode_lock(inode);
 
 	ret = inode->i_sb->s_cop->get_context(inode, &ctx, sizeof(ctx));
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	if (ret == offsetof(struct fscrypt_context, knox_flags)) {
+		ctx.knox_flags = 0;
+		ret = sizeof(ctx);
+	}
+#endif
 	if (ret == -ENODATA) {
 		if (!S_ISDIR(inode->i_mode))
 			ret = -ENOTDIR;
@@ -99,6 +141,8 @@ int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg)
 	inode_unlock(inode);
 
 	mnt_drop_write_file(filp);
+	pr_info("fscrypt_ioctl_set_policy : %s(%d)\n",
+			(filp ?(char *)filp->f_path.dentry->d_name.name : (char *)"Unknown"), ret);
 	return ret;
 }
 EXPORT_SYMBOL(fscrypt_ioctl_set_policy);
@@ -110,10 +154,16 @@ int fscrypt_ioctl_get_policy(struct file *filp, void __user *arg)
 	struct fscrypt_policy policy;
 	int res;
 
-	if (!inode->i_sb->s_cop->is_encrypted(inode))
+	if (!IS_ENCRYPTED(inode))
 		return -ENODATA;
 
 	res = inode->i_sb->s_cop->get_context(inode, &ctx, sizeof(ctx));
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	if (res == offsetof(struct fscrypt_context, knox_flags)) {
+		ctx.knox_flags = 0;
+		res = sizeof(ctx);
+	}
+#endif
 	if (res < 0 && res != -ERANGE)
 		return res;
 	if (res != sizeof(ctx))
@@ -167,11 +217,11 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
 		return 1;
 
 	/* No restrictions if the parent directory is unencrypted */
-	if (!cops->is_encrypted(parent))
+	if (!IS_ENCRYPTED(parent))
 		return 1;
 
 	/* Encrypted directories must not contain unencrypted files */
-	if (!cops->is_encrypted(child))
+	if (!IS_ENCRYPTED(child))
 		return 0;
 
 	/*
@@ -208,10 +258,22 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
 	}
 
 	res = cops->get_context(parent, &parent_ctx, sizeof(parent_ctx));
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	if (res == offsetof(struct fscrypt_context, knox_flags)) {
+		parent_ctx.knox_flags = 0;
+		res = sizeof(parent_ctx);
+	}
+#endif
 	if (res != sizeof(parent_ctx))
 		return 0;
 
 	res = cops->get_context(child, &child_ctx, sizeof(child_ctx));
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	if (res == offsetof(struct fscrypt_context, knox_flags)) {
+		child_ctx.knox_flags = 0;
+		res = sizeof(child_ctx);
+	}
+#endif
 	if (res != sizeof(child_ctx))
 		return 0;
 
@@ -256,10 +318,47 @@ int fscrypt_inherit_context(struct inode *parent, struct inode *child,
 	ctx.flags = ci->ci_flags;
 	memcpy(ctx.master_key_descriptor, ci->ci_master_key,
 	       FS_KEY_DESCRIPTOR_SIZE);
-	get_random_bytes(ctx.nonce, FS_KEY_DERIVATION_NONCE_SIZE);
+	res = set_nonce(ctx.nonce);
+	if (res) {
+		printk(KERN_ERR
+			"%s: Failed to set nonce (err:%d)\n", __func__, res);
+		return res;
+	}
 	BUILD_BUG_ON(sizeof(ctx) != FSCRYPT_SET_CONTEXT_MAX_SIZE);
+
+#if defined(CONFIG_DDAR) || defined(CONFIG_FSCRYPT_SDP)
+	ctx.knox_flags = 0;
+#endif
+
+#ifdef CONFIG_DDAR
+	res = dd_test_and_inherit_context(&ctx, parent, child, ci, fs_data);
+	if (res) {
+		dd_error("failed to inherit dd policy\n");
+		return res;
+	}
+#endif
+
+#ifdef CONFIG_FSCRYPT_SDP
+	res = fscrypt_sdp_inherit_context(parent, child, &ctx, fs_data);
+	if (res) {
+		printk_once(KERN_WARNING
+				"%s: Failed to set sensitive ongoing flag (err:%d)\n", __func__, res);
+		return res;
+	}
+#endif
+
+#if defined(CONFIG_FSCRYPT_SDP) || defined(CONFIG_DDAR)
+	if (ctx.knox_flags != 0) {
+		res = parent->i_sb->s_cop->set_context(child, &ctx,
+				sizeof(ctx), fs_data);
+	} else {
+		res = parent->i_sb->s_cop->set_context(child, &ctx,
+				offsetof(struct fscrypt_context, knox_flags), fs_data);
+	}
+#else
 	res = parent->i_sb->s_cop->set_context(child, &ctx,
 						sizeof(ctx), fs_data);
+#endif
 	if (res)
 		return res;
 	return preload ? fscrypt_get_encryption_info(child): 0;
