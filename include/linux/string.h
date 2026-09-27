@@ -30,6 +30,13 @@ size_t strlcpy(char *, const char *, size_t);
 #ifndef __HAVE_ARCH_STRSCPY
 ssize_t strscpy(char *, const char *, size_t);
 #endif
+static inline ssize_t strscpy_pad(char *dest, const char *src, size_t count)
+{
+	ssize_t res = strscpy(dest, src, count);
+	if (res >= 0 && res < count)
+		memset(dest + res, 0, count - res);
+	return res;
+}
 #ifndef __HAVE_ARCH_STRCAT
 extern char * strcat(char *, const char *);
 #endif
