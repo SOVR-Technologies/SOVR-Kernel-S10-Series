@@ -408,24 +408,8 @@ static void fvmap_copy_from_sram(void __iomem *map_base, void __iomem *sram_base
 	size = cmucal_get_list_size(ACPM_VCLK_TYPE);
 
 	for (i = 0; i < size; i++) {
-		/* load fvmap info */
-		fvmap_header[i].dvfs_type = header[i].dvfs_type;
-		fvmap_header[i].num_of_lv = header[i].num_of_lv;
-		fvmap_header[i].num_of_members = header[i].num_of_members;
-		fvmap_header[i].num_of_pll = header[i].num_of_pll;
-		fvmap_header[i].num_of_mux = header[i].num_of_mux;
-		fvmap_header[i].num_of_div = header[i].num_of_div;
-		fvmap_header[i].gearratio = header[i].gearratio;
-		fvmap_header[i].init_lv = header[i].init_lv;
-		fvmap_header[i].num_of_gate = header[i].num_of_gate;
-		fvmap_header[i].reserved[0] = header[i].reserved[0];
-		fvmap_header[i].reserved[1] = header[i].reserved[1];
-		fvmap_header[i].block_addr[0] = header[i].block_addr[0];
-		fvmap_header[i].block_addr[1] = header[i].block_addr[1];
-		fvmap_header[i].block_addr[2] = header[i].block_addr[2];
-		fvmap_header[i].o_members = header[i].o_members;
-		fvmap_header[i].o_ratevolt = header[i].o_ratevolt;
-		fvmap_header[i].o_tables = header[i].o_tables;
+		/* load fvmap info safely from MMIO */
+		memcpy_fromio(&fvmap_header[i], &header[i], sizeof(struct fvmap_header));
 
 		vclk = cmucal_get_node(ACPM_VCLK_TYPE | i);
 		if (vclk == NULL)
@@ -438,22 +422,23 @@ static void fvmap_copy_from_sram(void __iomem *map_base, void __iomem *sram_base
 		old = sram_base + fvmap_header[i].o_ratevolt;
 		new = map_base + fvmap_header[i].o_ratevolt;
 
-		check_percent_margin(old, fvmap_header[i].num_of_lv);
 
 		margin = init_margin_table[vclk->margin_id];
 		if (margin)
 			cal_dfs_set_volt_margin(i | ACPM_VCLK_TYPE, margin);
 
 		for (j = 0; j < fvmap_header[i].num_of_members; j++) {
+			unsigned short clk_val;
 			clks = sram_base + fvmap_header[i].o_members;
+			clk_val = readw_relaxed(&clks->addr[j]);
 
 			if (j < fvmap_header[i].num_of_pll) {
-				plls = sram_base + clks->addr[j];
-				member_addr = plls->addr - 0x90000000;
+				plls = sram_base + clk_val;
+				member_addr = readl_relaxed(&plls->addr) - 0x90000000;
 			} else {
 
-				member_addr = (clks->addr[j] & ~0x3) & 0xffff;
-				blk_idx = clks->addr[j] & 0x3;
+				member_addr = (clk_val & ~0x3) & 0xffff;
+				blk_idx = clk_val & 0x3;
 
 				if (blk_idx < BLOCK_ADDR_SIZE)
 					member_addr |= ((fvmap_header[i].block_addr[blk_idx]) << 16) - 0x90000000;
@@ -471,19 +456,21 @@ static void fvmap_copy_from_sram(void __iomem *map_base, void __iomem *sram_base
 		}
 
 		for (j = 0; j < fvmap_header[i].num_of_lv; j++) {
-			new->table[j].rate = old->table[j].rate;
-			new->table[j].volt = old->table[j].volt;
+			new->table[j].rate = readl_relaxed(&old->table[j].rate);
+			new->table[j].volt = readl_relaxed(&old->table[j].volt);
 			pr_info("  lv : [%7d], volt = %d uV (%d %%) \n",
 				new->table[j].rate, new->table[j].volt,
 				volt_offset_percent);
 		}
+
+		check_percent_margin(new, fvmap_header[i].num_of_lv);
 
 		old_param = sram_base + fvmap_header[i].o_tables;
 		new_param = map_base + fvmap_header[i].o_tables;
 		for (j = 0; j < fvmap_header[i].num_of_lv; j++) {
 			for (k = 0; k < fvmap_header[i].num_of_members; k++) {
 				param_idx = fvmap_header[i].num_of_members * j + k;
-				new_param->val[param_idx] = old_param->val[param_idx];
+				new_param->val[param_idx] = readb_relaxed(&old_param->val[param_idx]);
 				if (vclk->lut[j].params[k] != new_param->val[param_idx]) {
 					vclk->lut[j].params[k] = new_param->val[param_idx];
 					pr_info("Mis-match %s[%d][%d] : %d %d\n",
