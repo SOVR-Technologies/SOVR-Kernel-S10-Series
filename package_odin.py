@@ -9,7 +9,7 @@ STOCK_BOOT = os.path.join(KERNEL_DIR, "stock_boot/boot.img")
 NEW_IMAGE = os.path.join(KERNEL_DIR, "arch/arm64/boot/Image")
 WORK_DIR = os.path.join(KERNEL_DIR, "out/odin_build")
 OUT_WINDOWS_DIR = "/mnt/d/Kernels/SOVR S10/out"
-TAR_NAME = "SOVR-Kernel-v1.0-beyond2lte.tar"
+TAR_NAME = "SOVR-Kernel-v1.1-beyond2lte.tar"
 
 def main():
     print("=== Empaquetando SOVR Kernel para Odin (.tar) ===")

@@ -18,7 +18,12 @@
 void __iomem *fvmap_base;
 void __iomem *sram_fvmap_base;
 
-static int init_margin_table[MAX_MARGIN_ID];
+static int init_margin_table[MAX_MARGIN_ID] = {
+	[MARGIN_BIG] = -25000,
+	[MARGIN_MID] = -25000,
+	[MARGIN_LIT] = -12500,
+	[MARGIN_G3D] = -25000,
+};
 static int volt_offset_percent = 0;
 static int percent_margin_table[MAX_MARGIN_ID];
 

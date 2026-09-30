@@ -60,6 +60,9 @@ static int vclk_table_dump(struct seq_file *s, void *p)
 	struct cmucal_clk *clk;
 	int i, j;
 
+	if (!vclk || !vclk->list)
+		return 0;
+
 	seq_puts(s, "-----------------------------------------------------\n");
 	seq_printf(s, "%s <%x> rate = %lu \n",
 		   vclk->name, vclk->id, vclk_recalc_rate(vclk->id));
