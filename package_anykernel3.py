@@ -76,7 +76,7 @@ if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
 fi;
 
 ui_print "  • Inyectando SOVR Kernel Image...";
-write_boot;
+flash_boot;
 
 ui_print "  • Instalación completada con éxito.";
 ## end boot install
