@@ -54,7 +54,7 @@ supported.patchlevels=
 # shell variables
 block=/dev/block/by-name/boot;
 is_slot_device=0;
-ramdisk_compression=auto;
+ramdisk_compression=none;
 
 ## AnyKernel methods (DO NOT CHANGE)
 . tools/ak3-core.sh;
@@ -65,7 +65,7 @@ $bin/busybox fstrim -v /data 2>/dev/null;
 
 ## Boot install
 ui_print "  • Desempaquetando boot.img existente...";
-dump_boot;
+split_boot;
 
 # Hardware & fstab suffix fixes for One UI 5/6 and modern Android init
 patch_cmdline "androidboot.fstab_suffix" "androidboot.fstab_suffix=exynos9820";
