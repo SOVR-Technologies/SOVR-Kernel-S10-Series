@@ -6346,15 +6346,17 @@ static int max86915_trim_check(void)
 }
 
 /* ==================== SOVR HRM Notification LED Driver ==================== */
-static u8 hrm_noti_green_val = 0;
 static u8 hrm_noti_red_val = 0;
+static u8 hrm_noti_green_val = 0;
+static u8 hrm_noti_blue_val = 0;
 
 static int hrm_noti_led_update(void)
 {
 	struct max86915_device_data *data = max86915_data;
 	int err = 0;
-	u8 slot1 = 0, slot2 = 0;
-	u8 green_curr, red_curr;
+	u8 slot[4] = {0, 0, 0, 0};
+	int num_slots = 0;
+	u8 red_curr, green_curr, blue_curr;
 
 	if (!data)
 		return -ENODEV;
@@ -6368,8 +6370,8 @@ static int hrm_noti_led_update(void)
 		return 0;
 	}
 
-	if (hrm_noti_green_val == 0 && hrm_noti_red_val == 0) {
-		/* Both LEDs off -> return to low-power idle */
+	if (hrm_noti_red_val == 0 && hrm_noti_green_val == 0 && hrm_noti_blue_val == 0) {
+		/* All LEDs off -> return to low-power idle */
 		if (data->enabled_mode == MODE_SDK_IR) {
 			max86915_disable(data, MODE_NONE);
 			max86915_led_power_ctrl(data, PWR_OFF);
@@ -6398,45 +6400,40 @@ static int hrm_noti_led_update(void)
 		data->enabled_mode = MODE_SDK_IR;
 	}
 
-	/* Safe current scaling: 0..255 mapped to 0..0x30 (~15mA max) to protect the diode */
-	green_curr = (hrm_noti_green_val * 0x30) / 255;
-	red_curr = (hrm_noti_red_val * 0x30) / 255;
+	/* Safe analog current scaling for balanced RGB output */
+	red_curr = (u8)((hrm_noti_red_val * 0x55) / 255);
+	green_curr = (u8)((hrm_noti_green_val * 0x40) / 255);
+	blue_curr = (u8)((hrm_noti_blue_val * 0x50) / 255);
 
-	/* Setup LED slots */
-	if (green_curr > 0 && red_curr > 0) {
-		slot1 = GREEN_LED_CH; /* 3 */
-		slot2 = RED_LED_CH;   /* 2 */
-	} else if (green_curr > 0) {
-		slot1 = GREEN_LED_CH; /* 3 */
-		slot2 = 0;
-	} else if (red_curr > 0) {
-		slot1 = RED_LED_CH;   /* 2 */
-		slot2 = 0;
-	}
+	/* Assign active channels to slots for multi-LED mixing */
+	if (red_curr > 0)
+		slot[num_slots++] = RED_LED_CH;   /* 2 */
+	if (green_curr > 0)
+		slot[num_slots++] = GREEN_LED_CH; /* 3 */
+	if (blue_curr > 0)
+		slot[num_slots++] = BLUE_LED_CH;  /* 4 */
+
+	/* Mode config 2: 400Hz sample rate, 400us pulse width */
+	max86915_write_reg(data, MAX86915_MODE_CONFIGURATION_2, 0x44);
+	max86915_write_reg(data, MAX86915_LED_RANGE, 0x00);
 
 	/* Disable interrupts for LED notification mode */
 	max86915_write_reg(data, MAX86915_INTERRUPT_ENABLE, 0);
 
-	/* Set LED currents */
-	max86915_write_reg(data, MAX86915_LED3_PA, green_curr);
+	/* Set analog LED currents */
 	max86915_write_reg(data, MAX86915_LED2_PA, red_curr);
+	max86915_write_reg(data, MAX86915_LED3_PA, green_curr);
+	max86915_write_reg(data, MAX86915_LED4_PA, blue_curr);
 
-	/* Set sequence: slot 1 (bits 0-3), slot 2 (bits 4-7) */
-	max86915_write_reg(data, MAX86915_LED_SEQ_REG_1, (slot2 << 4) | (slot1 & 0x0F));
-	max86915_write_reg(data, MAX86915_LED_SEQ_REG_2, 0);
+	/* Set slot sequence in registers 0x13 and 0x14 */
+	max86915_write_reg(data, MAX86915_LED_SEQ_REG_1, (slot[1] << 4) | (slot[0] & 0x0F));
+	max86915_write_reg(data, MAX86915_LED_SEQ_REG_2, (slot[3] << 4) | (slot[2] & 0x0F));
 
 	/* Multi-LED Mode (0x07) */
 	max86915_write_reg(data, MAX86915_MODE_CONFIGURATION, 0x07);
 
 	mutex_unlock(&data->activelock);
 	return 0;
-}
-
-static int hrm_green_brightness_set_blocking(struct led_classdev *led_cdev,
-					     enum led_brightness value)
-{
-	hrm_noti_green_val = (u8)value;
-	return hrm_noti_led_update();
 }
 
 static int hrm_red_brightness_set_blocking(struct led_classdev *led_cdev,
@@ -6446,16 +6443,36 @@ static int hrm_red_brightness_set_blocking(struct led_classdev *led_cdev,
 	return hrm_noti_led_update();
 }
 
+static int hrm_green_brightness_set_blocking(struct led_classdev *led_cdev,
+					     enum led_brightness value)
+{
+	hrm_noti_green_val = (u8)value;
+	return hrm_noti_led_update();
+}
+
+static int hrm_blue_brightness_set_blocking(struct led_classdev *led_cdev,
+					    enum led_brightness value)
+{
+	hrm_noti_blue_val = (u8)value;
+	return hrm_noti_led_update();
+}
+
+static struct led_classdev hrm_led_red = {
+	.name = "hrm_red",
+	.max_brightness = 255,
+	.brightness_set_blocking = hrm_red_brightness_set_blocking,
+};
+
 static struct led_classdev hrm_led_green = {
 	.name = "hrm_green",
 	.max_brightness = 255,
 	.brightness_set_blocking = hrm_green_brightness_set_blocking,
 };
 
-static struct led_classdev hrm_led_red = {
-	.name = "hrm_red",
+static struct led_classdev hrm_led_blue = {
+	.name = "hrm_blue",
 	.max_brightness = 255,
-	.brightness_set_blocking = hrm_red_brightness_set_blocking,
+	.brightness_set_blocking = hrm_blue_brightness_set_blocking,
 };
 /* ========================================================================= */
 
@@ -6631,8 +6648,9 @@ int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 		}
 	}
 	HRM_dbg("%s - success\n", __func__);
-	led_classdev_register(data->dev, &hrm_led_green);
 	led_classdev_register(data->dev, &hrm_led_red);
+	led_classdev_register(data->dev, &hrm_led_green);
+	led_classdev_register(data->dev, &hrm_led_blue);
 	goto done;
 
 dev_set_drvdata_failed:
@@ -6693,8 +6711,9 @@ int max86915_remove(struct i2c_client *client)
 	struct max86915_device_data *data = i2c_get_clientdata(client);
 
 	HRM_dbg("%s - start\n", __func__);
-	led_classdev_unregister(&hrm_led_green);
 	led_classdev_unregister(&hrm_led_red);
+	led_classdev_unregister(&hrm_led_green);
+	led_classdev_unregister(&hrm_led_blue);
 	max86915_power_ctrl(data, PWR_OFF);
 
 	sensors_unregister(data->dev, max86915_sensor_attrs);
