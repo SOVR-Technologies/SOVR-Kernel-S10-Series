@@ -19,3 +19,4 @@
 #
 
 mali_kbase-y += thirdparty/mali_kbase_mmap.o
+ccflags-y += -I$(srctree)/drivers/gpu/arm/bv_r32p1
