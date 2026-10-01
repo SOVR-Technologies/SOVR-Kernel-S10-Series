@@ -6474,7 +6474,107 @@ static struct led_classdev hrm_led_blue = {
 	.max_brightness = 255,
 	.brightness_set_blocking = hrm_blue_brightness_set_blocking,
 };
+
 /* ========================================================================= */
+/* SOVR Kernel - Boot POST LED Signature Animation                          */
+/* Pattern:                                                                 */
+/*  1. Fade-in Red   (0 -> 25% in 62.5ms)                                   */
+/*  2. Fade-in Green (0 -> 25% in 62.5ms) -> Amber                          */
+/*  3. Fade-in Blue  (0 -> 25% in 62.5ms) -> White                          */
+/*  4. Fade-out Red  (25% -> 0 in 62.5ms) -> Cyan                           */
+/*  5. Fade-out Green(25% -> 0 in 62.5ms) -> Blue                           */
+/*  6. Fade-out Blue (25% -> 0 in 62.5ms) -> Dark                           */
+/*  7. 250ms silence pause                                                  */
+/*  8. Double flash at 50% (31.25ms ON, 62.5ms OFF, 31.25ms ON)            */
+/* ========================================================================= */
+static void max86915_boot_anim_work_func(struct work_struct *work)
+{
+	int val;
+
+	/* 1. Fade-in Red (0 -> 64 in 62.5ms) */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_red_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_red_val = 64;
+	hrm_noti_led_update();
+
+	/* 2. Fade-in Green (0 -> 64 in 62.5ms) -> Amber */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_green_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_green_val = 64;
+	hrm_noti_led_update();
+
+	/* 3. Fade-in Blue (0 -> 64 in 62.5ms) -> White */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_blue_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_blue_val = 64;
+	hrm_noti_led_update();
+
+	/* 4. Fade-out Red (64 -> 0 in 62.5ms) -> Cyan */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_red_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_red_val = 0;
+	hrm_noti_led_update();
+
+	/* 5. Fade-out Green (64 -> 0 in 62.5ms) -> Blue */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_green_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_green_val = 0;
+	hrm_noti_led_update();
+
+	/* 6. Fade-out Blue (64 -> 0 in 62.5ms) -> Darkness */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_blue_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+
+	/* 7. 250ms silence pause */
+	msleep(250);
+
+	/* 8. Double flash at 50% (128) of 31.25ms */
+	hrm_noti_red_val = 128;
+	hrm_noti_green_val = 128;
+	hrm_noti_blue_val = 128;
+	hrm_noti_led_update();
+	usleep_range(31000, 32000);
+
+	hrm_noti_red_val = 0;
+	hrm_noti_green_val = 0;
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+	usleep_range(62000, 63000);
+
+	hrm_noti_red_val = 128;
+	hrm_noti_green_val = 128;
+	hrm_noti_blue_val = 128;
+	hrm_noti_led_update();
+	usleep_range(31000, 32000);
+
+	hrm_noti_red_val = 0;
+	hrm_noti_green_val = 0;
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+
+	pr_info("[SOVR] Rear LED boot POST sequence complete\n");
+}
+
 
 int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 {
@@ -6651,6 +6751,8 @@ int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 	led_classdev_register(data->dev, &hrm_led_red);
 	led_classdev_register(data->dev, &hrm_led_green);
 	led_classdev_register(data->dev, &hrm_led_blue);
+	INIT_DELAYED_WORK(&data->boot_anim_work, max86915_boot_anim_work_func);
+	schedule_delayed_work(&data->boot_anim_work, msecs_to_jiffies(1500));
 	goto done;
 
 dev_set_drvdata_failed:
@@ -6711,6 +6813,7 @@ int max86915_remove(struct i2c_client *client)
 	struct max86915_device_data *data = i2c_get_clientdata(client);
 
 	HRM_dbg("%s - start\n", __func__);
+	cancel_delayed_work_sync(&data->boot_anim_work);
 	led_classdev_unregister(&hrm_led_red);
 	led_classdev_unregister(&hrm_led_green);
 	led_classdev_unregister(&hrm_led_blue);

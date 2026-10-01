@@ -8,7 +8,7 @@ import glob
 KERNEL_DIR = "/home/rui/kernel_s10"
 AK3_DIR = os.path.join(KERNEL_DIR, "anykernel3")
 IMAGE_SRC = os.path.join(KERNEL_DIR, "arch/arm64/boot/Image")
-ZIP_OUT_NAME = "SOVR-Kernel-v1.2-beyond2lte.zip"
+ZIP_OUT_NAME = "SOVR-Kernel-v1.3-beyond2lte.zip"
 OUT_WINDOWS_DIR = "/mnt/d/Kernels/SOVR S10/out"
 
 BANNER_TEXT = """==========================================
@@ -31,7 +31,7 @@ ANYKERNEL_SH = """# AnyKernel3 Ramdisk Mod Script
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=SOVR Kernel v1.2 - Galaxy S10+
+kernel.string=SOVR Kernel v1.3 - Galaxy S10+
 do.devicecheck=0
 do.modules=0
 do.systemless=1
@@ -77,6 +77,13 @@ fi;
 
 ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;
+
+if [ -d "/data/adb/modules" ]; then
+    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
+    mkdir -p /data/adb/modules/sovr_led;
+    cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
+    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
+fi;
 
 ui_print "  • Instalación completada con éxito.";
 ## end boot install

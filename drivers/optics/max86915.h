@@ -565,6 +565,7 @@ struct max86915_device_data {
 	int prev_agc_current[MAX_LED_NUM];
 	s32 remove_cnt[MAX_LED_NUM];
 	s32 prev_agc_average[MAX_LED_NUM];
+	struct delayed_work boot_anim_work;
 };
 
 static int max86915_eol_set_mode(struct max86915_device_data *data, int onoff);
