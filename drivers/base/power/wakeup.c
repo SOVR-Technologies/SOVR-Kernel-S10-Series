@@ -587,11 +587,45 @@ static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
  *
  * It is safe to call this function from interrupt context.
  */
+/* SOVR Wakelock Blocker */
+char sovr_blocked_wakelocks[1024] = "wlan_wake;ssp_wake_lock;qbt2000_wakelock;";
+EXPORT_SYMBOL_GPL(sovr_blocked_wakelocks);
+DEFINE_SPINLOCK(sovr_wakelock_lock);
+EXPORT_SYMBOL_GPL(sovr_wakelock_lock);
+
+bool is_wakelock_blocked(const char *name)
+{
+	char *match;
+	unsigned long flags;
+	size_t len;
+
+	if (!name || !*name)
+		return false;
+
+	len = strlen(name);
+	spin_lock_irqsave(&sovr_wakelock_lock, flags);
+	match = strstr(sovr_blocked_wakelocks, name);
+	while (match) {
+		if ((match == sovr_blocked_wakelocks || *(match - 1) == ';') &&
+		    (*(match + len) == ';' || *(match + len) == '\0' || *(match + len) == '\n')) {
+			spin_unlock_irqrestore(&sovr_wakelock_lock, flags);
+			return true;
+		}
+		match = strstr(match + 1, name);
+	}
+	spin_unlock_irqrestore(&sovr_wakelock_lock, flags);
+	return false;
+}
+EXPORT_SYMBOL_GPL(is_wakelock_blocked);
+
 void __pm_stay_awake(struct wakeup_source *ws)
 {
 	unsigned long flags;
 
 	if (!ws)
+		return;
+
+	if (is_wakelock_blocked(ws->name))
 		return;
 
 	spin_lock_irqsave(&ws->lock, flags);
@@ -853,6 +887,9 @@ void pm_wakeup_ws_event(struct wakeup_source *ws, unsigned int msec, bool hard)
 	unsigned long expires;
 
 	if (!ws)
+		return;
+
+	if (is_wakelock_blocked(ws->name))
 		return;
 
 	spin_lock_irqsave(&ws->lock, flags);

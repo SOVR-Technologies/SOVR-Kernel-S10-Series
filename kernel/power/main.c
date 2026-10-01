@@ -748,6 +748,42 @@ power_attr(pm_freeze_timeout);
 
 #endif	/* CONFIG_FREEZER*/
 
+extern char sovr_blocked_wakelocks[1024];
+extern spinlock_t sovr_wakelock_lock;
+
+static ssize_t sovr_wakelocks_show(struct kobject *kobj, struct kobj_attribute *attr,
+				   char *buf)
+{
+	unsigned long flags;
+	ssize_t ret;
+
+	spin_lock_irqsave(&sovr_wakelock_lock, flags);
+	ret = sprintf(buf, "%s\n", sovr_blocked_wakelocks);
+	spin_unlock_irqrestore(&sovr_wakelock_lock, flags);
+
+	return ret;
+}
+
+static ssize_t sovr_wakelocks_store(struct kobject *kobj, struct kobj_attribute *attr,
+				    const char *buf, size_t n)
+{
+	unsigned long flags;
+
+	if (n >= 1024)
+		return -EINVAL;
+
+	spin_lock_irqsave(&sovr_wakelock_lock, flags);
+	strncpy(sovr_blocked_wakelocks, buf, sizeof(sovr_blocked_wakelocks) - 1);
+	sovr_blocked_wakelocks[sizeof(sovr_blocked_wakelocks) - 1] = '\0';
+	if (n > 0 && sovr_blocked_wakelocks[n - 1] == '\n')
+		sovr_blocked_wakelocks[n - 1] = '\0';
+	spin_unlock_irqrestore(&sovr_wakelock_lock, flags);
+
+	return n;
+}
+
+power_attr(sovr_wakelocks);
+
 static struct attribute * g[] = {
 	&state_attr.attr,
 #ifdef CONFIG_PM_TRACE
@@ -777,6 +813,7 @@ static struct attribute * g[] = {
 #ifdef CONFIG_FREEZER
 	&pm_freeze_timeout_attr.attr,
 #endif
+	&sovr_wakelocks_attr.attr,
 	NULL,
 };
 
