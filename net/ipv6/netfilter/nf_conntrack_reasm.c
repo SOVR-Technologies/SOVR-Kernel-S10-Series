@@ -265,14 +265,8 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
 
 	prev = fq->q.fragments_tail;
 	err = inet_frag_queue_insert(&fq->q, skb, offset, end);
-	if (err) {
-		if (err == IPFRAG_DUP) {
-			/* No error for duplicates, pretend they got queued. */
-			kfree_skb(skb);
-			return -EINPROGRESS;
-		}
+	if (err)
 		goto insert_error;
-	}
 
 	if (dev)
 		fq->iif = dev->ifindex;
@@ -299,195 +293,18 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
 		skb->_skb_refdst = 0UL;
 		err = nf_ct_frag6_reasm(fq, skb, prev, dev);
 		skb->_skb_refdst = orefdst;
-
-		/* After queue has assumed skb ownership, only 0 or
-		 * -EINPROGRESS must be returned.
-		 */
-		return err ? -EINPROGRESS : 0;
+		return err;
 	}
 
 	skb_dst_drop(skb);
 	return -EINPROGRESS;
 
 insert_error:
-	inet_frag_kill(&fq->q);
-err:
-	skb_dst_drop(skb);
-	return -EINVAL;
-}
-
-/*
- *	Check if this packet is complete.
- *
- *	It is called with locked fq, and caller must check that
- *	queue is eligible for reassembly i.e. it is not COMPLETE,
- *	the last and the first frames arrived and all the bits are here.
- */
-static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
-			     struct sk_buff *prev_tail, struct net_device *dev)
-{
-	void *reasm_data;
-	int payload_len;
-	u8 ecn;
-
-	inet_frag_kill(&fq->q);
-
-	ecn = ip_frag_ecn_table[fq->ecn];
-	if (unlikely(ecn == 0xff))
-		goto err;
-
-	reasm_data = inet_frag_reasm_prepare(&fq->q, skb, prev_tail);
-	if (!reasm_data)
-		goto err;
-
-	payload_len = ((skb->data - skb_network_header(skb)) -
-		       sizeof(struct ipv6hdr) + fq->q.len -
-		       sizeof(struct frag_hdr));
-	if (payload_len > IPV6_MAXPLEN) {
-		net_dbg_ratelimited("nf_ct_frag6_reasm: payload len = %d\n",
-				    payload_len);
-		goto err;
-	}
-
-	/* We have to remove fragment header from datagram and to relocate
-	 * header in order to calculate ICV correctly. */
-	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
-		(skb->data - skb->head) - sizeof(struct frag_hdr));
-	skb->mac_header += sizeof(struct frag_hdr);
-	skb->network_header += sizeof(struct frag_hdr);
-
-	skb_reset_transport_header(skb);
-
-	inet_frag_reasm_finish(&fq->q, skb, reasm_data);
-
-	skb->ignore_df = 1;
-	skb->dev = dev;
-	ipv6_hdr(skb)->payload_len = htons(payload_len);
-	ipv6_change_dsfield(ipv6_hdr(skb), 0xff, ecn);
-	IP6CB(skb)->frag_max_size = sizeof(struct ipv6hdr) + fq->q.max_size;
-
-	/* Yes, and fold redundant checksum back. 8) */
-	if (skb->ip_summed == CHECKSUM_COMPLETE)
-		skb->csum = csum_partial(skb_network_header(skb),
-					 skb_network_header_len(skb),
-					 skb->csum);
-
-	fq->q.fragments = NULL;
-	fq->q.rb_fragments = RB_ROOT;
-	fq->q.fragments_tail = NULL;
-	fq->q.last_run_head = NULL;
-
-	return 0;
-
-err:
-	inet_frag_kill(&fq->q);
-	return -EINVAL;
-}
-
-/*
- * find the header just before Fragment Header.
- *
- * if success return 0 and set ...
- * (*prevhdrp): the value of "Next Header Field" in the header
- *		just before Fragment Header.
- * (*prevhoff): the offset of "Next Header Field" in the header
- *		just before Fragment Header.
- * (*fhoff)   : the offset of Fragment Header.
- *
- * Based on ipv6_skip_hdr() in net/ipv6/exthdr.c
- *
- */
-static int
-find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
-{
-	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
-	const int netoff = skb_network_offset(skb);
-	u8 prev_nhoff = netoff + offsetof(struct ipv6hdr, nexthdr);
-	int start = netoff + sizeof(struct ipv6hdr);
-	int len = skb->len - start;
-	u8 prevhdr = NEXTHDR_IPV6;
-
-	while (nexthdr != NEXTHDR_FRAGMENT) {
-		struct ipv6_opt_hdr hdr;
-		int hdrlen;
-
-		if (!ipv6_ext_hdr(nexthdr)) {
-			return -1;
-		}
-		if (nexthdr == NEXTHDR_NONE) {
-			pr_debug("next header is none\n");
-			return -1;
-		}
-		if (len < (int)sizeof(struct ipv6_opt_hdr)) {
-			pr_debug("too short\n");
-			return -1;
-		}
-		if (skb_copy_bits(skb, start, &hdr, sizeof(hdr)))
-			BUG();
-		if (nexthdr == NEXTHDR_AUTH)
-			hdrlen = (hdr.hdrlen+2)<<2;
-		else
-			hdrlen = ipv6_optlen(&hdr);
-
-		prevhdr = nexthdr;
-		prev_nhoff = start;
-
-		nexthdr = hdr.nexthdr;
-		len -= hdrlen;
-		start += hdrlen;
-	}
-
-	if (len < 0)
-		return -1;
-
-	*prevhdrp = prevhdr;
-	*prevhoff = prev_nhoff;
-	*fhoff = start;
-
-	return 0;
-}
-
-int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
-{
-	u16 savethdr = skb->transport_header;
-	int fhoff, nhoff, ret;
-	struct frag_hdr *fhdr;
-	struct frag_queue *fq;
-	struct ipv6hdr *hdr;
-	u8 prevhdr;
-
-	/* Jumbo payload inhibits frag. header */
-	if (ipv6_hdr(skb)->payload_len == 0) {
-		pr_debug("payload len = 0\n");
-		return 0;
-	}
-
-	if (find_prev_fhdr(skb, &prevhdr, &nhoff, &fhoff) < 0)
-		return 0;
-
-	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
-		return -ENOMEM;
-
-	skb_set_transport_header(skb, fhoff);
-	hdr = ipv6_hdr(skb);
-	fhdr = (struct frag_hdr *)skb_transport_header(skb);
-
-	skb_orphan(skb);
-	fq = fq_find(net, fhdr->identification, user, hdr,
-		     skb->dev ? skb->dev->ifindex : 0);
-	if (fq == NULL) {
-		pr_debug("Can't find and can't create new queue\n");
-		return -ENOMEM;
-	}
-
-	spin_lock_bh(&fq->q.lock);
-
-	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff);
-	if (ret == -EPROTO) {
-		skb->transport_header = savethdr;
-		ret = 0;
-	}
+	/* after queue has assumed skb ownership, only 0 or -EINPROGRESS
+	 * must be returned.
+	 */
+	if (ret)
+		ret = -EINPROGRESS;
 
 	spin_unlock_bh(&fq->q.lock);
 	inet_frag_put(&fq->q);
