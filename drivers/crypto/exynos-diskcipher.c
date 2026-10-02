@@ -145,6 +145,9 @@ static int exynos_fmp_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev,
 			"%s: Fail to register diskciphero. ret = %d\n",
 			__func__, ret);
+		exynos_fmp_exit(fmp_ctx);
+		fmp_ctx = NULL;
+		dev_set_drvdata(&pdev->dev, NULL);
 		return -EINVAL;
 	}
 	dev_info(&pdev->dev, "Exynos FMP driver is registered to diskcipher\n");
