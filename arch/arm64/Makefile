@@ -69,6 +69,9 @@ ifeq ($(cc-name),clang)
 # TODO: revert when this is fixed in LLVM.
 KBUILD_CFLAGS	+= -mno-implicit-float
 KBUILD_CFLAGS	+= $(call cc-option,-mstrict-align)
+# SOVR Silicon Unlock: ARMv8.2-A + Samsung Exynos M4 Pipeline Tuning
+KBUILD_CFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4
+KBUILD_AFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16
 else
 KBUILD_CFLAGS	+= -mgeneral-regs-only
 endif

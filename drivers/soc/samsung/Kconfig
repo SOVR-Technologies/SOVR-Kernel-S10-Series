@@ -262,4 +262,14 @@ config SENSORS_FP_USI_NUMBER
 	int "Fingerprint usi gpio number"
 	default 0
 
+config SOVR_BOOT_BOOSTER
+	bool "SOVR Kernel Tri-Cluster Boot Booster"
+	depends on ARCH_EXYNOS
+	default y
+	help
+	  Accelerates early boot by locking optimal frequency floors across all 3 CPU
+	  clusters (Little Cortex-A55, Mid Cortex-A75, Big M4 Cheetah), LPDDR4x bus (MIF)
+	  and internal bus (INT), keeping all 8 CPU cores online, and setting block read-ahead
+	  to 2048 KB during boot. Automatically deactivates upon sys.boot_completed=1.
+
 endif

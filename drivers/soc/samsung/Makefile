@@ -89,3 +89,5 @@ obj-$(CONFIG_EXYNOS_PPMPU_FAIL_DETECTOR)	+= exynos-ppmpu.o
 
 # Exynos CPU Performance
 obj-$(CONFIG_EXYNOS_CPU_PERF)	+= exynos_cpu_perf/
+
+obj-$(CONFIG_SOVR_BOOT_BOOSTER) += sovr_boot_booster.o
