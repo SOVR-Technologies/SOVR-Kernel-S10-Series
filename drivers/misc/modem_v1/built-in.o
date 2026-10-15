@@ -1,0 +1,34 @@
+!<thin>
+//                                              340       `
+modem_main.o/
+modem_variation.o/
+modem_io_device.o/
+modem_utils.o/
+modem_dump.o/
+link_device_shmem.o/
+link_device_memory_snapshot.o/
+link_device_memory_flow_control.o/
+link_device_memory_debug.o/
+link_device_memory_sbd.o/
+modem_notifier.o/
+modem_ctrl_s5000ap.o/
+link_rx_zerocopy.o/
+link_rx_dit.o/
+link_rx_pktproc.o/
+modem_argos_notifier.o/
+/0              0           0     0     644     526896    `
+/14             0           0     0     644     243544    `
+/33             0           0     0     644     482376    `
+/52             0           0     0     644     447784    `
+/67             0           0     0     644     273328    `
+/81             0           0     0     644     703968    `
+/102            0           0     0     644     269184    `
+/133            0           0     0     644     275912    `
+/168            0           0     0     644     250768    `
+/196            0           0     0     644     285776    `
+/222            0           0     0     644     5680      `
+/240            0           0     0     644     319312    `
+/262            0           0     0     644     294312    `
+/282            0           0     0     644     342456    `
+/297            0           0     0     644     265032    `
+/316            0           0     0     644     248360    `

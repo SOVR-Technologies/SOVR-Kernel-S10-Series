@@ -1,0 +1,17 @@
+!<thin>
+//                                              156       `
+phy-exynos-mipi.o/
+phy-exynos5-usbdrd.o/
+phy-exynos-debugfs.o/
+phy-exynos-dp-debugfs.o/
+phy-exynos-usbdrd.o/
+phy-exynos-usb3p1.o/
+phy-exynos-usbdp-gen2.o/
+
+/0              0           0     0     644     205352    `
+/19             0           0     0     644     167152    `
+/41             0           0     0     644     192008    `
+/63             0           0     0     644     168160    `
+/88             0           0     0     644     325080    `
+/109            0           0     0     644     140928    `
+/130            0           0     0     644     166832    `

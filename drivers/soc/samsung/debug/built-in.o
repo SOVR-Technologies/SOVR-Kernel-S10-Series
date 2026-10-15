@@ -1,0 +1,22 @@
+!<thin>
+//                                              208       `
+exynos-coresight.o/
+exynos9820-itmon.o/
+exynos-handler.o/
+exynos-helper.o/
+exynos-adv-tracer.o/
+exynos-adv-tracer-ipc.o/
+exynos-adv-tracer-s2d.o/
+exynos-adv-tracer-misc.o/
+exynos-debug-test.o/
+exynos-ehld.o/
+/0              0           0     0     644     138696    `
+/20             0           0     0     644     305288    `
+/40             0           0     0     644     106384    `
+/58             0           0     0     644     33896     `
+/75             0           0     0     644     118680    `
+/96             0           0     0     644     161544    `
+/121            0           0     0     644     145608    `
+/146            0           0     0     644     143576    `
+/172            0           0     0     644     214744    `
+/193            0           0     0     644     222040    `

@@ -1,0 +1,53 @@
+!<thin>
+//                                              364       `
+lib/circ_buf.o/
+lib/circ_buf_packet.o/
+teec/context.o/
+teec/misc.o/
+teec/session.o/
+teec/shared_memory.o/
+sysdep.o/
+tz_cdev.o/
+tz_cred.o/
+tz_iwio.o/
+tz_iwservice.o/
+tz_iwsock.o/
+tz_mem.o/
+tz_platform.o/
+tz_ree_time.o/
+tz_uiwsock.o/
+tzdev.o/
+umem.o/
+tz_kthread_pool_smpboot.o/
+ion_fd2phys_v1.o/
+tz_boost.o/
+tz_deploy_tzar.o/
+tzirs.o/
+tz_iwlog.o/
+tz_iw_boot_log.o/
+
+/0              0           0     0     644     71400     `
+/16             0           0     0     644     16808     `
+/39             0           0     0     644     30696     `
+/55             0           0     0     644     116672    `
+/68             0           0     0     644     155768    `
+/84             0           0     0     644     122896    `
+/106            0           0     0     644     139136    `
+/116            0           0     0     644     112520    `
+/127            0           0     0     644     119896    `
+/138            0           0     0     644     136184    `
+/149            0           0     0     644     6632      `
+/165            0           0     0     644     234088    `
+/178            0           0     0     644     147976    `
+/188            0           0     0     644     96880     `
+/203            0           0     0     644     45104     `
+/218            0           0     0     644     154960    `
+/232            0           0     0     644     184792    `
+/241            0           0     0     644     137352    `
+/249            0           0     0     644     157040    `
+/276            0           0     0     644     153616    `
+/294            0           0     0     644     11096     `
+/306            0           0     0     644     5143928   `
+/324            0           0     0     644     4888      `
+/333            0           0     0     644     108104    `
+/345            0           0     0     644     117008    `

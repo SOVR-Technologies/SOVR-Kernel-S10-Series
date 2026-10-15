@@ -1,0 +1,11 @@
+!<thin>
+//                                              78        `
+fingerprint_sysfs.o/
+qbt2000_common.o/
+qbt2000_platform.o/
+qbt2000_spidev.o/
+
+/0              0           0     0     644     124960    `
+/21             0           0     0     644     285528    `
+/39             0           0     0     644     150864    `
+/59             0           0     0     644     148056    `

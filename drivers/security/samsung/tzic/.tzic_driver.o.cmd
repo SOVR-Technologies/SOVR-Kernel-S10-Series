@@ -1,0 +1,1 @@
+cmd_drivers/security/samsung/tzic/tzic_driver.o :=  rm -f drivers/security/samsung/tzic/tzic_driver.o; aarch64-linux-gnu-ar rcSTPD drivers/security/samsung/tzic/tzic_driver.o drivers/security/samsung/tzic/tzic64.o drivers/security/samsung/tzic/tzic_tzdev.o 

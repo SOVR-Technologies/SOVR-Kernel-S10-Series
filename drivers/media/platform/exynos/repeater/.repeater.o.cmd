@@ -1,0 +1,1 @@
+cmd_drivers/media/platform/exynos/repeater/repeater.o :=  rm -f drivers/media/platform/exynos/repeater/repeater.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/repeater/repeater.o drivers/media/platform/exynos/repeater/repeater_dev.o drivers/media/platform/exynos/repeater/repeater_buf.o 

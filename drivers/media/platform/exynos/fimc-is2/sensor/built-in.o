@@ -1,0 +1,52 @@
+!<thin>
+//                                              1128      `
+fimc-is-helper-i2c.o/
+csi2/fimc-is-hw-csi-v5_2.o/
+module_framework/fimc-is-interface-sensor.o/
+module_framework/fimc-is-interface-actuator.o/
+module_framework/fimc-is-control-sensor.o/
+module_framework/fimc-is-control-actuator.o/
+module_framework/fimc-is-device-sensor-peri.o/
+module_framework/modules/fimc-is-device-module-base.o/
+module_framework/modules/fimc-is-device-module-3j1.o/
+module_framework/modules/fimc-is-device-module-3m3.o/
+module_framework/modules/fimc-is-device-module-3p9.o/
+module_framework/modules/fimc-is-device-module-2l4.o/
+module_framework/modules/fimc-is-device-module-4ha.o/
+module_framework/cis/fimc-is-cis.o/
+module_framework/cis/fimc-is-cis-3j1.o/
+module_framework/cis/fimc-is-cis-3m3.o/
+module_framework/cis/fimc-is-cis-2l4.o/
+module_framework/cis/fimc-is-cis-3p9.o/
+module_framework/cis/fimc-is-cis-4ha.o/
+module_framework/actuator/fimc-is-helper-actuator-i2c.o/
+module_framework/actuator/fimc-is-actuator-ak737x.o/
+module_framework/actuator/fimc-is-actuator-zc569.o/
+module_framework/flash/fimc-is-flash-s2mpb02.o/
+module_framework/pdp/fimc-is-pdp.o/
+module_framework/pdp/fimc-is-hw-pdp-v1_0.o/
+/0              0           0     0     644     139888    `
+/22             0           0     0     644     249336    `
+/50             0           0     0     644     700304    `
+/95             0           0     0     644     424696    `
+/142            0           0     0     644     451872    `
+/185            0           0     0     644     400632    `
+/230            0           0     0     644     560216    `
+/277            0           0     0     644     520360    `
+/332            0           0     0     644     442600    `
+/386            0           0     0     644     443624    `
+/440            0           0     0     644     440768    `
+/494            0           0     0     644     449136    `
+/548            0           0     0     644     434800    `
+/602            0           0     0     644     282720    `
+/638            0           0     0     644     667832    `
+/678            0           0     0     644     610848    `
+/718            0           0     0     644     877664    `
+/758            0           0     0     644     570280    `
+/798            0           0     0     644     567576    `
+/838            0           0     0     644     120424    `
+/895            0           0     0     644     453872    `
+/948            0           0     0     644     447976    `
+/1000           0           0     0     644     425704    `
+/1048           0           0     0     644     452656    `
+/1084           0           0     0     644     120624    `

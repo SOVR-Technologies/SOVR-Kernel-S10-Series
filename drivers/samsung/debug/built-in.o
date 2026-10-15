@@ -1,0 +1,29 @@
+!<thin>
+//                                              272       `
+sec_debug.o/
+sec_debug_test.o/
+sec_debug_memtab.o/
+sec_debug_init_log.o/
+sec_debug_hist.o/
+sec_debug_reset_reason.o/
+sec_debug_extra_info.o/
+sec_debug_hw_param.o/
+sec_debug_auto_comment.o/
+sec_debug_last_kmsg.o/
+sec_debug_first_kmsg.o/
+sec_debug_dtask.o/
+sec_bootstat.o/
+
+/0              0           0     0     644     242704    `
+/13             0           0     0     644     231160    `
+/31             0           0     0     644     13056     `
+/51             0           0     0     644     9576      `
+/73             0           0     0     644     93752     `
+/91             0           0     0     644     169112    `
+/117            0           0     0     644     226776    `
+/141            0           0     0     644     176112    `
+/163            0           0     0     644     125648    `
+/189            0           0     0     644     95248     `
+/212            0           0     0     644     93568     `
+/236            0           0     0     644     46168     `
+/255            0           0     0     644     156144    `

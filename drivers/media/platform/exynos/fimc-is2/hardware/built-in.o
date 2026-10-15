@@ -1,0 +1,31 @@
+!<thin>
+//                                              316       `
+fimc-is-hw-control.o/
+fimc-is-hw-paf-rdma.o/
+fimc-is-hw-3aa.o/
+fimc-is-hw-isp.o/
+fimc-is-hw-tpu.o/
+fimc-is-hw-vra.o/
+fimc-is-hw-dm.o/
+fimc-is-hw-mcscaler-v2.o/
+fimc-is-hw-djag.o/
+fimc-is-hw-uvsp-cac.o/
+fimc-is-hw-tdnr-v2.o/
+api/fimc-is-hw-api-common.o/
+api/fimc-is-hw-api-vra.o/
+api/fimc-is-hw-api-mcscaler-v5_0.o/
+
+/0              0           0     0     644     569440    `
+/22             0           0     0     644     371304    `
+/45             0           0     0     644     424976    `
+/63             0           0     0     644     430912    `
+/81             0           0     0     644     396416    `
+/99             0           0     0     644     459224    `
+/117            0           0     0     644     64440     `
+/134            0           0     0     644     611904    `
+/160            0           0     0     644     360752    `
+/179            0           0     0     644     396928    `
+/202            0           0     0     644     375696    `
+/224            0           0     0     644     12464     `
+/253            0           0     0     644     13128     `
+/279            0           0     0     644     584312    `

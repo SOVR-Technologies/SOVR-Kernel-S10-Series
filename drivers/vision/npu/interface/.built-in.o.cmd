@@ -1,0 +1,1 @@
+cmd_drivers/vision/npu/interface/built-in.o :=   rm -f drivers/vision/npu/interface/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/vision/npu/interface/built-in.o drivers/vision/npu/interface/hardware/built-in.o 

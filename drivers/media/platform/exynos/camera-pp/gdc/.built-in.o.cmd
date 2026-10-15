@@ -1,0 +1,1 @@
+cmd_drivers/media/platform/exynos/camera-pp/gdc/built-in.o :=   rm -f drivers/media/platform/exynos/camera-pp/gdc/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/camera-pp/gdc/built-in.o drivers/media/platform/exynos/camera-pp/gdc/gdc.o drivers/media/platform/exynos/camera-pp/gdc/camerapp-hw-api-gdc-v210.o 

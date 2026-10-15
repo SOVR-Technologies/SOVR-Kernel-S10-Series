@@ -1,0 +1,17 @@
+!<thin>
+//                                              108       `
+ufshcd.o/
+ufs_quirks.o/
+ufshcd-pltfrm.o/
+ufs-exynos.o/
+ufs-exynos-dbg.o/
+ufs-cal-9820.o/
+ufs-exynos-fmp.o/
+
+/0              0           0     0     644     1242640   `
+/10             0           0     0     644     201112    `
+/24             0           0     0     644     240728    `
+/41             0           0     0     644     340416    `
+/55             0           0     0     644     259920    `
+/73             0           0     0     644     42056     `
+/89             0           0     0     644     227616    `

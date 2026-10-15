@@ -1,0 +1,44 @@
+!<thin>
+//                                              490       `
+score_device.o/
+score_core.o/
+score_ioctl.o/
+score_compat_ioctl.o/
+score_frame.o/
+score_context.o/
+score_util.o/
+score_mmu.o/
+hardware/v3/score_system.o/
+hardware/v3/score_interface.o/
+hardware/v3/score_firmware.o/
+hardware/v3/score_scq.o/
+hardware/v3/score_sm.o/
+hardware/v3/score_sr.o/
+hardware/v3/score_print.o/
+hardware/v3/score_dpmu.o/
+hardware/v3/score_profiler.o/
+hardware/v3/score_sysfs.o/
+hardware/v3/v3_1/score_memory.o/
+hardware/v3/v3_1/score_clk.o/
+hardware/v3/v3_1/score_pm.o/
+/0              0           0     0     644     186952    `
+/16             0           0     0     644     150296    `
+/30             0           0     0     644     128144    `
+/45             0           0     0     644     205552    `
+/67             0           0     0     644     176272    `
+/82             0           0     0     644     145704    `
+/99             0           0     0     644     9904      `
+/113            0           0     0     644     178536    `
+/126            0           0     0     644     157056    `
+/154            0           0     0     644     140480    `
+/185            0           0     0     644     131552    `
+/215            0           0     0     644     156192    `
+/240            0           0     0     644     115440    `
+/264            0           0     0     644     115440    `
+/288            0           0     0     644     129296    `
+/315            0           0     0     644     218984    `
+/341            0           0     0     644     159504    `
+/371            0           0     0     644     373912    `
+/398            0           0     0     644     149152    `
+/431            0           0     0     644     133304    `
+/461            0           0     0     644     142688    `

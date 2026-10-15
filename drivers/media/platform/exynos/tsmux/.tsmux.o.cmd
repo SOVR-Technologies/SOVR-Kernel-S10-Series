@@ -1,0 +1,1 @@
+cmd_drivers/media/platform/exynos/tsmux/tsmux.o :=  rm -f drivers/media/platform/exynos/tsmux/tsmux.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/tsmux/tsmux.o drivers/media/platform/exynos/tsmux/tsmux_dev.o drivers/media/platform/exynos/tsmux/tsmux_reg.o 

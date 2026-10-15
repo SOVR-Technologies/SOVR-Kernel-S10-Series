@@ -1,0 +1,19 @@
+!<thin>
+//                                              224       `
+phy-core.o/
+samsung/phy-exynos-mipi.o/
+samsung/phy-exynos5-usbdrd.o/
+samsung/phy-exynos-debugfs.o/
+samsung/phy-exynos-dp-debugfs.o/
+samsung/phy-exynos-usbdrd.o/
+samsung/phy-exynos-usb3p1.o/
+samsung/phy-exynos-usbdp-gen2.o/
+
+/0              0           0     0     644     236992    `
+/12             0           0     0     644     205352    `
+/39             0           0     0     644     167152    `
+/69             0           0     0     644     192008    `
+/99             0           0     0     644     168160    `
+/132            0           0     0     644     325080    `
+/161            0           0     0     644     140928    `
+/190            0           0     0     644     166832    `

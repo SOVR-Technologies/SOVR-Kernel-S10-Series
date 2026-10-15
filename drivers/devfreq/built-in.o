@@ -1,0 +1,11 @@
+!<thin>
+//                                              88        `
+devfreq.o/
+governor_simpleinteractive.o/
+exynos/exynos-devfreq.o/
+exynos/exynos-ppc.o/
+
+/0              0           0     0     644     251360    `
+/11             0           0     0     644     148864    `
+/41             0           0     0     644     335608    `
+/66             0           0     0     644     127896    `

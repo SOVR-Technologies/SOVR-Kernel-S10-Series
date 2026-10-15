@@ -1,0 +1,1 @@
+cmd_drivers/media/platform/exynos/camera-pp/camerapp.o :=  rm -f drivers/media/platform/exynos/camera-pp/camerapp.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/camera-pp/camerapp.o drivers/media/platform/exynos/camera-pp/camerapp-sfr-api-common.o 

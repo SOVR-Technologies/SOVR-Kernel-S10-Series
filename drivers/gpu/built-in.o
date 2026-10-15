@@ -1,0 +1,263 @@
+!<thin>
+//                                              5246      `
+vga/vgaarb.o/
+exynos/g2d/g2d_drv.o/
+exynos/g2d/g2d_task.o/
+exynos/g2d/g2d_regs.o/
+exynos/g2d/g2d_uapi_process.o/
+exynos/g2d/g2d_command.o/
+exynos/g2d/g2d_fence.o/
+exynos/g2d/g2d_debug.o/
+exynos/g2d/g2d_perf.o/
+arm/bv_r32p1/mali_kbase_cache_policy.o/
+arm/bv_r32p1/mali_kbase_ccswe.o/
+arm/bv_r32p1/mali_kbase_mem.o/
+arm/bv_r32p1/mali_kbase_mem_pool_group.o/
+arm/bv_r32p1/mali_kbase_native_mgm.o/
+arm/bv_r32p1/mali_kbase_ctx_sched.o/
+arm/bv_r32p1/mali_kbase_gpuprops.o/
+arm/bv_r32p1/mali_kbase_pm.o/
+arm/bv_r32p1/mali_kbase_config.o/
+arm/bv_r32p1/mali_kbase_vinstr.o/
+arm/bv_r32p1/mali_kbase_hwcnt.o/
+arm/bv_r32p1/mali_kbase_hwcnt_gpu.o/
+arm/bv_r32p1/mali_kbase_hwcnt_legacy.o/
+arm/bv_r32p1/mali_kbase_hwcnt_types.o/
+arm/bv_r32p1/mali_kbase_hwcnt_virtualizer.o/
+arm/bv_r32p1/mali_kbase_softjobs.o/
+arm/bv_r32p1/mali_kbase_hw.o/
+arm/bv_r32p1/mali_kbase_debug.o/
+arm/bv_r32p1/mali_kbase_gpu_memory_debugfs.o/
+arm/bv_r32p1/mali_kbase_mem_linux.o/
+arm/bv_r32p1/mali_kbase_core_linux.o/
+arm/bv_r32p1/mali_kbase_mem_profile_debugfs.o/
+arm/bv_r32p1/mali_kbase_disjoint_events.o/
+arm/bv_r32p1/mali_kbase_debug_mem_view.o/
+arm/bv_r32p1/mali_kbase_smc.o/
+arm/bv_r32p1/mali_kbase_mem_pool.o/
+arm/bv_r32p1/mali_kbase_mem_pool_debugfs.o/
+arm/bv_r32p1/mali_kbase_debugfs_helper.o/
+arm/bv_r32p1/mali_kbase_strings.o/
+arm/bv_r32p1/mali_kbase_as_fault_debugfs.o/
+arm/bv_r32p1/mali_kbase_regs_history_debugfs.o/
+arm/bv_r32p1/mali_kbase_dvfs_debugfs.o/
+arm/bv_r32p1/mali_power_gpu_frequency_trace.o/
+arm/bv_r32p1/mali_kbase_trace_gpu_mem.o/
+arm/bv_r32p1/mali_kbase_fence_ops.o/
+arm/bv_r32p1/mali_kbase_sync_file.o/
+arm/bv_r32p1/mali_kbase_sync_common.o/
+arm/bv_r32p1/mali_kbase_jm.o/
+arm/bv_r32p1/mali_kbase_hwcnt_backend_jm.o/
+arm/bv_r32p1/mali_kbase_dummy_job_wa.o/
+arm/bv_r32p1/mali_kbase_debug_job_fault.o/
+arm/bv_r32p1/mali_kbase_event.o/
+arm/bv_r32p1/mali_kbase_jd.o/
+arm/bv_r32p1/mali_kbase_jd_debugfs.o/
+arm/bv_r32p1/mali_kbase_js.o/
+arm/bv_r32p1/mali_kbase_js_ctx_attr.o/
+arm/bv_r32p1/mali_kbase_kinstr_jm.o/
+arm/bv_r32p1/mali_kbase_fence.o/
+arm/bv_r32p1/context/mali_kbase_context.o/
+arm/bv_r32p1/context/backend/mali_kbase_context_jm.o/
+arm/bv_r32p1/debug/mali_kbase_debug_ktrace.o/
+arm/bv_r32p1/debug/backend/mali_kbase_debug_ktrace_jm.o/
+arm/bv_r32p1/device/mali_kbase_device.o/
+arm/bv_r32p1/device/mali_kbase_device_hw.o/
+arm/bv_r32p1/device/backend/mali_kbase_device_jm.o/
+arm/bv_r32p1/device/backend/mali_kbase_device_hw_jm.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_cache_policy_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_gpuprops_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_irq_linux.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_js_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_driver.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_metrics.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_ca.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_always_on.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_coarse_demand.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_pm_policy.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_time.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_l2_mmu_config.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_clk_rate_trace_mgr.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_instr_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_jm_as.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_debug_job_fault_backend.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_jm_hw.o/
+arm/bv_r32p1/backend/gpu/mali_kbase_jm_rb.o/
+arm/bv_r32p1/mmu/mali_kbase_mmu.o/
+arm/bv_r32p1/mmu/mali_kbase_mmu_hw_direct.o/
+arm/bv_r32p1/mmu/mali_kbase_mmu_mode_aarch64.o/
+arm/bv_r32p1/mmu/backend/mali_kbase_mmu_jm.o/
+arm/bv_r32p1/tl/mali_kbase_timeline.o/
+arm/bv_r32p1/tl/mali_kbase_timeline_io.o/
+arm/bv_r32p1/tl/mali_kbase_tlstream.o/
+arm/bv_r32p1/tl/mali_kbase_tracepoints.o/
+arm/bv_r32p1/tl/backend/mali_kbase_timeline_jm.o/
+arm/bv_r32p1/gpu/mali_kbase_gpu.o/
+arm/bv_r32p1/gpu/backend/mali_kbase_gpu_fault_jm.o/
+arm/bv_r32p1/thirdparty/mali_kbase_mmap.o/
+arm/exynos/mali_exynos_kbase_entrypoint.o/
+arm/exynos/frontend/gpex_platform.o/
+arm/exynos/backend/gpexbe_devicetree.o/
+arm/exynos/common/gpex_utils.o/
+arm/exynos/frontend/gpex_clock.o/
+arm/exynos/frontend/gpex_clock_sysfs.o/
+arm/exynos/backend/gpexbe_clock.o/
+arm/exynos/frontend/gpu_dvfs_governor.o/
+arm/exynos/frontend/gpex_dvfs.o/
+arm/exynos/frontend/gpex_dvfs_sysfs.o/
+arm/exynos/frontend/gpex_dvfs_external.o/
+arm/exynos/frontend/dummy/gpex_tsg_dummy.o/
+arm/exynos/backend/gpexbe_smc.o/
+arm/exynos/backend/dummy/gpexbe_secure_dummy.o/
+arm/exynos/frontend/gpex_qos.o/
+arm/exynos/backend/gpexbe_qos.o/
+arm/exynos/backend/gpexbe_qos_v2.o/
+arm/exynos/backend/gpexbe_bts_v1.o/
+arm/exynos/backend/gpexbe_debug_v2.o/
+arm/exynos/backend/gpexbe_dmabuf_v2.o/
+arm/exynos/backend/dummy/gpexbe_llc_coherency_dummy.o/
+arm/exynos/frontend/gpex_thermal.o/
+arm/exynos/frontend/dummy/gpex_gts_dummy.o/
+arm/exynos/backend/gpexbe_notifier.o/
+arm/exynos/backend/gpexbe_notifier_v2.o/
+arm/exynos/backend/gpexbe_pm.o/
+arm/exynos/frontend/gpex_pm.o/
+arm/exynos/frontend/dummy/gpex_ifpo_dummy.o/
+arm/exynos/backend/gpexbe_utilization.o/
+arm/exynos/backend/gpexbe_mem_usage.o/
+arm/exynos/tests/runtime_test_runner_dummy.o/
+arm/exynos/workarounds/dummy/gpexwa_wakeup_clock_dummy.o/
+arm/exynos/frontend/gpex_clboost.o/
+arm/exynos/frontend/gpex_cmar_boost.o/
+
+/0              0           0     0     644     233608    `
+/14             0           0     0     644     362008    `
+/36             0           0     0     644     202016    `
+/59             0           0     0     644     142984    `
+/82             0           0     0     644     206584    `
+/113            0           0     0     644     177456    `
+/139            0           0     0     644     153128    `
+/163            0           0     0     644     167680    `
+/187            0           0     0     644     145312    `
+/210            0           0     0     644     181592    `
+/250            0           0     0     644     11032     `
+/283            0           0     0     644     511616    `
+/314            0           0     0     644     189360    `
+/356            0           0     0     644     131208    `
+/394            0           0     0     644     207120    `
+/431            0           0     0     644     210120    `
+/467            0           0     0     644     192016    `
+/497            0           0     0     644     180024    `
+/531            0           0     0     644     155568    `
+/565            0           0     0     644     51616     `
+/598            0           0     0     644     59288     `
+/635            0           0     0     644     57040     `
+/675            0           0     0     644     50896     `
+/714            0           0     0     644     49400     `
+/759            0           0     0     644     342840    `
+/795            0           0     0     644     199552    `
+/825            0           0     0     644     5352      `
+/858            0           0     0     644     181160    `
+/904            0           0     0     644     379616    `
+/941            0           0     0     644     764272    `
+/979            0           0     0     644     183968    `
+/1026           0           0     0     644     181512    `
+/1069           0           0     0     644     203048    `
+/1111           0           0     0     644     5864      `
+/1142           0           0     0     644     274952    `
+/1178           0           0     0     644     193560    `
+/1222           0           0     0     644     108304    `
+/1264           0           0     0     644     2480      `
+/1299           0           0     0     644     175232    `
+/1343           0           0     0     644     190816    `
+/1391           0           0     0     644     179832    `
+/1431           0           0     0     644     168984    `
+/1478           0           0     0     644     187760    `
+/1519           0           0     0     644     8528      `
+/1556           0           0     0     644     245624    `
+/1593           0           0     0     644     217296    `
+/1632           0           0     0     644     185392    `
+/1662           0           0     0     644     218864    `
+/1706           0           0     0     644     204840    `
+/1746           0           0     0     644     222648    `
+/1789           0           0     0     644     210784    `
+/1822           0           0     0     644     302760    `
+/1852           0           0     0     644     226360    `
+/1890           0           0     0     644     380688    `
+/1920           0           0     0     644     187024    `
+/1959           0           0     0     644     235320    `
+/1996           0           0     0     644     187840    `
+/2029           0           0     0     644     205376    `
+/2072           0           0     0     644     203304    `
+/2126           0           0     0     644     176328    `
+/2172           0           0     0     644     1024      `
+/2229           0           0     0     644     223296    `
+/2270           0           0     0     644     195392    `
+/2314           0           0     0     644     194216    `
+/2366           0           0     0     644     180768    `
+/2421           0           0     0     644     178856    `
+/2481           0           0     0     644     196544    `
+/2537           0           0     0     644     189592    `
+/2586           0           0     0     644     191488    `
+/2636           0           0     0     644     216832    `
+/2686           0           0     0     644     312672    `
+/2735           0           0     0     644     189440    `
+/2785           0           0     0     644     177600    `
+/2830           0           0     0     644     178136    `
+/2882           0           0     0     644     178448    `
+/2938           0           0     0     644     192432    `
+/2987           0           0     0     644     182128    `
+/3031           0           0     0     644     178160    `
+/3084           0           0     0     644     191152    `
+/3142           0           0     0     644     194504    `
+/3195           0           0     0     644     191440    `
+/3240           0           0     0     644     180672    `
+/3303           0           0     0     644     280880    `
+/3348           0           0     0     644     277744    `
+/3393           0           0     0     644     301144    `
+/3428           0           0     0     644     192096    `
+/3473           0           0     0     644     183336    `
+/3521           0           0     0     644     202872    `
+/3567           0           0     0     644     200504    `
+/3606           0           0     0     644     155704    `
+/3648           0           0     0     644     20816     `
+/3687           0           0     0     644     373248    `
+/3729           0           0     0     644     179824    `
+/3779           0           0     0     644     3608      `
+/3814           0           0     0     644     6824      `
+/3866           0           0     0     644     190032    `
+/3909           0           0     0     644     211672    `
+/3952           0           0     0     644     132984    `
+/3989           0           0     0     644     157248    `
+/4029           0           0     0     644     197792    `
+/4061           0           0     0     644     221976    `
+/4095           0           0     0     644     224824    `
+/4135           0           0     0     644     9152      `
+/4170           0           0     0     644     220000    `
+/4211           0           0     0     644     207664    `
+/4244           0           0     0     644     232000    `
+/4283           0           0     0     644     188888    `
+/4325           0           0     0     644     143224    `
+/4369           0           0     0     644     10064     `
+/4402           0           0     0     644     4112      `
+/4450           0           0     0     644     149888    `
+/4482           0           0     0     644     2824      `
+/4515           0           0     0     644     12832     `
+/4551           0           0     0     644     4216      `
+/4587           0           0     0     644     6904      `
+/4625           0           0     0     644     3368      `
+/4664           0           0     0     644     108640    `
+/4719           0           0     0     644     142920    `
+/4755           0           0     0     644     118664    `
+/4799           0           0     0     644     13160     `
+/4837           0           0     0     644     7840      `
+/4878           0           0     0     644     125496    `
+/4910           0           0     0     644     180840    `
+/4941           0           0     0     644     4256      `
+/4986           0           0     0     644     193328    `
+/5027           0           0     0     644     181656    `
+/5066           0           0     0     644     2904      `
+/5112           0           0     0     644     3080      `
+/5170           0           0     0     644     133912    `
+/5206           0           0     0     644     92000     `

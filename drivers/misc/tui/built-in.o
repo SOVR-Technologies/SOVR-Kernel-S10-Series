@@ -1,0 +1,13 @@
+!<thin>
+//                                              114       `
+main.o/
+stui_core.o/
+stui_inf.o/
+platforms/exynos9820/stui_hal_display.o/
+platforms/exynos9820/stui_hal_touch.o/
+
+/0              0           0     0     644     135496    `
+/8              0           0     0     644     120496    `
+/21             0           0     0     644     281184    `
+/33             0           0     0     644     195456    `
+/74             0           0     0     644     5848      `

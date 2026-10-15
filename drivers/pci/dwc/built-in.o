@@ -1,0 +1,16 @@
+!<thin>
+//                                              154       `
+pcie-designware.o/
+pcie-designware-host.o/
+pcie-exynos-host-v0.o/
+pcie-exynos-host-v1.o/
+pci-exynos9820_cal.o/
+pci-host-v1-exynos9820_cal.o/
+pcie-hisi.o/
+/0              0           0     0     644     216504    `
+/19             0           0     0     644     202736    `
+/43             0           0     0     644     461168    `
+/66             0           0     0     644     448112    `
+/89             0           0     0     644     180296    `
+/111            0           0     0     644     164160    `
+/141            0           0     0     644     1008      `

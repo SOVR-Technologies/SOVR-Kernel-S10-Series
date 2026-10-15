@@ -1,0 +1,102 @@
+!<thin>
+//                                              1206      `
+uid_sys_stats.o/
+mcu_ipc/mcu_ipc.o/
+mcu_ipc/shm_ipc.o/
+modem_v1/modem_main.o/
+modem_v1/modem_variation.o/
+modem_v1/modem_io_device.o/
+modem_v1/modem_utils.o/
+modem_v1/modem_dump.o/
+modem_v1/link_device_shmem.o/
+modem_v1/link_device_memory_snapshot.o/
+modem_v1/link_device_memory_flow_control.o/
+modem_v1/link_device_memory_debug.o/
+modem_v1/link_device_memory_sbd.o/
+modem_v1/modem_notifier.o/
+modem_v1/modem_ctrl_s5000ap.o/
+modem_v1/link_rx_zerocopy.o/
+modem_v1/link_rx_dit.o/
+modem_v1/link_rx_pktproc.o/
+modem_v1/modem_argos_notifier.o/
+memory_state_time.o/
+tzdev/lib/circ_buf.o/
+tzdev/lib/circ_buf_packet.o/
+tzdev/teec/context.o/
+tzdev/teec/misc.o/
+tzdev/teec/session.o/
+tzdev/teec/shared_memory.o/
+tzdev/sysdep.o/
+tzdev/tz_cdev.o/
+tzdev/tz_cred.o/
+tzdev/tz_iwio.o/
+tzdev/tz_iwservice.o/
+tzdev/tz_iwsock.o/
+tzdev/tz_mem.o/
+tzdev/tz_platform.o/
+tzdev/tz_ree_time.o/
+tzdev/tz_uiwsock.o/
+tzdev/tzdev.o/
+tzdev/umem.o/
+tzdev/tz_kthread_pool_smpboot.o/
+tzdev/ion_fd2phys_v1.o/
+tzdev/tz_boost.o/
+tzdev/tz_deploy_tzar.o/
+tzdev/tzirs.o/
+tzdev/tz_iwlog.o/
+tzdev/tz_iw_boot_log.o/
+tui/main.o/
+tui/stui_core.o/
+tui/stui_inf.o/
+tui/platforms/exynos9820/stui_hal_display.o/
+tui/platforms/exynos9820/stui_hal_touch.o/
+/0              0           0     0     644     184712    `
+/17             0           0     0     644     190288    `
+/36             0           0     0     644     195184    `
+/55             0           0     0     644     526896    `
+/78             0           0     0     644     243544    `
+/106            0           0     0     644     482376    `
+/134            0           0     0     644     447784    `
+/158            0           0     0     644     273328    `
+/181            0           0     0     644     703968    `
+/211            0           0     0     644     269184    `
+/251            0           0     0     644     275912    `
+/295            0           0     0     644     250768    `
+/332            0           0     0     644     285776    `
+/367            0           0     0     644     5680      `
+/394            0           0     0     644     319312    `
+/425            0           0     0     644     294312    `
+/454            0           0     0     644     342456    `
+/478            0           0     0     644     265032    `
+/506            0           0     0     644     248360    `
+/539            0           0     0     644     168528    `
+/560            0           0     0     644     71400     `
+/582            0           0     0     644     16808     `
+/611            0           0     0     644     30696     `
+/633            0           0     0     644     116672    `
+/652            0           0     0     644     155768    `
+/674            0           0     0     644     122896    `
+/702            0           0     0     644     139136    `
+/718            0           0     0     644     112520    `
+/735            0           0     0     644     119896    `
+/752            0           0     0     644     136184    `
+/769            0           0     0     644     6632      `
+/791            0           0     0     644     234088    `
+/810            0           0     0     644     147976    `
+/826            0           0     0     644     96880     `
+/847            0           0     0     644     45104     `
+/868            0           0     0     644     154960    `
+/888            0           0     0     644     184792    `
+/903            0           0     0     644     137352    `
+/917            0           0     0     644     157040    `
+/950            0           0     0     644     153616    `
+/974            0           0     0     644     11096     `
+/992            0           0     0     644     5143928   `
+/1016           0           0     0     644     4888      `
+/1031           0           0     0     644     108104    `
+/1049           0           0     0     644     117008    `
+/1073           0           0     0     644     135496    `
+/1085           0           0     0     644     120496    `
+/1102           0           0     0     644     281184    `
+/1118           0           0     0     644     195456    `
+/1163           0           0     0     644     5848      `

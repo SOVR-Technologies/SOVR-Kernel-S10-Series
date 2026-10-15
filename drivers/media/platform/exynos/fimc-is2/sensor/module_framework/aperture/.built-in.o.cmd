@@ -1,0 +1,1 @@
+cmd_drivers/media/platform/exynos/fimc-is2/sensor/module_framework/aperture/built-in.o :=  rm -f drivers/media/platform/exynos/fimc-is2/sensor/module_framework/aperture/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/fimc-is2/sensor/module_framework/aperture/built-in.o

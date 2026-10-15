@@ -1,0 +1,65 @@
+!<thin>
+//                                              596       `
+npu-util-autosleepthr.o/
+npu-util-liststatemgr.o/
+npu-util-msgidgen.o/
+npu-util-regs.o/
+npu-util-llq.o/
+npu-util-common.o/
+npu-log.o/
+npu-ver.o/
+npu-debug.o/
+npu-profile.o/
+npu-device.o/
+npu-vertex.o/
+npu-binary.o/
+npu-queue.o/
+npu-qos.o/
+npu-system.o/
+npu-memory.o/
+npu-protodrv.o/
+npu-session.o/
+npu-fw-test-handler.o/
+npu-if-session-protodrv.o/
+npu-if-protodrv-mbox2.o/
+npu-sessionmgr.o/
+interface/hardware/npu-interface.o/
+interface/hardware/mailbox_ipc.o/
+npu-golden.o/
+npu-util-statekeeper.o/
+npu-util-comparator.o/
+npu-util-memdump.o/
+generated/npu-ver-info.o/
+soc/9820/npu-system-soc.o/
+
+/0              0           0     0     644     207920    `
+/25             0           0     0     644     211744    `
+/50             0           0     0     644     24312     `
+/71             0           0     0     644     23192     `
+/88             0           0     0     644     12904     `
+/104            0           0     0     644     3536      `
+/123            0           0     0     644     358336    `
+/134            0           0     0     644     157312    `
+/145            0           0     0     644     205112    `
+/158            0           0     0     644     297600    `
+/173            0           0     0     644     269984    `
+/187            0           0     0     644     275000    `
+/201            0           0     0     644     193440    `
+/215            0           0     0     644     186304    `
+/228            0           0     0     644     190400    `
+/239            0           0     0     644     233040    `
+/253            0           0     0     644     163312    `
+/267            0           0     0     644     1885448   `
+/283            0           0     0     644     333208    `
+/298            0           0     0     644     203744    `
+/321            0           0     0     644     165024    `
+/348            0           0     0     644     164576    `
+/373            0           0     0     644     142744    `
+/391            0           0     0     644     296976    `
+/427            0           0     0     644     70000     `
+/461            0           0     0     644     322904    `
+/475            0           0     0     644     11600     `
+/499            0           0     0     644     15960     `
+/522            0           0     0     644     211920    `
+/542            0           0     0     644     2688      `
+/568            0           0     0     644     207128    `

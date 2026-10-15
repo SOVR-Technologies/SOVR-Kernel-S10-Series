@@ -1,0 +1,11 @@
+!<thin>
+//                                              90        `
+exynos_perf_ncmemcpy.o/
+exynos_perf_cpuidle.o/
+exynos_perf_cpu.o/
+exynos_perf_cpufreq.o/
+
+/0              0           0     0     644     373832    `
+/24             0           0     0     644     142536    `
+/47             0           0     0     644     1008      `
+/66             0           0     0     644     168472    `

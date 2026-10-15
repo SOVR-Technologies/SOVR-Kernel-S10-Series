@@ -1,0 +1,19 @@
+!<thin>
+//                                              148       `
+usb_notify.o/
+usb_notify_sysfs.o/
+dock_notify.o/
+host_notify_class.o/
+external_notify.o/
+usblog_proc_notify.o/
+usb_notifier.o/
+usb_power_notify.o/
+
+/0              0           0     0     644     375520    `
+/14             0           0     0     644     188280    `
+/34             0           0     0     644     160584    `
+/49             0           0     0     644     147312    `
+/70             0           0     0     644     113816    `
+/89             0           0     0     644     253552    `
+/111            0           0     0     644     222760    `
+/127            0           0     0     644     148904    `

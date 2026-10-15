@@ -1,0 +1,20 @@
+!<thin>
+//                                              140       `
+sec_log.o/
+sec_batt.o/
+sec_pm_debug.o/
+sec_nad.o/
+sec_nad_balancer.o/
+sec_hqm_device.o/
+sec_heavy_task_cpu.o/
+sec_argos.o/
+vbus_notifier.o/
+/0              0           0     0     644     162480    `
+/11             0           0     0     644     12880     `
+/23             0           0     0     644     122088    `
+/39             0           0     0     644     4336      `
+/50             0           0     0     644     4920      `
+/70             0           0     0     644     121896    `
+/88             0           0     0     644     154496    `
+/110            0           0     0     644     207832    `
+/123            0           0     0     644     108512    `

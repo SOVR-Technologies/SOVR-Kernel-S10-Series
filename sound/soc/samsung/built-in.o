@@ -1,0 +1,66 @@
+!<thin>
+//                                              552       `
+dmaengine.o/
+dp_dma.o/
+dummy_cpu_dai.o/
+vts/mailbox.o/
+vts/vts.o/
+vts/vts_dma.o/
+vts/vts_log.o/
+vts/vts_dump.o/
+abox/abox_util.o/
+abox/abox_dbg.o/
+abox/abox_dump.o/
+abox/abox_log.o/
+abox/abox_gic.o/
+abox/abox.o/
+abox/abox_soc.o/
+abox/abox_core.o/
+abox/abox_rdma.o/
+abox/abox_wdma.o/
+abox/abox_if.o/
+abox/abox_effect.o/
+abox/abox_vss.o/
+abox/abox_failsafe.o/
+abox/abox_vdma.o/
+abox/abox_msg.o/
+abox/abox_ipc.o/
+abox/abox_qos.o/
+abox/abox_mmapfd.o/
+abox/abox_cmpnt_v20.o/
+beyond_madera.o/
+jack_madera_sysfs_cb.o/
+sec_audio_sysfs.o/
+sec_audio_debug_v2.o/
+/0              0           0     0     644     194704    `
+/13             0           0     0     644     263712    `
+/23             0           0     0     644     187024    `
+/40             0           0     0     644     156064    `
+/55             0           0     0     644     409816    `
+/66             0           0     0     644     221152    `
+/81             0           0     0     644     209640    `
+/96             0           0     0     644     198920    `
+/112            0           0     0     644     151856    `
+/130            0           0     0     644     268360    `
+/147            0           0     0     644     268144    `
+/165            0           0     0     644     164480    `
+/182            0           0     0     644     160016    `
+/199            0           0     0     644     551328    `
+/212            0           0     0     644     214112    `
+/229            0           0     0     644     277344    `
+/247            0           0     0     644     447536    `
+/265            0           0     0     644     319048    `
+/283            0           0     0     644     276248    `
+/299            0           0     0     644     210648    `
+/319            0           0     0     644     207896    `
+/336            0           0     0     644     216688    `
+/358            0           0     0     644     276160    `
+/376            0           0     0     644     30328     `
+/393            0           0     0     644     212488    `
+/410            0           0     0     644     169832    `
+/427            0           0     0     644     215120    `
+/447            0           0     0     644     696624    `
+/470            0           0     0     644     379928    `
+/487            0           0     0     644     225600    `
+/511            0           0     0     644     143448    `
+/530            0           0     0     644     286136    `

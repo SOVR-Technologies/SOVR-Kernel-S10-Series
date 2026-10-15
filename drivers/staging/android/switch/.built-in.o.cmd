@@ -1,0 +1,1 @@
+cmd_drivers/staging/android/switch/built-in.o :=   rm -f drivers/staging/android/switch/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/staging/android/switch/built-in.o drivers/staging/android/switch/switch_class.o 

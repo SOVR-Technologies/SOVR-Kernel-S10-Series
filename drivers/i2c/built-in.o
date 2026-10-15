@@ -1,0 +1,18 @@
+!<thin>
+//                                              132       `
+i2c-boardinfo.o/
+i2c-core-base.o/
+i2c-core-smbus.o/
+i2c-core-of.o/
+i2c-dev.o/
+i2c-mux.o/
+busses/i2c-exynos5.o/
+busses/i2c-speedy.o/
+/0              0           0     0     644     105624    `
+/17             0           0     0     644     435952    `
+/34             0           0     0     644     285888    `
+/52             0           0     0     644     141648    `
+/67             0           0     0     644     183168    `
+/78             0           0     0     644     158504    `
+/89             0           0     0     644     286384    `
+/111            0           0     0     644     143968    `

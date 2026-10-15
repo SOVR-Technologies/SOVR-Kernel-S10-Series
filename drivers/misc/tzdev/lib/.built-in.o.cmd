@@ -1,0 +1,1 @@
+cmd_drivers/misc/tzdev/lib/built-in.o :=   rm -f drivers/misc/tzdev/lib/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/misc/tzdev/lib/built-in.o drivers/misc/tzdev/lib/circ_buf.o drivers/misc/tzdev/lib/circ_buf_packet.o 

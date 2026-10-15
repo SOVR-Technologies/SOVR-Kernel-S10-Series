@@ -1,0 +1,21 @@
+!<thin>
+//                                              150       `
+thermal_core.o/
+thermal_sysfs.o/
+thermal_helpers.o/
+thermal_hwmon.o/
+of-thermal.o/
+step_wise.o/
+power_allocator.o/
+cpu_cooling.o/
+devfreq_cooling.o/
+
+/0              0           0     0     644     503616    `
+/16             0           0     0     644     189296    `
+/33             0           0     0     644     138312    `
+/52             0           0     0     644     138776    `
+/69             0           0     0     644     192592    `
+/83             0           0     0     644     130432    `
+/96             0           0     0     644     247480    `
+/115            0           0     0     644     215576    `
+/130            0           0     0     644     164248    `

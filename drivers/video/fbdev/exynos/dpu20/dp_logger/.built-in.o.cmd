@@ -1,0 +1,1 @@
+cmd_drivers/video/fbdev/exynos/dpu20/dp_logger/built-in.o :=   rm -f drivers/video/fbdev/exynos/dpu20/dp_logger/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/video/fbdev/exynos/dpu20/dp_logger/built-in.o drivers/video/fbdev/exynos/dpu20/dp_logger/dp_logger.o drivers/video/fbdev/exynos/dpu20/dp_logger/displayport_bigdata.o 

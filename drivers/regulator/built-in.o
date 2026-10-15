@@ -1,0 +1,37 @@
+!<thin>
+//                                              266       `
+core.o/
+dummy.o/
+fixed-helper.o/
+helpers.o/
+devres.o/
+of_regulator.o/
+fixed.o/
+arizona-ldo1.o/
+arizona-micsupp.o/
+s2mps19_regulator.o/
+s2mps19_powermeter.o/
+s2mps20_regulator.o/
+s2mps20_powermeter.o/
+s2mpb02-regulator.o/
+s2mpb03.o/
+s2dos05.o/
+s2dos05_powermeter.o/
+
+/0              0           0     0     644     618184    `
+/8              0           0     0     644     152640    `
+/17             0           0     0     644     143600    `
+/33             0           0     0     644     155392    `
+/44             0           0     0     644     165944    `
+/54             0           0     0     644     186376    `
+/70             0           0     0     644     182384    `
+/79             0           0     0     644     203832    `
+/95             0           0     0     644     265512    `
+/114            0           0     0     644     323072    `
+/135            0           0     0     644     222768    `
+/157            0           0     0     644     248800    `
+/178            0           0     0     644     178344    `
+/200            0           0     0     644     204400    `
+/221            0           0     0     644     221720    `
+/232            0           0     0     644     267720    `
+/243            0           0     0     644     162536    `

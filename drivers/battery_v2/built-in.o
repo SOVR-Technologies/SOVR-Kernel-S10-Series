@@ -1,0 +1,25 @@
+!<thin>
+//                                              196       `
+sec_battery.o/
+sec_battery_sysfs.o/
+sec_battery_dt.o/
+sec_adc.o/
+sec_cisd.o/
+sec_step_charging.o/
+sec_battery_misc.o/
+battery_notifier.o/
+max77705_fuelgauge.o/
+max77705_charger.o/
+mfc_charger.o/
+
+/0              0           0     0     644     812056    `
+/15             0           0     0     644     397736    `
+/36             0           0     0     644     401424    `
+/54             0           0     0     644     205456    `
+/65             0           0     0     644     262160    `
+/77             0           0     0     644     206808    `
+/98             0           0     0     644     231168    `
+/118            0           0     0     644     122728    `
+/138            0           0     0     644     435712    `
+/160            0           0     0     644     459952    `
+/180            0           0     0     644     760448    `
