@@ -1,9 +1,9 @@
-ufshcd.o: drivers/scsi/ufs/ufshcd.c include/linux/kconfig.h \
-  include/generated/autoconf.h include/linux/compiler_types.h \
-  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  include/linux/sec_debug.h include/linux/sizes.h \
-  include/uapi/linux/const.h include/linux/reboot.h \
-  include/linux/notifier.h include/linux/errno.h \
+drivers/scsi/ufs/.tmp_ufshcd.o: drivers/scsi/ufs/ufshcd.c \
+  include/linux/kconfig.h include/generated/autoconf.h \
+  include/linux/compiler_types.h include/linux/compiler-gcc.h \
+  include/linux/compiler-clang.h include/linux/sec_debug.h \
+  include/linux/sizes.h include/uapi/linux/const.h \
+  include/linux/reboot.h include/linux/notifier.h include/linux/errno.h \
   include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \

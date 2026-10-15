@@ -250,4 +250,5 @@ uhid.o: drivers/hid/uhid.c include/linux/kconfig.h \
   include/uapi/linux/fb.h include/linux/i2c.h include/linux/rtmutex.h \
   include/linux/irqdomain.h include/linux/of.h include/linux/property.h \
   include/linux/fwnode.h include/uapi/linux/i2c.h \
-  include/linux/backlight.h
+  include/linux/backlight.h include/linux/eventpoll.h \
+  include/uapi/linux/eventpoll.h include/uapi/linux/kcmp.h
