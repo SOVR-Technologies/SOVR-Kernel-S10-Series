@@ -59,15 +59,6 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
   include/uapi/linux/byteorder/little_endian.h \
   include/linux/swab.h \
   include/uapi/linux/swab.h \
-  include/linux/compiler.h \
-    $(wildcard include/config/trace/branch/profiling.h) \
-    $(wildcard include/config/profile/all/branches.h) \
-    $(wildcard include/config/stack/validation.h) \
-    $(wildcard include/config/kasan.h) \
-  arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h \
-    $(wildcard include/config/smp.h) \
-  include/linux/kasan-checks.h \
   arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h \
   include/linux/byteorder/generic.h \
@@ -116,8 +107,19 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
     $(wildcard include/config/trim/unused/ksyms.h) \
     $(wildcard include/config/unused/symbols.h) \
   arch/arm64/include/asm/linkage.h \
+  include/linux/compiler.h \
+    $(wildcard include/config/trace/branch/profiling.h) \
+    $(wildcard include/config/profile/all/branches.h) \
+    $(wildcard include/config/stack/validation.h) \
+    $(wildcard include/config/kasan.h) \
+  arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h \
+    $(wildcard include/config/smp.h) \
+  include/linux/kasan-checks.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -155,7 +157,6 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -387,7 +388,6 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
     $(wildcard include/config/debug/locking/api/selftests.h) \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -412,6 +412,8 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
   include/asm-generic/percpu.h \
   include/linux/percpu-defs.h \
     $(wildcard include/config/debug/force/weak/per/cpu.h) \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/wait.h \
   include/uapi/linux/wait.h \
   include/linux/fcntl.h \
@@ -923,8 +925,6 @@ deps_net/ipv6/netfilter/nf_defrag_ipv6_hooks.o := \
     $(wildcard include/config/have/unstable/sched/clock.h) \
     $(wildcard include/config/irq/time/accounting.h) \
   include/net/flow_dissector.h \
-  include/linux/siphash.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/if_ether.h \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \

@@ -16,8 +16,8 @@ act_api.o: net/sched/act_api.c include/linux/kconfig.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -38,12 +38,11 @@ act_api.o: net/sched/act_api.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/slab.h include/linux/gfp.h include/linux/mmdebug.h \
@@ -124,7 +123,7 @@ act_api.o: net/sched/act_api.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h include/linux/fcntl.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -226,10 +225,10 @@ act_api.o: net/sched/act_api.c include/linux/kconfig.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h include/linux/kmod.h \
-  include/linux/umh.h include/linux/module.h include/linux/elf.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/linux/kmod.h include/linux/umh.h \
+  include/linux/module.h include/linux/elf.h \
   arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
   include/asm-generic/user.h include/uapi/linux/elf.h \
   include/uapi/linux/elf-em.h include/linux/moduleparam.h \

@@ -12,7 +12,8 @@ mptcp_pm.o: net/mptcp/mptcp_pm.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -175,7 +176,7 @@ mptcp_pm.o: net/mptcp/mptcp_pm.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h include/linux/fcntl.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -237,10 +238,10 @@ mptcp_pm.o: net/mptcp/mptcp_pm.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/uapi/linux/ip.h include/linux/netdevice.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/uapi/linux/ip.h include/linux/netdevice.h \
   include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
   include/asm-generic/delay.h include/linux/prefetch.h \
   include/linux/dynamic_queue_limits.h include/linux/ethtool.h \

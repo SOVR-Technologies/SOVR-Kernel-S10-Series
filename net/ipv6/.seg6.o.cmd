@@ -87,6 +87,8 @@ deps_net/ipv6/seg6.o := \
   include/linux/kasan-checks.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -133,7 +135,6 @@ deps_net/ipv6/seg6.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -187,7 +188,6 @@ deps_net/ipv6/seg6.o := \
   include/uapi/linux/socket.h \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/list.h \
     $(wildcard include/config/debug/list.h) \
@@ -255,6 +255,8 @@ deps_net/ipv6/seg6.o := \
   include/asm-generic/percpu.h \
   include/linux/percpu-defs.h \
     $(wildcard include/config/debug/force/weak/per/cpu.h) \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/wait.h \
     $(wildcard include/config/lockdep.h) \
   include/linux/spinlock.h \
@@ -713,7 +715,6 @@ deps_net/ipv6/seg6.o := \
   include/linux/vmalloc.h \
   include/linux/kasan.h \
   include/net/ipv6.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
     $(wildcard include/config/ipv6.h) \
     $(wildcard include/config/sysctl.h) \
   include/linux/ipv6.h \
@@ -926,7 +927,6 @@ deps_net/ipv6/seg6.o := \
     $(wildcard include/config/have/unstable/sched/clock.h) \
     $(wildcard include/config/irq/time/accounting.h) \
   include/net/flow_dissector.h \
-  include/linux/siphash.h \
   include/uapi/linux/if_ether.h \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \

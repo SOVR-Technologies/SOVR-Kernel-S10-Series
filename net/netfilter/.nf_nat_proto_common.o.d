@@ -12,14 +12,16 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/random.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
-  include/linux/linkage.h include/linux/stringify.h \
-  include/linux/export.h arch/arm64/include/asm/linkage.h \
+  include/linux/bug.h arch/arm64/include/asm/bug.h \
+  include/linux/stringify.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
-  include/linux/bitops.h include/linux/bits.h \
+  include/linux/kernel.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  include/linux/linkage.h include/linux/export.h \
+  arch/arm64/include/asm/linkage.h include/linux/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -43,16 +45,13 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
   arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/once.h \
-  include/linux/jump_label.h include/linux/atomic.h \
+  include/linux/build_bug.h include/linux/list.h include/linux/poison.h \
+  include/linux/once.h include/linux/jump_label.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
-  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/asm-generic/atomic-long.h include/uapi/linux/random.h \
-  include/uapi/linux/ioctl.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
@@ -73,27 +72,27 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/netfilter.h \
-  include/linux/skbuff.h include/linux/time.h include/linux/seqlock.h \
-  include/linux/spinlock.h include/linux/irqflags.h \
-  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
-  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
-  include/linux/bottom_half.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
-  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
-  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
-  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
-  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
-  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
-  include/linux/rwlock_api_smp.h include/linux/math64.h \
-  arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
-  include/linux/time64.h include/uapi/linux/time.h \
-  include/linux/rbtree.h include/linux/rcupdate.h \
-  include/linux/rcutree.h include/linux/socket.h \
-  arch/arm64/include/generated/uapi/asm/socket.h \
+  include/linux/percpu-defs.h include/linux/siphash.h \
+  include/linux/netfilter.h include/linux/skbuff.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
+  include/linux/debug-snapshot-binder.h include/linux/bottom_half.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/lockdep.h include/linux/rwlock_types.h \
+  arch/arm64/include/asm/spinlock.h arch/arm64/include/asm/processor.h \
+  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/fpsimd.h \
+  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
+  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
+  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
+  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
+  include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
+  include/asm-generic/div64.h include/linux/time64.h \
+  include/uapi/linux/time.h include/linux/rbtree.h \
+  include/linux/rcupdate.h include/linux/rcutree.h \
+  include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \
   include/uapi/asm-generic/sockios.h include/uapi/linux/sockios.h \
@@ -230,23 +229,22 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h \
-  include/uapi/linux/if.h include/uapi/linux/hdlc/ioctl.h \
-  include/linux/in.h include/uapi/linux/in.h \
-  include/linux/netfilter_defs.h include/uapi/linux/netfilter.h \
-  include/linux/netdevice.h include/linux/delay.h \
-  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/prefetch.h include/linux/dynamic_queue_limits.h \
-  include/linux/ethtool.h include/linux/compat.h \
-  include/uapi/linux/aio_abi.h include/uapi/linux/ethtool.h \
-  include/linux/if_ether.h include/net/net_namespace.h \
-  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
-  include/uapi/linux/snmp.h include/linux/u64_stats_sync.h \
-  include/net/netns/unix.h include/net/netns/packet.h \
-  include/net/netns/ipv4.h include/net/inet_frag.h \
-  include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/uapi/linux/if.h \
+  include/uapi/linux/hdlc/ioctl.h include/linux/in.h \
+  include/uapi/linux/in.h include/linux/netfilter_defs.h \
+  include/uapi/linux/netfilter.h include/linux/netdevice.h \
+  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
+  include/asm-generic/delay.h include/linux/prefetch.h \
+  include/linux/dynamic_queue_limits.h include/linux/ethtool.h \
+  include/linux/compat.h include/uapi/linux/aio_abi.h \
+  include/uapi/linux/ethtool.h include/linux/if_ether.h \
+  include/net/net_namespace.h include/net/netns/core.h \
+  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
+  include/linux/u64_stats_sync.h include/net/netns/unix.h \
+  include/net/netns/packet.h include/net/netns/ipv4.h \
+  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
   include/net/netns/mptcp.h include/net/netns/ieee802154_6lowpan.h \
   include/net/netns/sctp.h include/net/netns/dccp.h \
   include/net/netns/netfilter.h include/net/netns/x_tables.h \

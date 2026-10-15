@@ -18,7 +18,8 @@ nf_conntrack_proto_dccp.o: net/netfilter/nf_conntrack_proto_dccp.c \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,11 +40,10 @@ nf_conntrack_proto_dccp.o: net/netfilter/nf_conntrack_proto_dccp.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/sysctl.h include/linux/list.h include/linux/poison.h \
-  include/linux/rcupdate.h include/linux/atomic.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/sysctl.h include/linux/list.h \
+  include/linux/poison.h include/linux/rcupdate.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
@@ -101,10 +101,10 @@ nf_conntrack_proto_dccp.o: net/netfilter/nf_conntrack_proto_dccp.c \
   include/linux/prandom.h include/linux/percpu.h include/linux/smp.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/fcntl.h \
-  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
-  include/uapi/asm-generic/fcntl.h include/linux/fs.h \
-  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/linux/percpu-defs.h include/linux/siphash.h \
+  include/linux/fcntl.h include/uapi/linux/fcntl.h \
+  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist.h include/linux/rculist_bl.h \
   include/linux/list_bl.h include/linux/bit_spinlock.h \
@@ -229,10 +229,10 @@ nf_conntrack_proto_dccp.o: net/netfilter/nf_conntrack_proto_dccp.c \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h include/linux/dccp.h \
-  include/linux/in.h include/uapi/linux/in.h include/linux/interrupt.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/linux/dccp.h include/linux/in.h \
+  include/uapi/linux/in.h include/linux/interrupt.h \
   include/linux/irqreturn.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
   include/linux/context_tracking_state.h \

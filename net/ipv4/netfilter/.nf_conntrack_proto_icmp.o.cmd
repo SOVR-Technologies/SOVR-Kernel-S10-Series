@@ -51,6 +51,7 @@ deps_net/ipv4/netfilter/nf_conntrack_proto_icmp.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -409,7 +410,6 @@ deps_net/ipv4/netfilter/nf_conntrack_proto_icmp.o := \
     $(wildcard include/config/debug/locking/api/selftests.h) \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -423,6 +423,8 @@ deps_net/ipv4/netfilter/nf_conntrack_proto_icmp.o := \
   include/linux/percpu.h \
     $(wildcard include/config/need/per/cpu/embed/first/chunk.h) \
     $(wildcard include/config/need/per/cpu/page/first/chunk.h) \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/wait.h \
   include/uapi/linux/wait.h \
   include/linux/fcntl.h \
@@ -913,8 +915,6 @@ deps_net/ipv4/netfilter/nf_conntrack_proto_icmp.o := \
   include/uapi/linux/in6.h \
   include/uapi/linux/libc-compat.h \
     $(wildcard include/config/data.h) \
-  include/linux/siphash.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/if_ether.h \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \

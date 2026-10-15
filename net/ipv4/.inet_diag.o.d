@@ -18,7 +18,8 @@ inet_diag.o: net/ipv4/inet_diag.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,15 +40,15 @@ inet_diag.o: net/ipv4/inet_diag.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/module.h include/linux/list.h include/linux/poison.h \
-  include/linux/stat.h arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h include/linux/sched.h \
-  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
-  include/linux/pid.h include/linux/rculist.h include/linux/rcupdate.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/module.h include/linux/list.h \
+  include/linux/poison.h include/linux/stat.h \
+  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
+  include/linux/sched.h include/uapi/linux/sched.h \
+  arch/arm64/include/asm/current.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/rcupdate.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -168,10 +169,10 @@ inet_diag.o: net/ipv4/inet_diag.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h include/linux/slab.h include/linux/kmemleak.h \
-  include/linux/vmalloc.h include/linux/kasan.h include/net/icmp.h \
-  include/linux/icmp.h include/linux/skbuff.h include/linux/socket.h \
-  arch/arm64/include/generated/uapi/asm/socket.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/icmp.h include/linux/icmp.h include/linux/skbuff.h \
+  include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \
   include/uapi/asm-generic/sockios.h include/uapi/linux/sockios.h \
@@ -235,10 +236,9 @@ inet_diag.o: net/ipv4/inet_diag.c include/linux/kconfig.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h \
-  include/uapi/linux/icmp.h include/net/inet_sock.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/uapi/linux/icmp.h include/net/inet_sock.h \
   include/linux/netdevice.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
   include/linux/prefetch.h include/linux/dynamic_queue_limits.h \

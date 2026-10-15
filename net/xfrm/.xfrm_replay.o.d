@@ -19,8 +19,8 @@ xfrm_replay.o: net/xfrm/xfrm_replay.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/preempt.h \
   include/linux/linkage.h include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \
@@ -101,8 +101,8 @@ xfrm_replay.o: net/xfrm/xfrm_replay.c include/linux/kconfig.h \
   include/linux/prandom.h include/linux/percpu.h include/linux/smp.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/wait.h \
-  include/uapi/linux/wait.h include/linux/fcntl.h \
+  include/linux/percpu-defs.h include/linux/siphash.h \
+  include/linux/wait.h include/uapi/linux/wait.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -229,20 +229,20 @@ xfrm_replay.o: net/xfrm/xfrm_replay.c include/linux/kconfig.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
-  include/net/flow_dissector.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/uapi/linux/pfkeyv2.h \
-  include/uapi/linux/ipsec.h include/linux/audit.h \
-  include/linux/ptrace.h include/linux/sched/signal.h \
-  include/linux/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h include/linux/pid_namespace.h \
-  include/linux/nsproxy.h include/linux/ns_common.h \
-  include/uapi/linux/ptrace.h include/uapi/linux/audit.h \
-  include/uapi/linux/elf-em.h arch/arm64/include/asm/syscall.h \
-  include/linux/compat.h include/uapi/linux/if.h \
-  include/uapi/linux/hdlc/ioctl.h include/uapi/linux/aio_abi.h \
-  include/net/sock.h include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/net/flow_dissector.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/uapi/linux/pfkeyv2.h include/uapi/linux/ipsec.h \
+  include/linux/audit.h include/linux/ptrace.h \
+  include/linux/sched/signal.h include/linux/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  include/linux/pid_namespace.h include/linux/nsproxy.h \
+  include/linux/ns_common.h include/uapi/linux/ptrace.h \
+  include/uapi/linux/audit.h include/uapi/linux/elf-em.h \
+  arch/arm64/include/asm/syscall.h include/linux/compat.h \
+  include/uapi/linux/if.h include/uapi/linux/hdlc/ioctl.h \
+  include/uapi/linux/aio_abi.h include/net/sock.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
   include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \

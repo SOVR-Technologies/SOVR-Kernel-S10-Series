@@ -16,10 +16,10 @@ nf_conntrack_labels.o: net/netfilter/nf_conntrack_labels.c \
   include/net/netfilter/nf_conntrack.h \
   include/linux/netfilter/nf_conntrack_common.h \
   include/uapi/linux/netfilter/nf_conntrack_common.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -50,10 +50,9 @@ nf_conntrack_labels.o: net/netfilter/nf_conntrack_labels.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
   include/linux/netfilter/nf_conntrack_tcp.h \
   include/uapi/linux/netfilter/nf_conntrack_tcp.h \
   include/linux/netfilter/nf_conntrack_dccp.h \
@@ -111,8 +110,8 @@ nf_conntrack_labels.o: net/netfilter/nf_conntrack_labels.c \
   include/linux/prandom.h include/linux/percpu.h include/linux/smp.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/wait.h \
-  include/uapi/linux/wait.h include/linux/fcntl.h \
+  include/linux/percpu-defs.h include/linux/siphash.h \
+  include/linux/wait.h include/uapi/linux/wait.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -241,23 +240,22 @@ nf_conntrack_labels.o: net/netfilter/nf_conntrack_labels.c \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h \
-  include/net/ip_tunnels.h include/linux/if_tunnel.h include/linux/ip.h \
-  include/uapi/linux/ip.h include/uapi/linux/if_tunnel.h \
-  include/uapi/linux/if.h include/uapi/linux/hdlc/ioctl.h \
-  include/linux/u64_stats_sync.h include/linux/netdevice.h \
-  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
-  include/asm-generic/delay.h include/linux/prefetch.h \
-  include/linux/dynamic_queue_limits.h include/linux/ethtool.h \
-  include/linux/compat.h include/uapi/linux/aio_abi.h \
-  include/uapi/linux/ethtool.h include/linux/if_ether.h \
-  include/net/net_namespace.h include/net/netns/core.h \
-  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
-  include/net/netns/unix.h include/net/netns/packet.h \
-  include/net/netns/ipv4.h include/net/inet_frag.h \
-  include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/net/ip_tunnels.h include/linux/if_tunnel.h \
+  include/linux/ip.h include/uapi/linux/ip.h \
+  include/uapi/linux/if_tunnel.h include/uapi/linux/if.h \
+  include/uapi/linux/hdlc/ioctl.h include/linux/u64_stats_sync.h \
+  include/linux/netdevice.h include/linux/delay.h \
+  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
+  include/linux/prefetch.h include/linux/dynamic_queue_limits.h \
+  include/linux/ethtool.h include/linux/compat.h \
+  include/uapi/linux/aio_abi.h include/uapi/linux/ethtool.h \
+  include/linux/if_ether.h include/net/net_namespace.h \
+  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
+  include/uapi/linux/snmp.h include/net/netns/unix.h \
+  include/net/netns/packet.h include/net/netns/ipv4.h \
+  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
   include/net/netns/mptcp.h include/net/netns/ieee802154_6lowpan.h \
   include/net/netns/sctp.h include/net/netns/dccp.h \
   include/net/netns/netfilter.h include/linux/netfilter_defs.h \
