@@ -12,7 +12,8 @@ sysrq.o: drivers/tty/sysrq.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -270,10 +271,9 @@ sysrq.o: drivers/tty/sysrq.c include/linux/kconfig.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
   include/linux/bvec.h include/linux/freezer.h include/linux/vt_kern.h \
-  include/linux/vt.h include/uapi/linux/vt.h include/linux/kd.h \
-  include/uapi/linux/kd.h include/linux/console_struct.h \
-  include/linux/consolemap.h include/linux/oom.h \
-  include/uapi/linux/oom.h include/linux/input.h \
+  include/linux/vt.h include/uapi/linux/vt.h include/uapi/linux/kd.h \
+  include/linux/console_struct.h include/linux/consolemap.h \
+  include/linux/oom.h include/uapi/linux/oom.h include/linux/input.h \
   include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
   include/linux/sec_debug.h include/linux/irq.h \
   include/linux/irqhandler.h include/linux/io.h \

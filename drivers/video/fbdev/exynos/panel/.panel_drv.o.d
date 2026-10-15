@@ -17,8 +17,8 @@ panel_drv.o: drivers/video/fbdev/exynos/panel/panel_drv.c \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/list.h include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \

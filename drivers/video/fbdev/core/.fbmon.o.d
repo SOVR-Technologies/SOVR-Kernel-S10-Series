@@ -24,8 +24,8 @@ fbmon.o: drivers/video/fbdev/core/fbmon.c include/linux/kconfig.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -46,20 +46,19 @@ fbmon.o: drivers/video/fbdev/core/fbmon.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/kgdb.h \
-  include/linux/ptrace.h include/linux/sched.h \
-  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
-  include/linux/pid.h include/linux/rculist.h include/linux/list.h \
-  include/linux/poison.h include/linux/rcupdate.h \
-  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
-  include/linux/debug-snapshot-binder.h include/linux/preempt.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/kgdb.h include/linux/ptrace.h \
+  include/linux/sched.h include/uapi/linux/sched.h \
+  arch/arm64/include/asm/current.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/list.h include/linux/poison.h \
+  include/linux/rcupdate.h include/linux/irqflags.h \
+  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
+  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
+  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \

@@ -23,7 +23,8 @@ tty_io.o: drivers/tty/tty_io.c include/linux/kconfig.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -44,13 +45,12 @@ tty_io.o: drivers/tty/tty_io.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/signal_types.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/signal.h \
-  arch/arm64/include/uapi/asm/signal.h include/asm-generic/signal.h \
-  include/uapi/asm-generic/signal.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/signal_types.h \
+  include/linux/list.h include/linux/poison.h \
+  include/uapi/linux/signal.h arch/arm64/include/uapi/asm/signal.h \
+  include/asm-generic/signal.h include/uapi/asm-generic/signal.h \
   include/uapi/asm-generic/signal-defs.h \
   arch/arm64/include/uapi/asm/sigcontext.h \
   arch/arm64/include/uapi/asm/siginfo.h \
@@ -219,15 +219,15 @@ tty_io.o: drivers/tty/tty_io.c include/linux/kconfig.h \
   include/uapi/linux/tty.h include/linux/tty_flip.h \
   include/linux/devpts_fs.h include/linux/file.h include/linux/fdtable.h \
   include/linux/nospec.h include/linux/console.h include/linux/ctype.h \
-  include/linux/kd.h include/uapi/linux/kd.h include/linux/mm.h \
-  include/linux/range.h include/linux/percpu-refcount.h \
-  include/linux/page_ext.h include/linux/stacktrace.h \
-  include/linux/stackdepot.h include/linux/page_ref.h \
-  include/linux/page-flags.h include/linux/tracepoint-defs.h \
-  include/linux/memremap.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/uapi/linux/kd.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/memremap.h \
+  include/linux/huge_mm.h include/linux/sched/coredump.h \
+  include/linux/vmstat.h include/linux/vm_event_item.h \
+  include/linux/poll.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/proc_fs.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
   include/linux/elf.h arch/arm64/include/asm/elf.h \

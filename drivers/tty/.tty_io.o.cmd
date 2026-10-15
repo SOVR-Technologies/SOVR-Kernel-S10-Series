@@ -91,6 +91,8 @@ deps_drivers/tty/tty_io.o := \
   arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -137,7 +139,6 @@ deps_drivers/tty/tty_io.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -824,7 +825,6 @@ deps_drivers/tty/tty_io.o := \
     $(wildcard include/config/hw/console.h) \
     $(wildcard include/config/vga/console.h) \
   include/linux/ctype.h \
-  include/linux/kd.h \
   include/uapi/linux/kd.h \
   include/linux/mm.h \
     $(wildcard include/config/have/arch/mmap/rnd/bits.h) \
