@@ -60,6 +60,7 @@ deps_drivers/thermal/cpu_cooling.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -808,6 +809,7 @@ deps_drivers/thermal/cpu_cooling.o := \
   include/linux/pm_opp.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \

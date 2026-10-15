@@ -60,6 +60,7 @@ deps_drivers/media/v4l2-core/v4l2-trace.o := \
     $(wildcard include/config/lbdaf.h) \
     $(wildcard include/config/arch/dma/addr/t/64bit.h) \
     $(wildcard include/config/phys/addr/t/64bit.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
@@ -978,6 +979,7 @@ deps_drivers/media/v4l2-core/v4l2-trace.o := \
   include/uapi/linux/aio_abi.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \

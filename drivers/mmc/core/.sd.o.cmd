@@ -53,6 +53,7 @@ deps_drivers/mmc/core/sd.o := \
   include/uapi/asm-generic/errno.h \
   include/uapi/asm-generic/errno-base.h \
   include/linux/sizes.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/slab.h \
     $(wildcard include/config/debug/slab.h) \

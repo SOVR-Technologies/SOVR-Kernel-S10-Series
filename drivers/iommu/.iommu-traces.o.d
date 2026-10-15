@@ -20,11 +20,12 @@ iommu-traces.o: drivers/iommu/iommu-traces.c include/linux/kconfig.h \
   include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h include/linux/linkage.h \
-  include/linux/stringify.h include/linux/export.h \
-  arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/list.h include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/linkage.h include/linux/stringify.h \
+  include/linux/export.h arch/arm64/include/asm/linkage.h \
+  include/linux/bitops.h include/linux/bits.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \

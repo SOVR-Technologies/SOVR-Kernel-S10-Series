@@ -18,7 +18,8 @@ fixed_phy.o: drivers/net/phy/fixed_phy.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,15 +40,15 @@ fixed_phy.o: drivers/net/phy/fixed_phy.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/module.h include/linux/list.h include/linux/poison.h \
-  include/linux/stat.h arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h include/linux/sched.h \
-  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
-  include/linux/pid.h include/linux/rculist.h include/linux/rcupdate.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/module.h include/linux/list.h \
+  include/linux/poison.h include/linux/stat.h \
+  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
+  include/linux/sched.h include/uapi/linux/sched.h \
+  arch/arm64/include/asm/current.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/rcupdate.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -212,9 +213,9 @@ fixed_phy.o: drivers/net/phy/fixed_phy.c include/linux/kconfig.h \
   include/linux/skbuff.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/net/checksum.h include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/net/checksum.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
@@ -240,17 +241,16 @@ fixed_phy.o: drivers/net/phy/fixed_phy.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/linux/phy.h include/linux/mdio.h \
-  include/uapi/linux/mdio.h include/linux/phy_fixed.h include/linux/of.h \
-  include/linux/property.h include/linux/fwnode.h include/linux/gpio.h \
-  include/asm-generic/gpio.h include/linux/gpio/driver.h \
-  include/linux/irq.h include/linux/irqhandler.h \
-  include/linux/irqreturn.h include/linux/io.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h include/linux/phy.h \
+  include/linux/mdio.h include/uapi/linux/mdio.h \
+  include/linux/phy_fixed.h include/linux/of.h include/linux/property.h \
+  include/linux/fwnode.h include/linux/gpio.h include/asm-generic/gpio.h \
+  include/linux/gpio/driver.h include/linux/irq.h \
+  include/linux/irqhandler.h include/linux/irqreturn.h \
+  include/linux/io.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
   include/linux/irqchip/chained_irq.h include/linux/irqdomain.h \

@@ -18,7 +18,8 @@ core.o: drivers/char/hw_random/core.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,14 +40,13 @@ core.o: drivers/char/hw_random/core.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
-  include/linux/list.h include/linux/poison.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h arch/arm64/include/generated/asm/delay.h \
+  include/asm-generic/delay.h include/linux/device.h \
+  include/linux/ioport.h include/linux/kobject.h include/linux/list.h \
+  include/linux/poison.h include/linux/sysfs.h include/linux/kernfs.h \
+  include/linux/err.h arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h arch/arm64/include/asm/current.h \
   include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
@@ -191,7 +191,10 @@ core.o: drivers/char/hw_random/core.c include/linux/kconfig.h \
   include/linux/pm.h include/linux/ratelimit.h include/linux/slab.h \
   include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
-  include/linux/hw_random.h include/linux/kthread.h \
+  include/linux/hw_random.h include/linux/random.h include/linux/once.h \
+  include/uapi/linux/random.h include/linux/irqnr.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/linux/siphash.h include/linux/kthread.h \
   include/linux/sched/signal.h include/linux/signal.h \
   include/linux/sched/jobctl.h include/linux/sched/task.h \
   include/linux/miscdevice.h include/uapi/linux/major.h \
@@ -201,10 +204,8 @@ core.o: drivers/char/hw_random/core.c include/linux/kconfig.h \
   include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
   include/linux/moduleparam.h include/linux/rbtree_latch.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/random.h \
-  include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/asm-generic/module.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \

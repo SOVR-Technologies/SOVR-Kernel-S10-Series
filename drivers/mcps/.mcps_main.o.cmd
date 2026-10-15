@@ -72,6 +72,7 @@ deps_drivers/mcps/mcps_main.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -674,7 +675,6 @@ deps_drivers/mcps/mcps_main.o := \
   include/uapi/linux/socket.h \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -685,6 +685,8 @@ deps_drivers/mcps/mcps_main.o := \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/fcntl.h \
   include/uapi/linux/fcntl.h \
     $(wildcard include/config/five/pa/feature.h) \
@@ -940,8 +942,6 @@ deps_drivers/mcps/mcps_main.o := \
   include/uapi/linux/in6.h \
   include/uapi/linux/libc-compat.h \
     $(wildcard include/config/data.h) \
-  include/linux/siphash.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/if_ether.h \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \
@@ -1123,6 +1123,7 @@ deps_drivers/mcps/mcps_main.o := \
   include/linux/inet.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \

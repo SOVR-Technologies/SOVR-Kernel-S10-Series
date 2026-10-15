@@ -28,6 +28,8 @@ deps_drivers/thermal/thermal_hwmon.o := \
     $(wildcard include/config/64bit.h) \
   include/uapi/asm-generic/bitsperlong.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/linux/compiler.h \
     $(wildcard include/config/trace/branch/profiling.h) \
@@ -112,7 +114,6 @@ deps_drivers/thermal/thermal_hwmon.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
-  include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
     $(wildcard include/config/debug/atomic/sleep.h) \

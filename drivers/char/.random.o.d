@@ -16,8 +16,8 @@ random.o: drivers/char/random.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/pid.h \
   include/linux/rculist.h include/linux/list.h include/linux/types.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -171,8 +171,8 @@ random.o: drivers/char/random.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h include/linux/poll.h include/linux/fs.h \
-  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/poll.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist_bl.h include/linux/list_bl.h \
   include/linux/bit_spinlock.h include/linux/lockref.h \
@@ -224,8 +224,7 @@ random.o: drivers/char/random.c include/linux/kconfig.h \
   include/linux/tracepoint-defs.h include/linux/memremap.h \
   include/linux/huge_mm.h include/linux/sched/coredump.h \
   include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/linux/kthread.h include/linux/cryptohash.h \
-  include/linux/fips.h include/linux/ptrace.h \
+  include/linux/kthread.h include/linux/ptrace.h \
   include/linux/sched/signal.h include/linux/signal.h \
   include/linux/sched/jobctl.h include/linux/sched/task.h \
   include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
@@ -265,9 +264,5 @@ random.o: drivers/char/random.c include/linux/kconfig.h \
   include/linux/user_namespace.h include/linux/cgroup-defs.h \
   include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
   include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
-  include/linux/freezer.h include/crypto/chacha20.h \
-  include/crypto/skcipher.h include/linux/crypto.h \
-  include/trace/events/random.h include/linux/writeback.h \
-  include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/trace/define_trace.h include/trace/trace_events.h \
-  include/trace/perf.h
+  include/crypto/chacha20.h include/crypto/skcipher.h \
+  include/linux/crypto.h include/crypto/blake2s.h

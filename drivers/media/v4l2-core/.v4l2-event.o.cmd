@@ -58,6 +58,7 @@ deps_drivers/media/v4l2-core/v4l2-event.o := \
     $(wildcard include/config/lbdaf.h) \
     $(wildcard include/config/arch/dma/addr/t/64bit.h) \
     $(wildcard include/config/phys/addr/t/64bit.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \

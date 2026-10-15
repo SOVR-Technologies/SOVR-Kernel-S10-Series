@@ -31,6 +31,7 @@ deps_drivers/base/dma-contiguous.o := \
   arch/arm64/include/asm/page-def.h \
     $(wildcard include/config/arm64/page/shift.h) \
     $(wildcard include/config/arm64/cont/shift.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/personality.h \
   include/uapi/linux/personality.h \

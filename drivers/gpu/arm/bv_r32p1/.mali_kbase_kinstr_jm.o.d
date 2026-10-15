@@ -29,7 +29,8 @@ mali_kbase_kinstr_jm.o: drivers/gpu/arm/bv_r32p1/mali_kbase_kinstr_jm.c \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -50,10 +51,9 @@ mali_kbase_kinstr_jm.o: drivers/gpu/arm/bv_r32p1/mali_kbase_kinstr_jm.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
   drivers/gpu/arm/bv_r32p1/mali_kbase.h \
   drivers/gpu/arm/bv_r32p1/mali_malisw.h \
   drivers/gpu/arm/bv_r32p1/mali_kbase_debug.h include/linux/highmem.h \

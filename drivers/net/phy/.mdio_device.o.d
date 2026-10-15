@@ -21,8 +21,8 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -43,11 +43,10 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
@@ -201,9 +200,10 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -239,14 +239,14 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/linux/mod_devicetable.h \
-  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
-  include/linux/elf.h arch/arm64/include/asm/elf.h \
-  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
-  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
-  include/linux/moduleparam.h include/linux/rbtree_latch.h \
-  include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/phy.h
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/linux/mod_devicetable.h include/linux/module.h \
+  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/phy.h

@@ -8,6 +8,7 @@ thermal_hwmon.o: drivers/thermal/thermal_hwmon.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/bitsperlong.h \
   include/asm-generic/bitsperlong.h \
   include/uapi/asm-generic/bitsperlong.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h include/linux/compiler.h \
   include/uapi/linux/types.h include/uapi/linux/posix_types.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -38,7 +39,7 @@ thermal_hwmon.o: drivers/thermal/thermal_hwmon.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \

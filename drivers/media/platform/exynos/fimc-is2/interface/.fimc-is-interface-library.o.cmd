@@ -20,17 +20,25 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
     $(wildcard include/config/lto/clang.h) \
     $(wildcard include/config/ftrace/mcount/record.h) \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/64bit.h) \
     $(wildcard include/config/arch/random.h) \
-  include/linux/list.h \
-    $(wildcard include/config/debug/list.h) \
-  include/linux/types.h \
-    $(wildcard include/config/have/uid16.h) \
-    $(wildcard include/config/uid16.h) \
-    $(wildcard include/config/lbdaf.h) \
-    $(wildcard include/config/arch/dma/addr/t/64bit.h) \
-    $(wildcard include/config/phys/addr/t/64bit.h) \
+    $(wildcard include/config/smp.h) \
+  include/linux/bug.h \
+    $(wildcard include/config/generic/bug.h) \
+    $(wildcard include/config/bug/on/data/corruption.h) \
+  arch/arm64/include/asm/bug.h \
+  include/linux/stringify.h \
+  arch/arm64/include/asm/asm-bug.h \
+    $(wildcard include/config/debug/bugverbose.h) \
+  arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h \
+    $(wildcard include/config/bug.h) \
+    $(wildcard include/config/generic/bug/relative/pointers.h) \
+  include/linux/compiler.h \
+    $(wildcard include/config/trace/branch/profiling.h) \
+    $(wildcard include/config/profile/all/branches.h) \
+    $(wildcard include/config/stack/validation.h) \
+    $(wildcard include/config/kasan.h) \
   include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
   include/uapi/asm-generic/types.h \
@@ -44,11 +52,11 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
   include/uapi/linux/stddef.h \
   arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h \
-  include/linux/poison.h \
-    $(wildcard include/config/illegal/pointer/value.h) \
-    $(wildcard include/config/page/poisoning/zero.h) \
-  include/uapi/linux/const.h \
+  arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h \
   include/linux/kernel.h \
+    $(wildcard include/config/lbdaf.h) \
     $(wildcard include/config/preempt/voluntary.h) \
     $(wildcard include/config/debug/atomic/sleep.h) \
     $(wildcard include/config/mmu.h) \
@@ -60,7 +68,6 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
   include/linux/linkage.h \
     $(wildcard include/config/rkp/kdp.h) \
     $(wildcard include/config/rkp/cfp/jopp.h) \
-  include/linux/stringify.h \
   include/linux/export.h \
     $(wildcard include/config/have/underscore/symbol/prefix.h) \
     $(wildcard include/config/modules.h) \
@@ -69,17 +76,15 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
     $(wildcard include/config/trim/unused/ksyms.h) \
     $(wildcard include/config/unused/symbols.h) \
   arch/arm64/include/asm/linkage.h \
-  include/linux/compiler.h \
-    $(wildcard include/config/trace/branch/profiling.h) \
-    $(wildcard include/config/profile/all/branches.h) \
-    $(wildcard include/config/stack/validation.h) \
-    $(wildcard include/config/kasan.h) \
-  arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h \
-    $(wildcard include/config/smp.h) \
-  include/linux/kasan-checks.h \
+  include/linux/types.h \
+    $(wildcard include/config/have/uid16.h) \
+    $(wildcard include/config/uid16.h) \
+    $(wildcard include/config/arch/dma/addr/t/64bit.h) \
+    $(wildcard include/config/phys/addr/t/64bit.h) \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -135,6 +140,11 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
     $(wildcard include/config/arm64/64k/pages.h) \
   arch/arm64/include/asm/compiler.h \
   include/linux/build_bug.h \
+  include/linux/list.h \
+    $(wildcard include/config/debug/list.h) \
+  include/linux/poison.h \
+    $(wildcard include/config/illegal/pointer/value.h) \
+    $(wildcard include/config/page/poisoning/zero.h) \
   include/linux/once.h \
   include/linux/jump_label.h \
     $(wildcard include/config/jump/label.h) \
@@ -152,16 +162,6 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
   arch/arm64/include/asm/insn.h \
   arch/arm64/include/asm/atomic_lse.h \
   arch/arm64/include/asm/cmpxchg.h \
-  include/linux/bug.h \
-    $(wildcard include/config/generic/bug.h) \
-    $(wildcard include/config/bug/on/data/corruption.h) \
-  arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h \
-    $(wildcard include/config/debug/bugverbose.h) \
-  arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h \
-    $(wildcard include/config/bug.h) \
-    $(wildcard include/config/generic/bug/relative/pointers.h) \
   include/asm-generic/atomic-long.h \
   include/uapi/linux/random.h \
   include/uapi/linux/ioctl.h \
@@ -243,6 +243,8 @@ deps_drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.
   include/asm-generic/percpu.h \
   include/linux/percpu-defs.h \
     $(wildcard include/config/debug/force/weak/per/cpu.h) \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/firmware.h \
     $(wildcard include/config/fw/loader.h) \
   include/linux/gfp.h \

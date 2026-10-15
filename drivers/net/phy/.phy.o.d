@@ -18,7 +18,8 @@ phy.o: drivers/net/phy/phy.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,12 +40,11 @@ phy.o: drivers/net/phy/phy.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/uapi/linux/unistd.h arch/arm64/include/asm/unistd.h \
@@ -203,9 +203,10 @@ phy.o: drivers/net/phy/phy.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -241,15 +242,14 @@ phy.o: drivers/net/phy/phy.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/net/net_namespace.h \
-  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
-  include/uapi/linux/snmp.h include/linux/u64_stats_sync.h \
-  include/net/netns/unix.h include/net/netns/packet.h \
-  include/net/netns/ipv4.h include/net/inet_frag.h \
-  include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/net/net_namespace.h include/net/netns/core.h \
+  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
+  include/linux/u64_stats_sync.h include/net/netns/unix.h \
+  include/net/netns/packet.h include/net/netns/ipv4.h \
+  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
   include/net/netns/mptcp.h include/net/netns/ieee802154_6lowpan.h \
   include/net/netns/sctp.h include/net/netns/dccp.h \
   include/net/netns/netfilter.h include/linux/netfilter_defs.h \

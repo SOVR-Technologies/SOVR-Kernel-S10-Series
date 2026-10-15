@@ -12,9 +12,10 @@ phy-c45.o: drivers/net/phy/phy-c45.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
-  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h include/linux/compiler.h \
+  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -41,10 +42,9 @@ phy-c45.o: drivers/net/phy/phy-c45.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/compat.h include/linux/stat.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/compat.h include/linux/stat.h \
   arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
   include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
   include/linux/sched.h include/uapi/linux/sched.h \
@@ -192,9 +192,10 @@ phy-c45.o: drivers/net/phy/phy-c45.c include/linux/kconfig.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -231,11 +232,10 @@ phy-c45.o: drivers/net/phy/phy-c45.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/linux/mdio.h include/uapi/linux/mdio.h \
-  include/linux/mii.h include/uapi/linux/mii.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h include/linux/mdio.h \
+  include/uapi/linux/mdio.h include/linux/mii.h include/uapi/linux/mii.h \
   include/linux/mod_devicetable.h include/linux/phy.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
   include/linux/elf.h arch/arm64/include/asm/elf.h \

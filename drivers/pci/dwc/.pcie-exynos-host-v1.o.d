@@ -20,8 +20,8 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -42,11 +42,10 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/notifier.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/mutex.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/notifier.h \
+  include/linux/errno.h include/uapi/linux/errno.h include/linux/mutex.h \
   arch/arm64/include/asm/current.h include/linux/list.h \
   include/linux/poison.h include/linux/spinlock_types.h \
   arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
@@ -260,7 +259,8 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/pci-epf.h drivers/pci/dwc/pcie-exynos-host-v1.h \
   include/linux/kthread.h include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/linux/shm_ipc.h include/linux/soc/samsung/exynos-soc.h \
+  include/linux/siphash.h include/linux/shm_ipc.h \
+  include/linux/soc/samsung/exynos-soc.h \
   include/soc/samsung/exynos-modem-ctrl.h include/linux/skbuff.h \
   include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
@@ -276,7 +276,6 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/asm-generic/checksum.h include/linux/netdev_features.h \
   include/linux/sched/clock.h include/net/flow_dissector.h \
   include/linux/in6.h include/uapi/linux/in6.h \
-  include/uapi/linux/libc-compat.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h
+  include/uapi/linux/libc-compat.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h

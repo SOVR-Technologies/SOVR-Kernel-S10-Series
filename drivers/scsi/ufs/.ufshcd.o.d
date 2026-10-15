@@ -1,7 +1,7 @@
 ufshcd.o: drivers/scsi/ufs/ufshcd.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  include/linux/sec_debug.h include/linux/sizes.h \
+  include/linux/sec_debug.h include/linux/sizes.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/reboot.h \
   include/linux/notifier.h include/linux/errno.h \
   include/uapi/linux/errno.h \

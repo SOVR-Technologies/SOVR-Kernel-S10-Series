@@ -18,17 +18,16 @@ sec_ts.o: drivers/input/touchscreen/sec_ts/y771/sec_ts.c \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/swab.h \
-  include/uapi/linux/swab.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h \
-  arch/arm64/include/generated/uapi/asm/swab.h \
+  include/uapi/linux/swab.h arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   include/linux/unaligned/access_ok.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -44,13 +43,12 @@ sec_ts.o: drivers/input/touchscreen/sec_ts/y771/sec_ts.c \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/unaligned/generic.h include/linux/completion.h \
-  include/linux/wait.h include/linux/list.h include/linux/poison.h \
-  include/linux/spinlock.h include/linux/preempt.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/unaligned/generic.h \
+  include/linux/completion.h include/linux/wait.h include/linux/list.h \
+  include/linux/poison.h include/linux/spinlock.h \
+  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \

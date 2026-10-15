@@ -15,6 +15,7 @@ input.o: drivers/input/input.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/types.h include/linux/idr.h \
   include/linux/radix-tree.h include/linux/bitops.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -43,11 +44,10 @@ input.o: drivers/input/input.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/list.h include/linux/poison.h include/linux/preempt.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/list.h include/linux/poison.h \
+  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
@@ -228,8 +228,8 @@ input.o: drivers/input/input.c include/linux/kconfig.h \
   arch/arm64/include/asm/module.h include/asm-generic/module.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/uapi/linux/major.h include/linux/proc_fs.h \
-  include/linux/poll.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/major.h \
+  include/linux/proc_fs.h include/linux/poll.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \

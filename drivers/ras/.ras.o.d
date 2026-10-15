@@ -23,8 +23,9 @@ ras.o: drivers/ras/ras.c include/linux/kconfig.h \
   include/linux/fs.h include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h include/linux/bitops.h include/linux/bits.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \

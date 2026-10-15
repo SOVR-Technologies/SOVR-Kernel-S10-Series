@@ -7,6 +7,7 @@ v4l2-fh.o: drivers/media/v4l2-core/v4l2-fh.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/bitsperlong.h \
   include/asm-generic/bitsperlong.h \
   include/uapi/asm-generic/bitsperlong.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h include/linux/compiler.h \
   include/uapi/linux/types.h include/uapi/linux/posix_types.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -43,12 +44,11 @@ v4l2-fh.o: drivers/media/v4l2-core/v4l2-fh.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/mmzone.h include/linux/spinlock.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/mmzone.h \
+  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \

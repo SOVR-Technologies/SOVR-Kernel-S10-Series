@@ -17,8 +17,8 @@ modem_ctrl_s5000ap.o: drivers/misc/modem_v1/modem_ctrl_s5000ap.c \
   include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/list.h include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -250,9 +250,10 @@ modem_ctrl_s5000ap.o: drivers/misc/modem_v1/modem_ctrl_s5000ap.c \
   include/linux/uio.h include/uapi/linux/uio.h \
   include/uapi/linux/socket.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/linux/prandom.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/linux/prandom.h include/linux/siphash.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h include/linux/dma-mapping.h \
@@ -263,10 +264,9 @@ modem_ctrl_s5000ap.o: drivers/misc/modem_v1/modem_ctrl_s5000ap.c \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h \
-  include/linux/wakelock.h include/linux/cdev.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/linux/wakelock.h include/linux/cdev.h \
   include/linux/netdevice.h include/linux/prefetch.h \
   include/linux/dynamic_queue_limits.h include/linux/ethtool.h \
   include/linux/compat.h include/uapi/linux/if.h \

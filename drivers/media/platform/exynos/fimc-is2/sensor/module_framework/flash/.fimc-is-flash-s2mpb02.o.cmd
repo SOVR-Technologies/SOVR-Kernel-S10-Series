@@ -88,6 +88,7 @@ deps_drivers/media/platform/exynos/fimc-is2/sensor/module_framework/flash/fimc-i
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \

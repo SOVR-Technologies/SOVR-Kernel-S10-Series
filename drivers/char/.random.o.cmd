@@ -3,9 +3,12 @@ cmd_drivers/char/random.o := ccache clang -Wp,-MD,drivers/char/.random.o.d -nost
 source_drivers/char/random.o := drivers/char/random.c
 
 deps_drivers/char/random.o := \
-    $(wildcard include/config/numa.h) \
-    $(wildcard include/config/block.h) \
     $(wildcard include/config/warn/all/unseeded/random.h) \
+    $(wildcard include/config/smp.h) \
+    $(wildcard include/config/random/trust/bootloader.h) \
+    $(wildcard include/config/random/trust/cpu.h) \
+    $(wildcard include/config/64bit.h) \
+    $(wildcard include/config/block.h) \
     $(wildcard include/config/sysctl.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
@@ -30,7 +33,6 @@ deps_drivers/char/random.o := \
     $(wildcard include/config/sched/info.h) \
     $(wildcard include/config/schedstats.h) \
     $(wildcard include/config/fair/group/sched.h) \
-    $(wildcard include/config/smp.h) \
     $(wildcard include/config/sched/walt.h) \
     $(wildcard include/config/rt/group/sched.h) \
     $(wildcard include/config/sched/use/fluid/rt.h) \
@@ -68,6 +70,7 @@ deps_drivers/char/random.o := \
     $(wildcard include/config/compat.h) \
     $(wildcard include/config/perf/events.h) \
     $(wildcard include/config/debug/preempt.h) \
+    $(wildcard include/config/numa.h) \
     $(wildcard include/config/numa/balancing.h) \
     $(wildcard include/config/task/delay/acct.h) \
     $(wildcard include/config/fault/injection.h) \
@@ -98,7 +101,6 @@ deps_drivers/char/random.o := \
   include/uapi/asm-generic/int-ll64.h \
   arch/arm64/include/uapi/asm/bitsperlong.h \
   include/asm-generic/bitsperlong.h \
-    $(wildcard include/config/64bit.h) \
   include/uapi/asm-generic/bitsperlong.h \
   include/uapi/linux/posix_types.h \
   include/linux/stddef.h \
@@ -121,6 +123,7 @@ deps_drivers/char/random.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -657,7 +660,6 @@ deps_drivers/char/random.o := \
   include/linux/vmalloc.h \
   include/linux/kasan.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -668,6 +670,8 @@ deps_drivers/char/random.o := \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/poll.h \
   include/linux/fs.h \
     $(wildcard include/config/fscrypt/sdp.h) \
@@ -892,9 +896,6 @@ deps_drivers/char/random.o := \
     $(wildcard include/config/balloon/compaction.h) \
     $(wildcard include/config/zram/lru/writeback.h) \
   include/linux/kthread.h \
-  include/linux/cryptohash.h \
-  include/linux/fips.h \
-    $(wildcard include/config/crypto/fips.h) \
   include/linux/ptrace.h \
   include/linux/sched/signal.h \
     $(wildcard include/config/sched/autogroup.h) \
@@ -1009,6 +1010,7 @@ deps_drivers/char/random.o := \
   include/uapi/linux/hdlc/ioctl.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
@@ -1045,18 +1047,10 @@ deps_drivers/char/random.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
-  include/linux/freezer.h \
   include/crypto/chacha20.h \
   include/crypto/skcipher.h \
   include/linux/crypto.h \
-  include/trace/events/random.h \
-  include/linux/writeback.h \
-  include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h \
-    $(wildcard include/config/debug/fs.h) \
-  include/trace/define_trace.h \
-  include/trace/trace_events.h \
-  include/trace/perf.h \
+  include/crypto/blake2s.h \
 
 drivers/char/random.o: $(deps_drivers/char/random.o)
 

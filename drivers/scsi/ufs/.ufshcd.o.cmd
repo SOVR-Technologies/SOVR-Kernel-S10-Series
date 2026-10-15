@@ -41,6 +41,7 @@ deps_drivers/scsi/ufs/ufshcd.o := \
     $(wildcard include/config/sec/debug/limit/backtrace.h) \
     $(wildcard include/config/sec/debug/sysrq/kmsg.h) \
   include/linux/sizes.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/reboot.h \
   include/linux/notifier.h \
@@ -1078,6 +1079,7 @@ deps_drivers/scsi/ufs/ufshcd.o := \
   include/linux/of_device.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \

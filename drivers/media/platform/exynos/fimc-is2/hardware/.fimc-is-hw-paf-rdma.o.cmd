@@ -49,6 +49,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-paf-rdma.o := \
   include/uapi/linux/stddef.h \
   arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \

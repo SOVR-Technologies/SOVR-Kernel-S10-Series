@@ -18,7 +18,8 @@ tda18271-fe.o: drivers/media/tuners/tda18271-fe.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,32 +40,32 @@ tda18271-fe.o: drivers/media/tuners/tda18271-fe.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/mutex.h arch/arm64/include/asm/current.h \
-  include/linux/list.h include/linux/poison.h \
-  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
-  include/linux/lockdep.h include/linux/rwlock_types.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/asm-generic/atomic-long.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
-  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h drivers/media/tuners/tuner-i2c.h \
-  include/linux/i2c.h include/linux/mod_devicetable.h \
-  include/linux/uuid.h include/uapi/linux/uuid.h include/linux/device.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/mutex.h \
+  arch/arm64/include/asm/current.h include/linux/list.h \
+  include/linux/poison.h include/linux/spinlock_types.h \
+  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
+  include/linux/rwlock_types.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/asm-generic/atomic-long.h arch/arm64/include/asm/processor.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  drivers/media/tuners/tuner-i2c.h include/linux/i2c.h \
+  include/linux/mod_devicetable.h include/linux/uuid.h \
+  include/uapi/linux/uuid.h include/linux/device.h \
   include/linux/ioport.h include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kernfs.h include/linux/err.h \
   arch/arm64/include/generated/uapi/asm/errno.h \

@@ -20,6 +20,7 @@ deps_arch/arm64/lib/clear_page.o := \
     $(wildcard include/config/trim/unused/ksyms.h) \
     $(wildcard include/config/unused/symbols.h) \
   arch/arm64/include/asm/linkage.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/assembler.h \
     $(wildcard include/config/cpu/big/endian.h) \

@@ -45,6 +45,7 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/dummy/gpex_tsg_dummy.o := \
   include/uapi/linux/stddef.h \
   arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \

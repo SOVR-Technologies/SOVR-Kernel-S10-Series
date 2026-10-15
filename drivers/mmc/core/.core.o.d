@@ -12,7 +12,8 @@ core.o: drivers/mmc/core/core.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -243,7 +244,7 @@ core.o: drivers/mmc/core/core.c include/linux/kconfig.h \
   include/linux/node.h include/linux/freezer.h \
   include/linux/fault-inject.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/linux/prandom.h include/linux/of.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/of.h \
   include/linux/mod_devicetable.h include/linux/property.h \
   include/linux/fwnode.h include/linux/mmc/card.h \
   include/linux/mmc/host.h include/linux/wakelock.h \

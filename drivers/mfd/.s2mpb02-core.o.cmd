@@ -62,6 +62,7 @@ deps_drivers/mfd/s2mpb02-core.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -993,6 +994,7 @@ deps_drivers/mfd/s2mpb02-core.o := \
   include/linux/of_device.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/cpuhotplug.h \
   include/linux/of_platform.h \

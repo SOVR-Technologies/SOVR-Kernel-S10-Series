@@ -823,7 +823,7 @@ EXPORT_SYMBOL(hci_mgmt_chan_unregister);
 
 static int hci_sock_release(struct socket *sock)
 {
-    /*
+#if 0
 	struct sock *sk = sock->sk;
 	struct hci_dev *hdev;
 	struct sk_buff *skb;
@@ -880,7 +880,7 @@ static int hci_sock_release(struct socket *sock)
 	sock_orphan(sk);
 	release_sock(sk);
 	sock_put(sk);
-    */
+#endif
 	return 0;
 }
 /*
@@ -965,7 +965,7 @@ static int hci_sock_bound_ioctl(struct sock *sk, unsigned int cmd,
 static int hci_sock_ioctl(struct socket *sock, unsigned int cmd,
 			  unsigned long arg)
 {
-    /*
+#if 0
 	void __user *argp = (void __user *)arg;
 	struct sock *sk = sock->sk;
 	int err;
@@ -1090,7 +1090,7 @@ static int hci_sock_ioctl(struct socket *sock, unsigned int cmd,
 done:
 	release_sock(sk);
 	return err;
-    */
+#endif
 	return 0;
 }
 
@@ -2058,7 +2058,7 @@ static struct proto hci_sk_proto = {
 static int hci_sock_create(struct net *net, struct socket *sock, int protocol,
 			   int kern)
 {
-    /*
+#if 0
 	struct sock *sk;
 
 	BT_DBG("sock %p", sock);
@@ -2083,7 +2083,7 @@ static int hci_sock_create(struct net *net, struct socket *sock, int protocol,
 	sk->sk_destruct = hci_sock_destruct;
 
 	bt_sock_link(&hci_sk_list, sk);
-    */
+#endif
 	return 0;
 }
 
