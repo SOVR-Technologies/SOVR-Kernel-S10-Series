@@ -13,8 +13,8 @@ flex_array.o: lib/flex_array.c include/linux/kconfig.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/reciprocal_div.h \
   arch/arm64/include/asm/page.h arch/arm64/include/asm/page-def.h \
-  include/uapi/linux/const.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/personality.h include/uapi/linux/personality.h \
   arch/arm64/include/asm/pgtable-types.h \
   include/asm-generic/pgtable-nopud.h \
   include/asm-generic/pgtable-nop4d-hack.h \

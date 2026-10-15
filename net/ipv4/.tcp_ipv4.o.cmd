@@ -70,6 +70,7 @@ deps_net/ipv4/tcp_ipv4.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -645,7 +646,6 @@ deps_net/ipv4/tcp_ipv4.o := \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -656,6 +656,8 @@ deps_net/ipv4/tcp_ipv4.o := \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/times.h \
   include/linux/slab.h \
     $(wildcard include/config/debug/slab.h) \
@@ -698,8 +700,6 @@ deps_net/ipv4/tcp_ipv4.o := \
   include/uapi/linux/libc-compat.h \
     $(wildcard include/config/data.h) \
   include/net/flow_dissector.h \
-  include/linux/siphash.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/if_ether.h \
   include/net/netns/core.h \
   include/net/netns/mib.h \

@@ -119,6 +119,7 @@ deps_lib/usercopy.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -571,6 +572,7 @@ deps_lib/usercopy.o := \
   arch/arm64/include/asm/mmu.h \
     $(wildcard include/config/harden/branch/predictor.h) \
   arch/arm64/include/asm/extable.h \
+  include/linux/nospec.h \
 
 lib/usercopy.o: $(deps_lib/usercopy.o)
 

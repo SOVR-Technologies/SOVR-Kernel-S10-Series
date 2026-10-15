@@ -12,9 +12,10 @@ iommu-common.o: lib/iommu-common.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
-  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h include/linux/compiler.h \
+  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -40,18 +41,18 @@ iommu-common.o: lib/iommu-common.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/linux/iommu-helper.h \
-  include/linux/iommu-common.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h include/linux/device.h \
-  include/linux/ioport.h include/linux/kobject.h include/linux/list.h \
-  include/linux/poison.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/err.h arch/arm64/include/generated/uapi/asm/errno.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/linux/iommu-helper.h include/linux/iommu-common.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/lockdep.h include/linux/rwlock_types.h \
+  include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
+  include/linux/list.h include/linux/poison.h include/linux/sysfs.h \
+  include/linux/kernfs.h include/linux/err.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h arch/arm64/include/asm/current.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \

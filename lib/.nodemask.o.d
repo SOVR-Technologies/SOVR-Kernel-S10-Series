@@ -18,7 +18,8 @@ nodemask.o: lib/nodemask.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,10 +40,10 @@ nodemask.o: lib/nodemask.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/threads.h include/linux/bitmap.h include/linux/string.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/string.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/numa.h include/linux/module.h include/linux/list.h \
   include/linux/poison.h include/linux/stat.h \
@@ -166,4 +167,4 @@ nodemask.o: lib/nodemask.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h
+  include/linux/prandom.h include/linux/siphash.h

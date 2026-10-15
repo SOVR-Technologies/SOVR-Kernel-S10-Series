@@ -24,7 +24,8 @@ raw.o: net/ipv4/raw.c include/linux/kconfig.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -45,19 +46,18 @@ raw.o: net/ipv4/raw.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/current.h \
-  include/linux/uaccess.h include/linux/sched.h \
-  include/uapi/linux/sched.h include/linux/pid.h include/linux/rculist.h \
-  include/linux/list.h include/linux/poison.h include/linux/rcupdate.h \
-  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
-  include/linux/debug-snapshot-binder.h include/linux/preempt.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/current.h include/linux/uaccess.h \
+  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/list.h include/linux/poison.h \
+  include/linux/rcupdate.h include/linux/irqflags.h \
+  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
+  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
+  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
@@ -177,9 +177,10 @@ raw.o: net/ipv4/raw.c include/linux/kconfig.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/linux/fcntl.h include/uapi/linux/fcntl.h \
-  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
-  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/linux/siphash.h include/linux/fcntl.h \
+  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
+  include/uapi/asm-generic/fcntl.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist_bl.h include/linux/list_bl.h \
   include/linux/bit_spinlock.h include/linux/lockref.h \
@@ -231,12 +232,11 @@ raw.o: net/ipv4/raw.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/net/sock.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h include/net/sock.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/netdevice.h \

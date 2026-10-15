@@ -7,6 +7,7 @@ find_bit.o: lib/find_bit.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/bitsperlong.h \
   include/asm-generic/bitsperlong.h \
   include/uapi/asm-generic/bitsperlong.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h include/linux/compiler.h \
   include/uapi/linux/types.h include/uapi/linux/posix_types.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -41,6 +42,6 @@ find_bit.o: lib/find_bit.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h

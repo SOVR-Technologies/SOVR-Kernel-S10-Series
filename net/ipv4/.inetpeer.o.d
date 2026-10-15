@@ -12,7 +12,8 @@ inetpeer.o: net/ipv4/inetpeer.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -174,10 +175,10 @@ inetpeer.o: net/ipv4/inetpeer.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/prandom.h include/linux/mm.h include/linux/mm_types.h \
-  include/linux/auxvec.h include/uapi/linux/auxvec.h \
-  arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
-  arch/arm64/include/asm/uprobes.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/mm.h \
+  include/linux/mm_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h \
   arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
   include/linux/range.h include/linux/percpu-refcount.h \
@@ -243,15 +244,14 @@ inetpeer.o: net/ipv4/inetpeer.c include/linux/kconfig.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/siphash.h include/uapi/linux/if_ether.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/uapi/linux/if_packet.h include/net/flow.h \
-  include/uapi/linux/ip.h include/linux/in.h include/uapi/linux/in.h \
-  include/net/inet_sock.h include/linux/netdevice.h \
-  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
-  include/asm-generic/delay.h include/linux/prefetch.h \
-  include/linux/dynamic_queue_limits.h include/linux/ethtool.h \
-  include/linux/compat.h include/uapi/linux/if.h \
+  include/uapi/linux/if_ether.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
+  include/net/flow.h include/uapi/linux/ip.h include/linux/in.h \
+  include/uapi/linux/in.h include/net/inet_sock.h \
+  include/linux/netdevice.h include/linux/delay.h \
+  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
+  include/linux/prefetch.h include/linux/dynamic_queue_limits.h \
+  include/linux/ethtool.h include/linux/compat.h include/uapi/linux/if.h \
   include/uapi/linux/hdlc/ioctl.h include/uapi/linux/aio_abi.h \
   include/uapi/linux/ethtool.h include/linux/if_ether.h \
   include/net/net_namespace.h include/net/netns/core.h \

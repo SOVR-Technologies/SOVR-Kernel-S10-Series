@@ -1,8 +1,7 @@
-net/bluetooth/.tmp_hci_sock.o: net/bluetooth/hci_sock.c \
-  include/linux/kconfig.h include/generated/autoconf.h \
-  include/linux/compiler_types.h include/linux/compiler-gcc.h \
-  include/linux/compiler-clang.h include/linux/export.h \
-  include/linux/utsname.h include/linux/sched.h \
+hci_sock.o: net/bluetooth/hci_sock.c include/linux/kconfig.h \
+  include/generated/autoconf.h include/linux/compiler_types.h \
+  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
+  include/linux/export.h include/linux/utsname.h include/linux/sched.h \
   include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
   include/linux/compiler.h include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \

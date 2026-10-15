@@ -17,8 +17,8 @@ siphash.o: lib/siphash.c include/linux/kconfig.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,10 +39,9 @@ siphash.o: lib/siphash.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  arch/arm64/include/generated/asm/unaligned.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/linux/dcache.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \

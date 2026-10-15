@@ -25,7 +25,8 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   include/asm-generic/bug.h include/linux/kernel.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -46,25 +47,25 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h include/linux/refcount.h \
-  include/linux/mutex.h arch/arm64/include/asm/current.h \
-  include/linux/list.h include/linux/poison.h \
-  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
-  include/linux/lockdep.h include/linux/rwlock_types.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
-  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/spinlock.h \
-  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
+  include/linux/refcount.h include/linux/mutex.h \
+  arch/arm64/include/asm/current.h include/linux/list.h \
+  include/linux/poison.h include/linux/spinlock_types.h \
+  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
+  include/linux/rwlock_types.h arch/arm64/include/asm/processor.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/linux/spinlock.h include/linux/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
@@ -191,9 +192,10 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   include/linux/net.h include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -230,11 +232,10 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/linux/cryptohash.h \
-  include/linux/set_memory.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/linux/cryptohash.h include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/linux/netdevice.h include/linux/delay.h \

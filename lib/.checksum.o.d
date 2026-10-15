@@ -18,16 +18,15 @@ checksum.o: lib/checksum.c include/linux/kconfig.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
   arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/swab.h \
-  include/uapi/linux/swab.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h \
-  arch/arm64/include/generated/uapi/asm/swab.h \
+  include/uapi/linux/swab.h arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   include/linux/uaccess.h include/linux/sched.h \
   include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/linux/pid.h include/linux/rculist.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \

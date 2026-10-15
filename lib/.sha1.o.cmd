@@ -72,6 +72,8 @@ deps_lib/sha1.o := \
   include/linux/kasan-checks.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -118,7 +120,6 @@ deps_lib/sha1.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -129,6 +130,12 @@ deps_lib/sha1.o := \
   arch/arm64/include/asm/compiler.h \
   include/linux/build_bug.h \
   include/linux/cryptohash.h \
+  include/linux/string.h \
+    $(wildcard include/config/binary/printf.h) \
+    $(wildcard include/config/fortify/source.h) \
+  include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h \
+    $(wildcard include/config/arch/has/uaccess/flushcache.h) \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h \
     $(wildcard include/config/have/efficient/unaligned/access.h) \

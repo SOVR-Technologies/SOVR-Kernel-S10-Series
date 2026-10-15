@@ -16,8 +16,8 @@ devinet.o: net/ipv4/devinet.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/pid.h \
   include/linux/rculist.h include/linux/list.h include/linux/types.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -227,36 +227,37 @@ devinet.o: net/ipv4/devinet.c include/linux/kconfig.h \
   include/linux/netlink.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h \
-  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
-  include/linux/dma-mapping.h include/linux/device.h \
-  include/linux/klist.h include/linux/pinctrl/devinfo.h \
-  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/dma-debug.h \
-  include/linux/dma-direction.h include/linux/scatterlist.h \
-  arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/generated/asm/early_ioremap.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h arch/arm64/include/asm/checksum.h \
+  include/asm-generic/checksum.h include/linux/dma-mapping.h \
+  include/linux/device.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/seq_file.h include/linux/pinctrl/pinctrl-state.h \
+  include/linux/pm.h include/linux/ratelimit.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/dma-debug.h include/linux/dma-direction.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/io.h \
+  include/linux/blk_types.h include/linux/bvec.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/net/scm.h include/linux/security.h \
-  include/linux/nsproxy.h include/uapi/linux/netlink.h \
-  include/linux/if_ether.h include/linux/inet.h \
-  include/net/net_namespace.h include/net/netns/core.h \
-  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
-  include/linux/u64_stats_sync.h include/net/netns/unix.h \
-  include/net/netns/packet.h include/net/netns/ipv4.h \
-  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h include/net/scm.h \
+  include/linux/security.h include/linux/nsproxy.h \
+  include/uapi/linux/netlink.h include/linux/if_ether.h \
+  include/linux/inet.h include/net/net_namespace.h \
+  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
+  include/uapi/linux/snmp.h include/linux/u64_stats_sync.h \
+  include/net/netns/unix.h include/net/netns/packet.h \
+  include/net/netns/ipv4.h include/net/inet_frag.h \
+  include/net/netns/ipv6.h include/net/dst_ops.h \
   include/net/netns/mptcp.h include/net/netns/ieee802154_6lowpan.h \
   include/net/netns/sctp.h include/net/netns/dccp.h \
   include/net/netns/netfilter.h include/linux/netfilter_defs.h \

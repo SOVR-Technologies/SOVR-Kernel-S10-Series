@@ -14,7 +14,8 @@ tcp_ipv4.o: net/ipv4/tcp_ipv4.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
@@ -165,22 +166,23 @@ tcp_ipv4.o: net/ipv4/tcp_ipv4.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/prandom.h include/uapi/linux/times.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/net_namespace.h include/net/flow.h \
-  include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
+  include/linux/prandom.h include/linux/siphash.h \
+  include/uapi/linux/times.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/net_namespace.h include/net/flow.h include/linux/socket.h \
+  arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \
   include/uapi/asm-generic/sockios.h include/uapi/linux/sockios.h \
   include/linux/uio.h include/uapi/linux/uio.h \
   include/uapi/linux/socket.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/net/flow_dissector.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/net/netns/core.h \
-  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
-  include/linux/u64_stats_sync.h include/net/netns/unix.h \
-  include/net/netns/packet.h include/net/netns/ipv4.h \
-  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/net/flow_dissector.h include/uapi/linux/if_ether.h \
+  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
+  include/uapi/linux/snmp.h include/linux/u64_stats_sync.h \
+  include/net/netns/unix.h include/net/netns/packet.h \
+  include/net/netns/ipv4.h include/net/inet_frag.h \
+  include/net/netns/ipv6.h include/net/dst_ops.h \
   include/linux/percpu_counter.h include/net/netns/mptcp.h \
   include/net/netns/ieee802154_6lowpan.h include/net/netns/sctp.h \
   include/net/netns/dccp.h include/net/netns/netfilter.h \

@@ -8,6 +8,7 @@ hweight.o: lib/hweight.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/bitsperlong.h \
   include/asm-generic/bitsperlong.h \
   include/uapi/asm-generic/bitsperlong.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h include/linux/compiler.h \
   include/uapi/linux/types.h include/uapi/linux/posix_types.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \

@@ -4,6 +4,7 @@ source_net/ipv4/inet_hashtables.o := net/ipv4/inet_hashtables.c
 
 deps_net/ipv4/inet_hashtables.o := \
     $(wildcard include/config/ipv6.h) \
+    $(wildcard include/config/inet/table/perturb/order.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
     $(wildcard include/config/enable/must/check.h) \
@@ -60,6 +61,7 @@ deps_net/ipv4/inet_hashtables.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -633,7 +635,6 @@ deps_net/ipv4/inet_hashtables.o := \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
@@ -644,6 +645,8 @@ deps_net/ipv4/inet_hashtables.o := \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/slab.h \
     $(wildcard include/config/debug/slab.h) \
     $(wildcard include/config/failslab.h) \
@@ -656,7 +659,6 @@ deps_net/ipv4/inet_hashtables.o := \
   include/linux/kasan.h \
   include/net/addrconf.h \
     $(wildcard include/config/ipv6/mip6.h) \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
     $(wildcard include/config/proc/fs.h) \
   include/linux/in.h \
   include/uapi/linux/in.h \
@@ -991,7 +993,6 @@ deps_net/ipv4/inet_hashtables.o := \
     $(wildcard include/config/have/unstable/sched/clock.h) \
     $(wildcard include/config/irq/time/accounting.h) \
   include/net/flow_dissector.h \
-  include/linux/siphash.h \
   include/uapi/linux/if_ether.h \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \

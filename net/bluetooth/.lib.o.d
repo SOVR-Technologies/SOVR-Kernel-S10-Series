@@ -17,10 +17,11 @@ lib.o: net/bluetooth/lib.c include/linux/kconfig.h \
   include/linux/kasan-checks.h include/linux/ktime.h \
   include/linux/time.h include/linux/cache.h include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h include/linux/types.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/stringify.h \
-  include/linux/build_bug.h include/linux/bitops.h include/linux/bits.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/stringify.h include/linux/build_bug.h \
+  include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -210,14 +211,14 @@ lib.o: net/bluetooth/lib.c include/linux/kconfig.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h \
-  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
-  include/linux/dma-mapping.h include/linux/device.h \
-  include/linux/ioport.h include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/idr.h include/linux/kobject_ns.h \
-  include/linux/kref.h include/linux/klist.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h arch/arm64/include/asm/checksum.h \
+  include/asm-generic/checksum.h include/linux/dma-mapping.h \
+  include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
+  include/linux/sysfs.h include/linux/kernfs.h include/linux/idr.h \
+  include/linux/kobject_ns.h include/linux/kref.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/assoc_array.h include/linux/selinux.h \
@@ -240,15 +241,14 @@ lib.o: net/bluetooth/lib.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/net/net_namespace.h \
-  include/net/netns/core.h include/net/netns/mib.h include/net/snmp.h \
-  include/uapi/linux/snmp.h include/linux/u64_stats_sync.h \
-  include/net/netns/unix.h include/net/netns/packet.h \
-  include/net/netns/ipv4.h include/net/inet_frag.h \
-  include/net/netns/ipv6.h include/net/dst_ops.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/net/net_namespace.h include/net/netns/core.h \
+  include/net/netns/mib.h include/net/snmp.h include/uapi/linux/snmp.h \
+  include/linux/u64_stats_sync.h include/net/netns/unix.h \
+  include/net/netns/packet.h include/net/netns/ipv4.h \
+  include/net/inet_frag.h include/net/netns/ipv6.h include/net/dst_ops.h \
   include/net/netns/mptcp.h include/net/netns/ieee802154_6lowpan.h \
   include/net/netns/sctp.h include/net/netns/dccp.h \
   include/net/netns/netfilter.h include/linux/netfilter_defs.h \

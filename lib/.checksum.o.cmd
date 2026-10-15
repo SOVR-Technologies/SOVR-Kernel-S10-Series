@@ -56,15 +56,6 @@ deps_lib/checksum.o := \
   include/uapi/asm-generic/posix_types.h \
   include/linux/swab.h \
   include/uapi/linux/swab.h \
-  include/linux/compiler.h \
-    $(wildcard include/config/trace/branch/profiling.h) \
-    $(wildcard include/config/profile/all/branches.h) \
-    $(wildcard include/config/stack/validation.h) \
-    $(wildcard include/config/kasan.h) \
-  arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h \
-    $(wildcard include/config/smp.h) \
-  include/linux/kasan-checks.h \
   arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h \
   include/linux/byteorder/generic.h \
@@ -78,6 +69,7 @@ deps_lib/checksum.o := \
     $(wildcard include/config/sched/info.h) \
     $(wildcard include/config/schedstats.h) \
     $(wildcard include/config/fair/group/sched.h) \
+    $(wildcard include/config/smp.h) \
     $(wildcard include/config/sched/walt.h) \
     $(wildcard include/config/rt/group/sched.h) \
     $(wildcard include/config/sched/use/fluid/rt.h) \
@@ -120,6 +112,7 @@ deps_lib/checksum.o := \
     $(wildcard include/config/task/delay/acct.h) \
     $(wildcard include/config/fault/injection.h) \
     $(wildcard include/config/latencytop.h) \
+    $(wildcard include/config/kasan.h) \
     $(wildcard include/config/function/graph/tracer.h) \
     $(wildcard include/config/tracing.h) \
     $(wildcard include/config/kcov.h) \
@@ -134,6 +127,13 @@ deps_lib/checksum.o := \
     $(wildcard include/config/preempt.h) \
   include/uapi/linux/sched.h \
   arch/arm64/include/asm/current.h \
+  include/linux/compiler.h \
+    $(wildcard include/config/trace/branch/profiling.h) \
+    $(wildcard include/config/profile/all/branches.h) \
+    $(wildcard include/config/stack/validation.h) \
+  arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h \
   include/linux/pid.h \
   include/linux/rculist.h \
   include/linux/list.h \
@@ -141,6 +141,7 @@ deps_lib/checksum.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \

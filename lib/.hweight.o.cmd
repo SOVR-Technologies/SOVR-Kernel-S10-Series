@@ -35,6 +35,8 @@ deps_lib/hweight.o := \
     $(wildcard include/config/64bit.h) \
   include/uapi/asm-generic/bitsperlong.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/linux/compiler.h \
     $(wildcard include/config/trace/branch/profiling.h) \
