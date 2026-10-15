@@ -45,11 +45,11 @@ tcp_minisocks.o: net/ipv4/tcp_minisocks.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/gfp.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
@@ -212,9 +212,10 @@ tcp_minisocks.o: net/ipv4/tcp_minisocks.c include/linux/kconfig.h \
   include/linux/ip.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h include/linux/dma-mapping.h \
@@ -285,9 +286,8 @@ tcp_minisocks.o: net/ipv4/tcp_minisocks.c include/linux/kconfig.h \
   include/uapi/linux/net_dropdump.h include/linux/inet.h \
   include/linux/rtnetlink.h include/uapi/linux/rtnetlink.h \
   include/uapi/linux/if_addr.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/sock.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -315,11 +315,13 @@ tcp_minisocks.o: net/ipv4/tcp_minisocks.c include/linux/kconfig.h \
   include/linux/unaligned/generic.h include/crypto/hash.h \
   include/linux/crypto.h include/net/tcp.h include/net/inet_hashtables.h \
   include/net/route.h include/net/inetpeer.h include/net/ipv6.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/ip.h include/net/inet_ecn.h include/net/dsfield.h \
-  include/linux/bpf.h include/linux/file.h include/linux/bpf_types.h \
+  include/net/if_inet6.h include/net/ndisc.h include/linux/icmpv6.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/net/ip.h include/net/inet_ecn.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
+  include/uapi/linux/if_vlan.h include/net/dsfield.h include/linux/bpf.h \
+  include/linux/file.h include/linux/bpf_types.h \
   include/net/inet_common.h include/net/xfrm.h \
   include/uapi/linux/pfkeyv2.h include/uapi/linux/ipsec.h \
   include/linux/audit.h include/linux/ptrace.h \

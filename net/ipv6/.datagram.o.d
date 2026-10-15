@@ -43,11 +43,11 @@ datagram.o: net/ipv6/datagram.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/interrupt.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/interrupt.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
@@ -113,16 +113,16 @@ datagram.o: net/ipv6/datagram.c include/linux/kconfig.h \
   include/linux/uio.h include/uapi/linux/uio.h \
   include/uapi/linux/socket.h include/linux/in6.h \
   include/uapi/linux/in6.h include/uapi/linux/libc-compat.h \
-  include/linux/ipv6.h include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/linux/skbuff.h include/linux/net.h include/linux/random.h \
-  include/linux/once.h include/uapi/linux/random.h \
-  include/uapi/linux/ioctl.h \
+  include/linux/ipv6.h include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h include/linux/skbuff.h \
+  include/linux/net.h include/linux/random.h include/linux/once.h \
+  include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/wait.h include/uapi/linux/wait.h include/linux/fcntl.h \
-  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
-  include/uapi/asm-generic/fcntl.h include/linux/fs.h \
-  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/linux/prandom.h include/linux/wait.h include/uapi/linux/wait.h \
+  include/linux/fcntl.h include/uapi/linux/fcntl.h \
+  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist.h include/linux/rculist_bl.h \
   include/linux/list_bl.h include/linux/bit_spinlock.h \
@@ -237,7 +237,7 @@ datagram.o: net/ipv6/datagram.c include/linux/kconfig.h \
   include/net/flow_dissector.h include/linux/siphash.h \
   include/uapi/linux/if_ether.h include/linux/splice.h \
   include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/uapi/linux/icmpv6.h \
+  include/net/flow.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/netdevice.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
   include/linux/prefetch.h include/linux/dynamic_queue_limits.h \
@@ -279,7 +279,6 @@ datagram.o: net/ipv6/datagram.c include/linux/kconfig.h \
   include/uapi/linux/if_bonding.h include/uapi/linux/pkt_cls.h \
   include/uapi/linux/pkt_sched.h include/linux/hashtable.h \
   include/uapi/linux/net_dropdump.h include/linux/inet.h \
-  include/linux/tcp.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -310,12 +309,12 @@ datagram.o: net/ipv6/datagram.c include/linux/kconfig.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h \
   include/uapi/linux/route.h include/net/ipv6.h include/net/if_inet6.h \
-  include/net/ndisc.h include/linux/if_arp.h include/uapi/linux/if_arp.h \
-  include/net/addrconf.h include/net/transp_v6.h include/net/ip6_route.h \
-  include/net/ip6_fib.h include/linux/ipv6_route.h \
-  include/uapi/linux/ipv6_route.h include/net/inetpeer.h \
-  include/net/lwtunnel.h include/uapi/linux/lwtunnel.h \
-  include/net/route.h include/net/ip_fib.h include/uapi/linux/in_route.h \
-  include/linux/ip.h include/uapi/linux/ip.h include/net/dsfield.h \
-  include/linux/errqueue.h include/net/ip.h \
-  include/uapi/linux/errqueue.h
+  include/net/ndisc.h include/linux/icmpv6.h include/linux/if_arp.h \
+  include/uapi/linux/if_arp.h include/net/addrconf.h \
+  include/net/transp_v6.h include/net/ip6_route.h include/net/ip6_fib.h \
+  include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
+  include/net/inetpeer.h include/net/lwtunnel.h \
+  include/uapi/linux/lwtunnel.h include/net/route.h include/net/ip_fib.h \
+  include/uapi/linux/in_route.h include/linux/ip.h \
+  include/uapi/linux/ip.h include/net/dsfield.h include/linux/errqueue.h \
+  include/net/ip.h include/uapi/linux/errqueue.h

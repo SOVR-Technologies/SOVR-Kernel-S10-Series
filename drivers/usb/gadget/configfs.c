@@ -184,7 +184,6 @@ int dwc3_gadget_get_cmply_link_state_wrapper(void)
 				ret = dwc3_gadget_get_cmply_link_state(gadget);
 			 else
 				pr_err("usb: %s:gadget pointer is null\n", __func__);
-", __func__);
 		 }
 	}
 	return ret;

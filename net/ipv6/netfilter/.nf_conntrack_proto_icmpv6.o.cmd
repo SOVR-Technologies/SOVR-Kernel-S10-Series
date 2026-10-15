@@ -1,4 +1,4 @@
-cmd_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := ccache clang -Wp,-MD,net/ipv6/netfilter/.nf_conntrack_proto_icmpv6.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"nf_conntrack_proto_icmpv6"'  -DKBUILD_MODNAME='"nf_conntrack_ipv6"' -c -o net/ipv6/netfilter/.tmp_nf_conntrack_proto_icmpv6.o net/ipv6/netfilter/nf_conntrack_proto_icmpv6.c
+cmd_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := ccache clang -Wp,-MD,net/ipv6/netfilter/.nf_conntrack_proto_icmpv6.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"nf_conntrack_proto_icmpv6"'  -DKBUILD_MODNAME='"nf_conntrack_ipv6"' -c -o net/ipv6/netfilter/.tmp_nf_conntrack_proto_icmpv6.o net/ipv6/netfilter/nf_conntrack_proto_icmpv6.c
 
 source_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := net/ipv6/netfilter/nf_conntrack_proto_icmpv6.c
 
@@ -14,6 +14,7 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
     $(wildcard include/config/arch/supports/optimized/inlining.h) \
     $(wildcard include/config/optimize/inlining.h) \
     $(wildcard include/config/retpoline.h) \
+    $(wildcard include/config/arm64.h) \
     $(wildcard include/config/gcov/kernel.h) \
     $(wildcard include/config/arch/use/builtin/bswap.h) \
   include/linux/compiler-clang.h \
@@ -170,6 +171,11 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
     $(wildcard include/config/generic/bug/relative/pointers.h) \
   include/linux/restart_block.h \
     $(wildcard include/config/compat.h) \
+  include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h \
+  include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h \
   arch/arm64/include/asm/thread_info.h \
     $(wildcard include/config/arm64/sw/ttbr0/pan.h) \
@@ -320,11 +326,6 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
     $(wildcard include/config/arm/arch/timer/ool/workaround.h) \
   include/linux/smp.h \
     $(wildcard include/config/up/late/init.h) \
-  include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h \
-  include/uapi/asm-generic/errno-base.h \
   include/linux/cpumask.h \
     $(wildcard include/config/cpumask/offstack.h) \
     $(wildcard include/config/debug/per/cpu/maps.h) \
@@ -676,6 +677,7 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
   include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
+  include/linux/prandom.h \
   include/linux/fcntl.h \
   include/uapi/linux/fcntl.h \
     $(wildcard include/config/five/pa/feature.h) \
@@ -1122,7 +1124,7 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
   include/linux/inet.h \
   include/linux/netfilter/nf_conntrack_zones_common.h \
   include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h \
+    $(wildcard include/config/nf/nat.h) \
   include/linux/ipv6.h \
     $(wildcard include/config/ipv6/router/pref.h) \
     $(wildcard include/config/ipv6/route/info.h) \
@@ -1131,6 +1133,7 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
     $(wildcard include/config/ipv6/mip6.h) \
     $(wildcard include/config/ipv6/subtrees.h) \
   include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h \
   include/linux/tcp.h \
     $(wildcard include/config/tcp/md5sig.h) \
   include/linux/win_minmax.h \
@@ -1215,7 +1218,6 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
     $(wildcard include/config/nf/conntrack/procfs.h) \
   include/net/netfilter/nf_conntrack.h \
     $(wildcard include/config/nf/conntrack/zones.h) \
-    $(wildcard include/config/nf/nat.h) \
     $(wildcard include/config/nf/conntrack/mark.h) \
     $(wildcard include/config/nf/conntrack/secmark.h) \
     $(wildcard include/config/link/forward.h) \
@@ -1229,6 +1231,13 @@ deps_net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o := \
   include/net/dsfield.h \
   include/net/gro_cells.h \
   include/net/inet_ecn.h \
+  include/linux/if_vlan.h \
+  include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h \
+  include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h \
+  include/uapi/linux/if_vlan.h \
   include/net/netns/generic.h \
   include/net/lwtunnel.h \
     $(wildcard include/config/lwtunnel.h) \

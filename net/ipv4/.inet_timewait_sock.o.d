@@ -39,19 +39,22 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/slab.h include/linux/gfp.h \
-  include/linux/mmdebug.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/linux/mmzone.h include/linux/spinlock.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/slab.h include/linux/gfp.h include/linux/mmdebug.h \
+  include/linux/bug.h arch/arm64/include/asm/bug.h \
+  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h include/linux/mmzone.h \
+  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
@@ -86,9 +89,6 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
@@ -180,9 +180,10 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/fcntl.h include/uapi/linux/fcntl.h \
-  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
-  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/linux/prandom.h include/linux/fcntl.h \
+  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
+  include/uapi/asm-generic/fcntl.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist_bl.h include/linux/list_bl.h \
   include/linux/bit_spinlock.h include/linux/lockref.h \
@@ -243,7 +244,8 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/linux/splice.h include/linux/pipe_fs_i.h \
   include/uapi/linux/if_packet.h include/net/flow.h \
   include/uapi/linux/ip.h include/linux/ipv6.h include/uapi/linux/ipv6.h \
-  include/linux/icmpv6.h include/uapi/linux/icmpv6.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h \
+  include/linux/win_minmax.h include/net/sock.h \
   include/linux/netdevice.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
   include/linux/prefetch.h include/linux/dynamic_queue_limits.h \
@@ -285,7 +287,6 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/uapi/linux/if_bonding.h include/uapi/linux/pkt_cls.h \
   include/uapi/linux/pkt_sched.h include/linux/hashtable.h \
   include/uapi/linux/net_dropdump.h include/linux/inet.h \
-  include/linux/tcp.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -309,7 +310,7 @@ inet_timewait_sock.o: net/ipv4/inet_timewait_sock.c \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
   include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
   include/net/route.h include/net/inetpeer.h include/net/ipv6.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/ip.h
+  include/net/if_inet6.h include/net/ndisc.h include/linux/icmpv6.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/net/ip.h

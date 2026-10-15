@@ -14,13 +14,14 @@ of_touchscreen.o: drivers/input/touchscreen/of_touchscreen.c \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/input.h \
   include/linux/time.h include/linux/cache.h include/uapi/linux/kernel.h \
-  include/uapi/linux/sysinfo.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/stringify.h \
-  include/linux/build_bug.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/uapi/linux/sysinfo.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/stringify.h include/linux/build_bug.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bitops.h include/linux/bits.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -42,8 +43,7 @@ of_touchscreen.o: drivers/input/touchscreen/of_touchscreen.c \
   include/linux/typecheck.h include/linux/preempt.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/log2.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h arch/arm64/include/generated/asm/preempt.h \
@@ -51,6 +51,9 @@ of_touchscreen.o: drivers/input/touchscreen/of_touchscreen.c \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -80,12 +83,9 @@ of_touchscreen.o: drivers/input/touchscreen/of_touchscreen.c \
   include/asm-generic/div64.h include/linux/time64.h \
   include/uapi/linux/time.h include/uapi/linux/input.h \
   include/uapi/linux/input-event-codes.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/linux/notifier.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/mutex.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
+  include/linux/reboot.h include/linux/notifier.h include/linux/mutex.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
   include/linux/srcu.h include/linux/rcupdate.h include/linux/cpumask.h \
   include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \

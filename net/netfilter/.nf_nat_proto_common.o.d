@@ -56,17 +56,26 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/netfilter.h include/linux/skbuff.h include/linux/time.h \
-  include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/prandom.h include/linux/percpu.h include/linux/mmdebug.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
-  include/linux/sizes.h include/linux/mmdebug.h \
-  include/asm-generic/memory_model.h include/linux/pfn.h \
-  arch/arm64/include/asm/stack_pointer.h include/linux/irqflags.h \
+  include/linux/sizes.h include/asm-generic/memory_model.h \
+  include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
+  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h include/linux/netfilter.h \
+  include/linux/skbuff.h include/linux/time.h include/linux/seqlock.h \
+  include/linux/spinlock.h include/linux/irqflags.h \
   arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
   arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
   arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
@@ -74,19 +83,17 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/linux/bottom_half.h include/linux/spinlock_types.h \
   arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
   include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
-  include/asm-generic/div64.h include/linux/time64.h \
-  include/uapi/linux/time.h include/linux/rbtree.h \
-  include/linux/rcupdate.h include/linux/cpumask.h \
-  include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \
-  include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
+  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/linux/math64.h \
+  arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
+  include/linux/time64.h include/uapi/linux/time.h \
+  include/linux/rbtree.h include/linux/rcupdate.h \
+  include/linux/rcutree.h include/linux/socket.h \
+  arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \
   include/uapi/asm-generic/sockios.h include/uapi/linux/sockios.h \
@@ -109,22 +116,17 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/uapi/linux/sched.h include/linux/pid.h include/linux/sem.h \
   include/uapi/linux/sem.h include/linux/ipc.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/jiffies.h include/linux/timex.h \
-  include/uapi/linux/timex.h include/uapi/linux/param.h \
-  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
-  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
-  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/uapi/linux/ipc.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/jiffies.h \
+  include/linux/timex.h include/uapi/linux/timex.h \
+  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
+  include/asm-generic/param.h include/uapi/asm-generic/param.h \
+  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -140,13 +142,13 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/percpu.h \
-  include/linux/timerqueue.h include/linux/seccomp.h \
-  include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
-  arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
-  include/asm-generic/unistd.h include/uapi/asm-generic/unistd.h \
-  include/asm-generic/seccomp.h include/uapi/linux/unistd.h \
-  include/linux/nodemask.h include/linux/numa.h include/linux/resource.h \
+  include/linux/hrtimer.h include/linux/timerqueue.h \
+  include/linux/seccomp.h include/uapi/linux/seccomp.h \
+  arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
+  arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
+  include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
+  include/uapi/linux/unistd.h include/linux/nodemask.h \
+  include/linux/numa.h include/linux/resource.h \
   include/uapi/linux/resource.h \
   arch/arm64/include/generated/uapi/asm/resource.h \
   include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
@@ -291,7 +293,7 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/net/ip_tunnels.h include/linux/if_tunnel.h include/linux/ip.h \
   include/uapi/linux/ip.h include/uapi/linux/if_tunnel.h \
   include/net/dsfield.h include/linux/ipv6.h include/uapi/linux/ipv6.h \
-  include/linux/icmpv6.h include/uapi/linux/icmpv6.h include/linux/tcp.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
@@ -322,10 +324,15 @@ nf_nat_proto_common.o: net/netfilter/nf_nat_proto_common.c \
   include/asm-generic/module.h include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h include/net/gro_cells.h \
-  include/net/inet_ecn.h include/net/netns/generic.h \
-  include/net/lwtunnel.h include/uapi/linux/lwtunnel.h \
-  include/net/route.h include/net/inetpeer.h include/net/ipv6.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
+  include/net/inet_ecn.h include/linux/if_vlan.h \
+  include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h include/uapi/linux/if_vlan.h \
+  include/net/netns/generic.h include/net/lwtunnel.h \
+  include/uapi/linux/lwtunnel.h include/net/route.h \
+  include/net/inetpeer.h include/net/ipv6.h include/net/if_inet6.h \
+  include/net/ndisc.h include/linux/icmpv6.h include/linux/if_arp.h \
   include/uapi/linux/if_arp.h include/net/ip_fib.h \
   include/uapi/linux/in_route.h include/uapi/linux/route.h \
   include/net/dst_cache.h include/net/ip6_fib.h \

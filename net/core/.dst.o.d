@@ -42,11 +42,11 @@ dst.o: net/core/dst.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/workqueue.h \
-  include/linux/timer.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/ktime.h include/linux/time.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/workqueue.h include/linux/timer.h include/linux/list.h \
+  include/linux/poison.h include/linux/ktime.h include/linux/time.h \
   include/linux/seqlock.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
@@ -216,9 +216,10 @@ dst.o: net/core/dst.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h include/linux/dma-mapping.h \
@@ -287,9 +288,8 @@ dst.o: net/core/dst.c include/linux/kconfig.h \
   include/uapi/linux/rtnetlink.h include/uapi/linux/if_addr.h \
   include/net/neighbour.h include/net/rtnetlink.h include/net/netlink.h \
   include/net/inetpeer.h include/net/ipv6.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/sock.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -309,13 +309,17 @@ dst.o: net/core/dst.c include/linux/kconfig.h \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
   include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/linux/ip.h include/uapi/linux/ip.h include/net/dst_metadata.h \
-  include/net/ip_tunnels.h include/linux/if_tunnel.h \
-  include/uapi/linux/if_tunnel.h include/net/dsfield.h \
-  include/net/gro_cells.h include/net/inet_ecn.h \
+  include/net/if_inet6.h include/net/ndisc.h include/linux/icmpv6.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/linux/ip.h include/uapi/linux/ip.h \
+  include/net/dst_metadata.h include/net/ip_tunnels.h \
+  include/linux/if_tunnel.h include/uapi/linux/if_tunnel.h \
+  include/net/dsfield.h include/net/gro_cells.h include/net/inet_ecn.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h include/uapi/linux/if_vlan.h \
   include/net/netns/generic.h include/net/dst_cache.h \
   include/net/ip6_fib.h include/linux/ipv6_route.h \
   include/uapi/linux/ipv6_route.h include/net/ip6_route.h \

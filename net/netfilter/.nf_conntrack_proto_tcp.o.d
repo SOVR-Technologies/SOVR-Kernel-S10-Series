@@ -50,6 +50,9 @@ nf_conntrack_proto_tcp.o: net/netfilter/nf_conntrack_proto_tcp.c \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -82,27 +85,25 @@ nf_conntrack_proto_tcp.o: net/netfilter/nf_conntrack_proto_tcp.c \
   include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
   include/asm-generic/param.h include/uapi/asm-generic/param.h \
   arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/linux/module.h \
-  include/linux/stat.h arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h include/linux/sched.h \
-  include/uapi/linux/sched.h include/linux/pid.h include/linux/rculist.h \
-  include/linux/rcupdate.h include/linux/rcutree.h include/linux/sem.h \
-  include/uapi/linux/sem.h include/linux/ipc.h include/linux/uidgid.h \
-  include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
-  include/linux/list_nulls.h include/linux/workqueue.h \
-  include/linux/mutex.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/uapi/linux/ipc.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/llist.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/linux/module.h include/linux/stat.h \
+  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
+  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/rcupdate.h \
+  include/linux/rcutree.h include/linux/sem.h include/uapi/linux/sem.h \
+  include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
+  include/linux/rhashtable.h include/linux/err.h include/linux/jhash.h \
+  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
+  include/linux/workqueue.h include/linux/mutex.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h include/linux/refcount.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -171,7 +172,8 @@ nf_conntrack_proto_tcp.o: net/netfilter/nf_conntrack_proto_tcp.c \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/fcntl.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -304,20 +306,22 @@ nf_conntrack_proto_tcp.o: net/netfilter/nf_conntrack_proto_tcp.c \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
   include/uapi/linux/tcp.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/udp.h \
-  include/uapi/linux/udp.h include/net/ip6_checksum.h include/net/ip.h \
-  include/linux/ip.h include/uapi/linux/ip.h include/net/route.h \
-  include/net/inetpeer.h include/net/ipv6.h include/net/if_inet6.h \
-  include/net/ndisc.h include/linux/if_arp.h include/uapi/linux/if_arp.h \
-  include/net/ip_fib.h include/uapi/linux/in_route.h \
-  include/uapi/linux/route.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/udp.h include/uapi/linux/udp.h \
+  include/net/ip6_checksum.h include/net/ip.h include/linux/ip.h \
+  include/uapi/linux/ip.h include/net/route.h include/net/inetpeer.h \
+  include/net/ipv6.h include/net/if_inet6.h include/net/ndisc.h \
+  include/linux/icmpv6.h include/linux/if_arp.h \
+  include/uapi/linux/if_arp.h include/net/ip_fib.h \
+  include/uapi/linux/in_route.h include/uapi/linux/route.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/net/tcp.h \
   include/net/inet_hashtables.h include/linux/interrupt.h \
-  include/linux/irqreturn.h include/net/inet_ecn.h include/net/dsfield.h \
-  include/linux/bpf.h include/linux/file.h include/linux/bpf_types.h \
+  include/linux/irqreturn.h include/net/inet_ecn.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
+  include/uapi/linux/if_vlan.h include/net/dsfield.h include/linux/bpf.h \
+  include/linux/file.h include/linux/bpf_types.h \
   include/linux/netfilter.h \
   include/linux/netfilter/nf_conntrack_zones_common.h \
   include/linux/netfilter_ipv4.h include/uapi/linux/netfilter_ipv4.h \

@@ -15,10 +15,11 @@ info.o: sound/core/info.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/types.h \
   include/linux/time.h include/linux/cache.h include/uapi/linux/kernel.h \
-  include/uapi/linux/sysinfo.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/stringify.h \
-  include/linux/build_bug.h include/linux/bitops.h include/linux/bits.h \
+  include/uapi/linux/sysinfo.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/stringify.h include/linux/build_bug.h \
+  include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -41,8 +42,7 @@ info.o: sound/core/info.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/preempt.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/log2.h include/linux/printk.h \
   include/linux/kern_levels.h arch/arm64/include/generated/asm/preempt.h \
@@ -50,6 +50,9 @@ info.o: sound/core/info.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -77,17 +80,13 @@ info.o: sound/core/info.c include/linux/kconfig.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/linux/time64.h \
-  include/uapi/linux/time.h include/linux/mm.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/gfp.h include/linux/mmzone.h include/linux/wait.h \
-  include/uapi/linux/wait.h include/linux/threads.h include/linux/numa.h \
-  include/linux/nodemask.h include/linux/bitmap.h \
-  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
-  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
-  arch/arm64/include/asm/page.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
+  include/uapi/linux/time.h include/linux/mm.h include/linux/gfp.h \
+  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
+  include/linux/threads.h include/linux/numa.h include/linux/nodemask.h \
+  include/linux/bitmap.h include/linux/pageblock-flags.h \
+  include/linux/page-flags-layout.h include/generated/bounds.h \
+  arch/arm64/include/asm/sparsemem.h arch/arm64/include/asm/page.h \
+  include/linux/personality.h include/uapi/linux/personality.h \
   arch/arm64/include/asm/pgtable-types.h \
   include/asm-generic/pgtable-nopud.h \
   include/asm-generic/pgtable-nop4d-hack.h \

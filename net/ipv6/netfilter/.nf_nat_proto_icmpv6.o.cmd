@@ -1,4 +1,4 @@
-cmd_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := ccache clang -Wp,-MD,net/ipv6/netfilter/.nf_nat_proto_icmpv6.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"nf_nat_proto_icmpv6"'  -DKBUILD_MODNAME='"nf_nat_ipv6"' -c -o net/ipv6/netfilter/.tmp_nf_nat_proto_icmpv6.o net/ipv6/netfilter/nf_nat_proto_icmpv6.c
+cmd_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := ccache clang -Wp,-MD,net/ipv6/netfilter/.nf_nat_proto_icmpv6.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"nf_nat_proto_icmpv6"'  -DKBUILD_MODNAME='"nf_nat_ipv6"' -c -o net/ipv6/netfilter/.tmp_nf_nat_proto_icmpv6.o net/ipv6/netfilter/nf_nat_proto_icmpv6.c
 
 source_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := net/ipv6/netfilter/nf_nat_proto_icmpv6.c
 
@@ -12,6 +12,7 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/arch/supports/optimized/inlining.h) \
     $(wildcard include/config/optimize/inlining.h) \
     $(wildcard include/config/retpoline.h) \
+    $(wildcard include/config/arm64.h) \
     $(wildcard include/config/gcov/kernel.h) \
     $(wildcard include/config/arch/use/builtin/bswap.h) \
   include/linux/compiler-clang.h \
@@ -52,6 +53,7 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/kasan-checks.h \
   include/linux/icmpv6.h \
     $(wildcard include/config/ipv6.h) \
+    $(wildcard include/config/nf/nat.h) \
   include/linux/skbuff.h \
     $(wildcard include/config/nf/conntrack.h) \
     $(wildcard include/config/bridge/netfilter.h) \
@@ -138,6 +140,7 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -165,7 +168,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
-  include/uapi/linux/const.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h \
   include/linux/thread_info.h \
@@ -184,6 +186,11 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/generic/bug/relative/pointers.h) \
   include/linux/restart_block.h \
     $(wildcard include/config/compat.h) \
+  include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h \
+  include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h \
   arch/arm64/include/asm/thread_info.h \
     $(wildcard include/config/arm64/sw/ttbr0/pan.h) \
@@ -375,6 +382,21 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
+  include/linux/prandom.h \
+  include/linux/percpu.h \
+    $(wildcard include/config/need/per/cpu/embed/first/chunk.h) \
+    $(wildcard include/config/need/per/cpu/page/first/chunk.h) \
+    $(wildcard include/config/have/setup/per/cpu/area.h) \
+  include/linux/smp.h \
+    $(wildcard include/config/up/late/init.h) \
+  include/linux/llist.h \
+    $(wildcard include/config/arch/have/nmi/safe/cmpxchg.h) \
+  arch/arm64/include/asm/smp.h \
+    $(wildcard include/config/arm64/acpi/parking/protocol.h) \
+  arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h \
+    $(wildcard include/config/debug/force/weak/per/cpu.h) \
   include/linux/wait.h \
   include/uapi/linux/wait.h \
   include/linux/fcntl.h \
@@ -477,11 +499,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/highuid.h \
   include/linux/rhashtable.h \
   include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h \
-  include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h \
-  include/uapi/linux/errno.h \
   include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h \
   include/linux/list_nulls.h \
@@ -504,17 +521,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   arch/arm64/include/asm/timex.h \
   arch/arm64/include/asm/arch_timer.h \
     $(wildcard include/config/arm/arch/timer/ool/workaround.h) \
-  include/linux/smp.h \
-    $(wildcard include/config/up/late/init.h) \
-  include/linux/llist.h \
-    $(wildcard include/config/arch/have/nmi/safe/cmpxchg.h) \
-  arch/arm64/include/asm/smp.h \
-    $(wildcard include/config/arm64/acpi/parking/protocol.h) \
-  arch/arm64/include/asm/percpu.h \
-  include/asm-generic/percpu.h \
-    $(wildcard include/config/have/setup/per/cpu/area.h) \
-  include/linux/percpu-defs.h \
-    $(wildcard include/config/debug/force/weak/per/cpu.h) \
   include/clocksource/arm_arch_timer.h \
     $(wildcard include/config/arm/arch/timer.h) \
   include/linux/timecounter.h \
@@ -553,9 +559,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/high/res/timers.h) \
     $(wildcard include/config/time/low/res.h) \
     $(wildcard include/config/timerfd.h) \
-  include/linux/percpu.h \
-    $(wildcard include/config/need/per/cpu/embed/first/chunk.h) \
-    $(wildcard include/config/need/per/cpu/page/first/chunk.h) \
   include/linux/timerqueue.h \
   include/linux/seccomp.h \
     $(wildcard include/config/seccomp.h) \
@@ -916,7 +919,38 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/pipe_fs_i.h \
   include/uapi/linux/if_packet.h \
   include/net/flow.h \
+  include/linux/ipv6.h \
+    $(wildcard include/config/ipv6/router/pref.h) \
+    $(wildcard include/config/ipv6/route/info.h) \
+    $(wildcard include/config/ipv6/optimistic/dad.h) \
+    $(wildcard include/config/ipv6/mroute.h) \
+    $(wildcard include/config/ipv6/seg6/hmac.h) \
+    $(wildcard include/config/ipv6/mip6.h) \
+    $(wildcard include/config/net/l3/master/dev.h) \
+    $(wildcard include/config/ipv6/subtrees.h) \
+  include/uapi/linux/ipv6.h \
   include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h \
+    $(wildcard include/config/netpm.h) \
+    $(wildcard include/config/tcp/md5sig.h) \
+  include/linux/win_minmax.h \
+  include/net/sock.h \
+    $(wildcard include/config/rps.h) \
+    $(wildcard include/config/sock/cgroup/data.h) \
+    $(wildcard include/config/inet.h) \
+  include/linux/hardirq.h \
+  include/linux/ftrace_irq.h \
+    $(wildcard include/config/ftrace/nmi/enter.h) \
+    $(wildcard include/config/hwlat/tracer.h) \
+  include/linux/vtime.h \
+    $(wildcard include/config/virt/cpu/accounting.h) \
+  include/linux/context_tracking_state.h \
+    $(wildcard include/config/context/tracking.h) \
+  arch/arm64/include/asm/hardirq.h \
+  arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h \
+  arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irq_cpustat.h \
   include/linux/netdevice.h \
     $(wildcard include/config/dcb.h) \
     $(wildcard include/config/hyperv/net.h) \
@@ -927,7 +961,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/net/ipgre.h) \
     $(wildcard include/config/ipv6/sit.h) \
     $(wildcard include/config/ipv6/tunnel.h) \
-    $(wildcard include/config/rps.h) \
     $(wildcard include/config/netpoll.h) \
     $(wildcard include/config/bql.h) \
     $(wildcard include/config/rfs/accel.h) \
@@ -936,7 +969,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/net/poll/controller.h) \
     $(wildcard include/config/libfcoe.h) \
     $(wildcard include/config/wireless/ext.h) \
-    $(wildcard include/config/net/l3/master/dev.h) \
     $(wildcard include/config/vlan/8021q.h) \
     $(wildcard include/config/net/dsa.h) \
     $(wildcard include/config/tipc.h) \
@@ -945,7 +977,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/garp.h) \
     $(wildcard include/config/mrp.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
-    $(wildcard include/config/netpm.h) \
     $(wildcard include/config/net/flow/limit.h) \
     $(wildcard include/config/modem/if/net/gro.h) \
     $(wildcard include/config/sec/sipc/modem/if.h) \
@@ -993,7 +1024,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/net/inet_frag.h \
   include/net/netns/ipv6.h \
     $(wildcard include/config/ipv6/multiple/tables.h) \
-    $(wildcard include/config/ipv6/mroute.h) \
     $(wildcard include/config/ipv6/mroute/multiple/tables.h) \
   include/net/dst_ops.h \
   include/net/netns/mptcp.h \
@@ -1030,7 +1060,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/seq_file_net.h \
   include/net/netprio_cgroup.h \
   include/linux/cgroup.h \
-    $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/classid.h) \
     $(wildcard include/config/cgroup/data.h) \
   include/uapi/linux/cgroupstats.h \
@@ -1055,19 +1084,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
-  include/linux/hardirq.h \
-  include/linux/ftrace_irq.h \
-    $(wildcard include/config/ftrace/nmi/enter.h) \
-    $(wildcard include/config/hwlat/tracer.h) \
-  include/linux/vtime.h \
-    $(wildcard include/config/virt/cpu/accounting.h) \
-  include/linux/context_tracking_state.h \
-    $(wildcard include/config/context/tracking.h) \
-  arch/arm64/include/asm/hardirq.h \
-  arch/arm64/include/asm/irq.h \
-  include/asm-generic/irq.h \
-  arch/arm64/include/asm/kvm_arm.h \
-  include/linux/irq_cpustat.h \
   include/uapi/linux/neighbour.h \
   include/linux/netlink.h \
   include/net/scm.h \
@@ -1090,54 +1106,6 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/linux/hashtable.h \
   include/uapi/linux/net_dropdump.h \
   include/linux/inet.h \
-  include/linux/netfilter.h \
-    $(wildcard include/config/nf/nat/needed.h) \
-  include/linux/netfilter/nf_conntrack_zones_common.h \
-  include/net/netfilter/nf_nat.h \
-    $(wildcard include/config/nf/nat/pptp.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv4.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv6.h) \
-    $(wildcard include/config/nf/nat.h) \
-  include/linux/netfilter_ipv4.h \
-  include/uapi/linux/netfilter_ipv4.h \
-  include/uapi/linux/netfilter/nf_nat.h \
-  include/net/netfilter/nf_conntrack_tuple.h \
-  include/linux/netfilter/x_tables.h \
-  include/uapi/linux/netfilter/x_tables.h \
-  include/net/compat.h \
-  include/linux/netfilter/nf_conntrack_pptp.h \
-  include/net/netfilter/nf_conntrack_extend.h \
-    $(wildcard include/config/nf/conntrack/timestamp.h) \
-    $(wildcard include/config/nf/conntrack/timeout.h) \
-    $(wildcard include/config/netfilter/synproxy.h) \
-  include/net/netfilter/nf_conntrack.h \
-    $(wildcard include/config/nf/conntrack/zones.h) \
-    $(wildcard include/config/nf/conntrack/mark.h) \
-    $(wildcard include/config/nf/conntrack/secmark.h) \
-    $(wildcard include/config/link/forward.h) \
-  include/linux/netfilter/nf_conntrack_proto_gre.h \
-  include/net/gre.h \
-  include/net/ip_tunnels.h \
-    $(wildcard include/config/dst/cache.h) \
-    $(wildcard include/config/ipv6/sit/6rd.h) \
-    $(wildcard include/config/inet.h) \
-  include/linux/if_tunnel.h \
-  include/linux/ip.h \
-  include/uapi/linux/ip.h \
-  include/uapi/linux/if_tunnel.h \
-  include/net/dsfield.h \
-  include/linux/ipv6.h \
-    $(wildcard include/config/ipv6/router/pref.h) \
-    $(wildcard include/config/ipv6/route/info.h) \
-    $(wildcard include/config/ipv6/optimistic/dad.h) \
-    $(wildcard include/config/ipv6/seg6/hmac.h) \
-    $(wildcard include/config/ipv6/mip6.h) \
-    $(wildcard include/config/ipv6/subtrees.h) \
-  include/uapi/linux/ipv6.h \
-  include/linux/tcp.h \
-    $(wildcard include/config/tcp/md5sig.h) \
-  include/linux/win_minmax.h \
-  include/net/sock.h \
   include/linux/page_counter.h \
   include/linux/memcontrol.h \
     $(wildcard include/config/memcg/swap.h) \
@@ -1220,8 +1188,49 @@ deps_net/ipv6/netfilter/nf_nat_proto_icmpv6.o := \
   include/uapi/linux/tcp.h \
   include/linux/udp.h \
   include/uapi/linux/udp.h \
+  include/linux/netfilter.h \
+    $(wildcard include/config/nf/nat/needed.h) \
+  include/linux/netfilter/nf_conntrack_zones_common.h \
+  include/net/netfilter/nf_nat.h \
+    $(wildcard include/config/nf/nat/pptp.h) \
+    $(wildcard include/config/nf/nat/masquerade/ipv4.h) \
+    $(wildcard include/config/nf/nat/masquerade/ipv6.h) \
+  include/linux/netfilter_ipv4.h \
+  include/uapi/linux/netfilter_ipv4.h \
+  include/uapi/linux/netfilter/nf_nat.h \
+  include/net/netfilter/nf_conntrack_tuple.h \
+  include/linux/netfilter/x_tables.h \
+  include/uapi/linux/netfilter/x_tables.h \
+  include/net/compat.h \
+  include/linux/netfilter/nf_conntrack_pptp.h \
+  include/net/netfilter/nf_conntrack_extend.h \
+    $(wildcard include/config/nf/conntrack/timestamp.h) \
+    $(wildcard include/config/nf/conntrack/timeout.h) \
+    $(wildcard include/config/netfilter/synproxy.h) \
+  include/net/netfilter/nf_conntrack.h \
+    $(wildcard include/config/nf/conntrack/zones.h) \
+    $(wildcard include/config/nf/conntrack/mark.h) \
+    $(wildcard include/config/nf/conntrack/secmark.h) \
+    $(wildcard include/config/link/forward.h) \
+  include/linux/netfilter/nf_conntrack_proto_gre.h \
+  include/net/gre.h \
+  include/net/ip_tunnels.h \
+    $(wildcard include/config/dst/cache.h) \
+    $(wildcard include/config/ipv6/sit/6rd.h) \
+  include/linux/if_tunnel.h \
+  include/linux/ip.h \
+  include/uapi/linux/ip.h \
+  include/uapi/linux/if_tunnel.h \
+  include/net/dsfield.h \
   include/net/gro_cells.h \
   include/net/inet_ecn.h \
+  include/linux/if_vlan.h \
+  include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h \
+  include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h \
+  include/uapi/linux/if_vlan.h \
   include/net/netns/generic.h \
   include/net/lwtunnel.h \
     $(wildcard include/config/lwtunnel.h) \

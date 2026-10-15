@@ -763,8 +763,7 @@ static int usbhid_open(struct hid_device *hid)
 	clear_bit(HID_RESUME_RUNNING, &usbhid->iofl);
 #ifdef CONFIG_USB_DEBUG_DETAILED_LOG
 	if (res < 0)
-		hid_err(hid, "%s error res %d
-", __func__, res);
+		hid_err(hid, "%s error res %d\n", __func__, res);
 #endif
 
 Done:

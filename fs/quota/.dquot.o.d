@@ -42,11 +42,11 @@ dquot.o: fs/quota/dquot.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/wait.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/spinlock.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/wait.h \
+  include/linux/list.h include/linux/poison.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \

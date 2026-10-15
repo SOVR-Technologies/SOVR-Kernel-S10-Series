@@ -644,15 +644,11 @@ static void exynos_pinctrl_suspend_bank(
 	save->eint_mask = readl(regs + bank->irq_chip->eint_mask
 						+ bank->eint_offset);
 
-	pr_debug("%s: save     con %#010x
-", bank->name, save->eint_con);
-	pr_debug("%s: save fltcon0 %#010x
-", bank->name, save->eint_fltcon0);
+	pr_debug("%s: save     con %#010x\n", bank->name, save->eint_con);
+	pr_debug("%s: save fltcon0 %#010x\n", bank->name, save->eint_fltcon0);
 	if (bank->nr_pins > 4)
-		pr_debug("%s: save fltcon1 %#010x
-", bank->name, save->eint_fltcon1);
-	pr_debug("%s: save    mask %#010x
-", bank->name, save->eint_mask);
+		pr_debug("%s: save fltcon1 %#010x\n", bank->name, save->eint_fltcon1);
+	pr_debug("%s: save    mask %#010x\n", bank->name, save->eint_mask);
 }
 
 void exynos_pinctrl_suspend(struct samsung_pinctrl_drv_data *drvdata)
@@ -690,8 +686,7 @@ static void exynos_pinctrl_resume_bank(
 			readl(regs + EXYNOS_GPIO_EFLTCON_OFFSET
 				+ bank->fltcon_offset + 4), save->eint_fltcon1);
 	}
-	pr_debug("%s:    mask %#010x => %#010x
-", bank->name,
+	pr_debug("%s:    mask %#010x => %#010x\n", bank->name,
 			readl(regs + bank->irq_chip->eint_mask
 			+ bank->eint_offset), save->eint_mask);
 

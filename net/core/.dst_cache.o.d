@@ -39,35 +39,35 @@ dst_cache.o: net/core/dst_cache.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/percpu.h \
-  include/linux/mmdebug.h include/linux/bug.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/percpu.h include/linux/mmdebug.h include/linux/bug.h \
   arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
   arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
-  include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h include/linux/llist.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/net/dst_cache.h \
-  include/linux/jiffies.h include/linux/math64.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  include/linux/llist.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/net/dst_cache.h include/linux/jiffies.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time.h include/linux/seqlock.h include/linux/spinlock.h \
   include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
@@ -194,10 +194,10 @@ dst_cache.o: net/core/dst_cache.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/net/checksum.h include/linux/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
+  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -281,9 +281,8 @@ dst_cache.o: net/core/dst_cache.c include/linux/kconfig.h \
   include/net/rtnetlink.h include/net/netlink.h include/net/ip6_fib.h \
   include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
   include/net/inetpeer.h include/net/ipv6.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/sock.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -310,6 +309,7 @@ dst_cache.o: net/core/dst_cache.c include/linux/kconfig.h \
   include/asm-generic/module.h include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h include/net/if_inet6.h \
-  include/net/ndisc.h include/linux/if_arp.h include/uapi/linux/if_arp.h \
-  include/net/route.h include/net/ip_fib.h include/uapi/linux/in_route.h \
-  include/uapi/linux/route.h include/linux/ip.h include/uapi/linux/ip.h
+  include/net/ndisc.h include/linux/icmpv6.h include/linux/if_arp.h \
+  include/uapi/linux/if_arp.h include/net/route.h include/net/ip_fib.h \
+  include/uapi/linux/in_route.h include/uapi/linux/route.h \
+  include/linux/ip.h include/uapi/linux/ip.h

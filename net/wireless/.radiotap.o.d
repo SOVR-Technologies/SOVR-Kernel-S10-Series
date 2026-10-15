@@ -39,18 +39,20 @@ radiotap.o: net/wireless/radiotap.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/net/cfg80211.h \
-  include/linux/netdevice.h include/linux/timer.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/ktime.h include/linux/time.h include/linux/seqlock.h \
-  include/linux/spinlock.h include/linux/preempt.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/net/cfg80211.h include/linux/netdevice.h include/linux/timer.h \
+  include/linux/list.h include/linux/poison.h include/linux/ktime.h \
+  include/linux/time.h include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -83,22 +85,19 @@ radiotap.o: net/wireless/radiotap.c include/linux/kconfig.h \
   include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
   include/asm-generic/param.h include/uapi/asm-generic/param.h \
   arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/linux/delay.h \
-  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/prefetch.h include/linux/percpu.h \
-  include/linux/rculist.h include/linux/rcupdate.h \
-  include/linux/rcutree.h include/linux/workqueue.h \
-  include/linux/dynamic_queue_limits.h include/linux/ethtool.h \
-  include/linux/compat.h include/linux/stat.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/llist.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
+  include/asm-generic/delay.h include/linux/prefetch.h \
+  include/linux/percpu.h include/linux/rculist.h \
+  include/linux/rcupdate.h include/linux/rcutree.h \
+  include/linux/workqueue.h include/linux/dynamic_queue_limits.h \
+  include/linux/ethtool.h include/linux/compat.h include/linux/stat.h \
   arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
   include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
   include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
@@ -194,10 +193,10 @@ radiotap.o: net/wireless/radiotap.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/net/checksum.h include/linux/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
+  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \

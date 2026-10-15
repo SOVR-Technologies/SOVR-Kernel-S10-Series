@@ -44,11 +44,11 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/time.h include/linux/seqlock.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/time.h include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
@@ -96,7 +96,11 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/wait.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/percpu.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
+  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
@@ -119,12 +123,10 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
   include/asm-generic/param.h include/uapi/asm-generic/param.h \
   arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/uapi/linux/ipc.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -140,13 +142,13 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/percpu.h \
-  include/linux/timerqueue.h include/linux/seccomp.h \
-  include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
-  arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
-  include/asm-generic/unistd.h include/uapi/asm-generic/unistd.h \
-  include/asm-generic/seccomp.h include/uapi/linux/unistd.h \
-  include/linux/nodemask.h include/linux/numa.h include/linux/resource.h \
+  include/linux/hrtimer.h include/linux/timerqueue.h \
+  include/linux/seccomp.h include/uapi/linux/seccomp.h \
+  arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
+  arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
+  include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
+  include/uapi/linux/unistd.h include/linux/nodemask.h \
+  include/linux/numa.h include/linux/resource.h \
   include/uapi/linux/resource.h \
   arch/arm64/include/generated/uapi/asm/resource.h \
   include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
@@ -304,12 +306,12 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
   include/asm-generic/module.h include/net/route.h \
   include/net/inetpeer.h include/net/ipv6.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/inet_connection_sock.h \
-  include/net/inet_timewait_sock.h include/net/timewait_sock.h \
-  include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h include/linux/win_minmax.h \
+  include/net/inet_connection_sock.h include/net/inet_timewait_sock.h \
+  include/net/timewait_sock.h include/uapi/linux/tcp.h \
+  include/linux/udp.h include/uapi/linux/udp.h include/net/if_inet6.h \
+  include/net/ndisc.h include/linux/icmpv6.h include/linux/if_arp.h \
   include/uapi/linux/if_arp.h include/net/ip_fib.h \
   include/uapi/linux/in_route.h include/uapi/linux/route.h \
   include/uapi/linux/errqueue.h include/linux/proc_fs.h \
@@ -335,9 +337,11 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/crypto/hash.h \
   include/linux/crypto.h include/net/tcp.h include/net/inet_hashtables.h \
-  include/net/inet_ecn.h include/net/dsfield.h include/linux/bpf.h \
-  include/linux/file.h include/linux/bpf_types.h \
-  include/net/inet_common.h include/net/busy_poll.h include/net/ncm.h \
+  include/net/inet_ecn.h include/linux/if_vlan.h \
+  include/linux/etherdevice.h include/uapi/linux/if_vlan.h \
+  include/net/dsfield.h include/linux/bpf.h include/linux/file.h \
+  include/linux/bpf_types.h include/net/inet_common.h \
+  include/net/busy_poll.h include/net/ncm.h \
   include/net/netfilter/nf_conntrack.h \
   include/linux/netfilter/nf_conntrack_proto_gre.h include/net/gre.h \
   include/net/ip_tunnels.h include/linux/if_tunnel.h \

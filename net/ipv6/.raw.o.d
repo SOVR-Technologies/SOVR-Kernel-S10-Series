@@ -46,14 +46,14 @@ raw.o: net/ipv6/raw.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/thread_info.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/linux/restart_block.h \
-  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/thread_info.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/linux/restart_block.h arch/arm64/include/asm/current.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
   arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
@@ -123,7 +123,8 @@ raw.o: net/ipv6/raw.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/fcntl.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -275,13 +276,9 @@ raw.o: net/ipv6/raw.c include/linux/kconfig.h \
   include/uapi/linux/pkt_sched.h include/linux/hashtable.h \
   include/uapi/linux/net_dropdump.h include/linux/inet.h \
   include/linux/if_arp.h include/uapi/linux/if_arp.h \
-  include/linux/icmpv6.h include/uapi/linux/icmpv6.h \
-  include/linux/netfilter.h \
-  include/linux/netfilter/nf_conntrack_zones_common.h \
-  include/linux/netfilter_ipv6.h include/uapi/linux/netfilter_ipv6.h \
-  arch/arm64/include/generated/uapi/asm/ioctls.h \
-  include/uapi/asm-generic/ioctls.h include/net/ip.h include/linux/ip.h \
-  include/uapi/linux/ip.h include/net/inet_sock.h include/net/sock.h \
+  include/linux/icmpv6.h include/linux/ipv6.h include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h \
+  include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
@@ -298,6 +295,7 @@ raw.o: net/ipv6/raw.c include/linux/kconfig.h \
   include/uapi/asm-generic/poll.h include/net/dst.h \
   include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h \
+  include/net/inet_connection_sock.h include/net/inet_sock.h \
   include/net/request_sock.h include/net/netns/hash.h \
   include/net/l3mdev.h include/net/fib_rules.h \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
@@ -307,27 +305,30 @@ raw.o: net/ipv6/raw.c include/linux/kconfig.h \
   include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
   include/linux/moduleparam.h include/linux/rbtree_latch.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/net/route.h \
-  include/net/inetpeer.h include/net/ipv6.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/inet_connection_sock.h \
-  include/net/inet_timewait_sock.h include/net/timewait_sock.h \
-  include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
-  include/net/if_inet6.h include/net/ndisc.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/protocol.h include/net/ip6_route.h include/net/addrconf.h \
-  include/net/ip6_fib.h include/linux/ipv6_route.h \
-  include/uapi/linux/ipv6_route.h include/net/lwtunnel.h \
-  include/uapi/linux/lwtunnel.h include/net/ip6_checksum.h \
-  include/net/transp_v6.h include/net/udp.h include/net/inet_common.h \
-  include/net/mip6.h include/linux/mroute6.h include/linux/pim.h \
-  include/uapi/linux/mroute6.h include/net/raw.h include/linux/icmp.h \
-  include/uapi/linux/icmp.h include/net/rawv6.h include/net/xfrm.h \
-  include/uapi/linux/pfkeyv2.h include/uapi/linux/ipsec.h \
-  include/linux/audit.h include/linux/ptrace.h \
-  include/linux/sched/signal.h include/linux/signal.h \
-  include/linux/sched/jobctl.h include/linux/sched/task.h \
-  include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
-  include/uapi/linux/audit.h arch/arm64/include/asm/syscall.h \
-  include/net/gro_cells.h include/linux/interrupt.h \
-  include/linux/irqreturn.h include/linux/proc_fs.h
+  include/asm-generic/module.h include/net/inet_timewait_sock.h \
+  include/net/timewait_sock.h include/uapi/linux/tcp.h \
+  include/linux/udp.h include/uapi/linux/udp.h include/linux/netfilter.h \
+  include/linux/netfilter/nf_conntrack_zones_common.h \
+  include/linux/netfilter_ipv6.h include/uapi/linux/netfilter_ipv6.h \
+  arch/arm64/include/generated/uapi/asm/ioctls.h \
+  include/uapi/asm-generic/ioctls.h include/net/ip.h include/linux/ip.h \
+  include/uapi/linux/ip.h include/net/route.h include/net/inetpeer.h \
+  include/net/ipv6.h include/net/if_inet6.h include/net/ndisc.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/net/protocol.h \
+  include/net/ip6_route.h include/net/addrconf.h include/net/ip6_fib.h \
+  include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
+  include/net/lwtunnel.h include/uapi/linux/lwtunnel.h \
+  include/net/ip6_checksum.h include/net/transp_v6.h include/net/udp.h \
+  include/net/inet_common.h include/net/mip6.h include/linux/mroute6.h \
+  include/linux/pim.h include/uapi/linux/mroute6.h include/net/raw.h \
+  include/linux/icmp.h include/uapi/linux/icmp.h include/net/rawv6.h \
+  include/net/xfrm.h include/uapi/linux/pfkeyv2.h \
+  include/uapi/linux/ipsec.h include/linux/audit.h \
+  include/linux/ptrace.h include/linux/sched/signal.h \
+  include/linux/signal.h include/linux/sched/jobctl.h \
+  include/linux/sched/task.h include/linux/pid_namespace.h \
+  include/uapi/linux/ptrace.h include/uapi/linux/audit.h \
+  arch/arm64/include/asm/syscall.h include/net/gro_cells.h \
+  include/linux/interrupt.h include/linux/irqreturn.h \
+  include/linux/proc_fs.h

@@ -41,11 +41,11 @@ addrconf.o: net/ipv6/addrconf.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/sched/signal.h \
-  include/linux/rculist.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/rcupdate.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/sched/signal.h include/linux/rculist.h \
+  include/linux/list.h include/linux/poison.h include/linux/rcupdate.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -153,7 +153,8 @@ addrconf.o: net/ipv6/addrconf.c include/linux/kconfig.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/fcntl.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -298,7 +299,7 @@ addrconf.o: net/ipv6/addrconf.c include/linux/kconfig.h \
   include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h \
   include/net/6lowpan.h include/linux/debugfs.h include/net/ipv6.h \
-  include/linux/ipv6.h include/uapi/linux/ipv6.h include/linux/icmpv6.h \
+  include/linux/ipv6.h include/uapi/linux/ipv6.h \
   include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/inet_connection_sock.h \
   include/net/inet_sock.h include/net/request_sock.h \
@@ -313,7 +314,7 @@ addrconf.o: net/ipv6/addrconf.c include/linux/kconfig.h \
   include/asm-generic/module.h include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h include/net/if_inet6.h \
-  include/net/ndisc.h include/net/mac802154.h \
+  include/net/ndisc.h include/linux/icmpv6.h include/net/mac802154.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/net/af_ieee802154.h \
@@ -326,9 +327,8 @@ addrconf.o: net/ipv6/addrconf.c include/linux/kconfig.h \
   include/uapi/linux/in_route.h include/net/tcp.h \
   include/net/inet_hashtables.h include/linux/interrupt.h \
   include/linux/irqreturn.h include/net/ip.h include/net/inet_ecn.h \
-  include/net/dsfield.h include/linux/bpf.h include/linux/file.h \
-  include/linux/bpf_types.h include/net/pkt_sched.h \
   include/linux/if_vlan.h include/linux/etherdevice.h \
-  include/uapi/linux/if_vlan.h include/linux/if_tunnel.h \
-  include/uapi/linux/if_tunnel.h include/uapi/linux/netconf.h \
-  include/linux/proc_fs.h
+  include/uapi/linux/if_vlan.h include/net/dsfield.h include/linux/bpf.h \
+  include/linux/file.h include/linux/bpf_types.h include/net/pkt_sched.h \
+  include/linux/if_tunnel.h include/uapi/linux/if_tunnel.h \
+  include/uapi/linux/netconf.h include/linux/proc_fs.h

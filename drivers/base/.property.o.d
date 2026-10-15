@@ -221,9 +221,10 @@ property.o: drivers/base/property.c include/linux/kconfig.h \
   include/linux/uio.h include/uapi/linux/uio.h \
   include/uapi/linux/socket.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h include/linux/dma-mapping.h \

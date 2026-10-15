@@ -228,20 +228,24 @@ i2c-core-base.o: drivers/i2c/i2c-core-base.c include/linux/kconfig.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/i2c.h include/linux/rtmutex.h include/uapi/linux/i2c.h \
-  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
-  include/linux/elf.h arch/arm64/include/asm/elf.h \
-  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
-  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
-  include/linux/moduleparam.h include/linux/rbtree_latch.h \
-  include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/of_device.h \
-  include/linux/cpu.h include/linux/node.h include/linux/cpuhotplug.h \
-  include/linux/platform_device.h include/linux/of_platform.h \
-  include/linux/of_irq.h include/linux/pm_domain.h \
-  include/linux/pm_runtime.h include/linux/pm_wakeirq.h \
-  drivers/i2c/i2c-core.h include/trace/events/i2c.h \
-  include/linux/tracepoint.h include/linux/tracepoint-defs.h \
-  include/linux/static_key.h include/trace/define_trace.h \
+  include/linux/interrupt.h include/linux/hardirq.h \
+  include/linux/ftrace_irq.h include/linux/vtime.h \
+  include/linux/context_tracking_state.h include/linux/static_key.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irq_cpustat.h include/linux/module.h \
+  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/of_device.h include/linux/cpu.h include/linux/node.h \
+  include/linux/cpuhotplug.h include/linux/platform_device.h \
+  include/linux/of_platform.h include/linux/of_irq.h \
+  include/linux/pm_domain.h include/linux/pm_runtime.h \
+  include/linux/pm_wakeirq.h drivers/i2c/i2c-core.h \
+  include/trace/events/i2c.h include/linux/tracepoint.h \
+  include/linux/tracepoint-defs.h include/trace/define_trace.h \
   include/trace/trace_events.h include/linux/trace_events.h \
   include/linux/ring_buffer.h include/linux/mm.h include/linux/range.h \
   include/linux/percpu-refcount.h include/linux/page_ext.h \
@@ -255,11 +259,7 @@ i2c-core-base.o: drivers/i2c/i2c-core-base.c include/linux/kconfig.h \
   arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
-  include/linux/seq_buf.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
-  include/linux/irq_cpustat.h include/linux/perf_event.h \
+  include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/generated/asm/local64.h \
   include/asm-generic/local64.h arch/arm64/include/generated/asm/local.h \

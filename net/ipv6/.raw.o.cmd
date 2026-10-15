@@ -1,4 +1,4 @@
-cmd_net/ipv6/raw.o := ccache clang -Wp,-MD,net/ipv6/.raw.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"raw"'  -DKBUILD_MODNAME='"ipv6"' -c -o net/ipv6/.tmp_raw.o net/ipv6/raw.c
+cmd_net/ipv6/raw.o := ccache clang -Wp,-MD,net/ipv6/.raw.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast    -DKBUILD_BASENAME='"raw"'  -DKBUILD_MODNAME='"ipv6"' -c -o net/ipv6/.tmp_raw.o net/ipv6/raw.c
 
 source_net/ipv6/raw.o := net/ipv6/raw.c
 
@@ -15,6 +15,7 @@ deps_net/ipv6/raw.o := \
     $(wildcard include/config/arch/supports/optimized/inlining.h) \
     $(wildcard include/config/optimize/inlining.h) \
     $(wildcard include/config/retpoline.h) \
+    $(wildcard include/config/arm64.h) \
     $(wildcard include/config/gcov/kernel.h) \
     $(wildcard include/config/arch/use/builtin/bswap.h) \
   include/linux/compiler-clang.h \
@@ -132,6 +133,7 @@ deps_net/ipv6/raw.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -166,7 +168,6 @@ deps_net/ipv6/raw.o := \
     $(wildcard include/config/blk/dev/initrd.h) \
     $(wildcard include/config/debug/virtual.h) \
     $(wildcard include/config/sparsemem/vmemmap.h) \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/page-def.h \
     $(wildcard include/config/arm64/page/shift.h) \
     $(wildcard include/config/arm64/cont/shift.h) \
@@ -492,6 +493,7 @@ deps_net/ipv6/raw.o := \
   include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
+  include/linux/prandom.h \
   include/linux/fcntl.h \
   include/uapi/linux/fcntl.h \
     $(wildcard include/config/five.h) \
@@ -1092,20 +1094,20 @@ deps_net/ipv6/raw.o := \
     $(wildcard include/config/firewire/net.h) \
   include/uapi/linux/if_arp.h \
   include/linux/icmpv6.h \
+    $(wildcard include/config/nf/nat.h) \
+  include/linux/ipv6.h \
+    $(wildcard include/config/ipv6/router/pref.h) \
+    $(wildcard include/config/ipv6/route/info.h) \
+    $(wildcard include/config/ipv6/optimistic/dad.h) \
+    $(wildcard include/config/ipv6/seg6/hmac.h) \
+    $(wildcard include/config/ipv6/subtrees.h) \
+  include/uapi/linux/ipv6.h \
   include/uapi/linux/icmpv6.h \
-  include/linux/netfilter.h \
-    $(wildcard include/config/nf/nat/needed.h) \
-  include/linux/netfilter/nf_conntrack_zones_common.h \
-  include/linux/netfilter_ipv6.h \
-  include/uapi/linux/netfilter_ipv6.h \
-  arch/arm64/include/generated/uapi/asm/ioctls.h \
-  include/uapi/asm-generic/ioctls.h \
-  include/net/ip.h \
-    $(wildcard include/config/inet.h) \
-  include/linux/ip.h \
-  include/uapi/linux/ip.h \
-  include/net/inet_sock.h \
+  include/linux/tcp.h \
+    $(wildcard include/config/tcp/md5sig.h) \
+  include/linux/win_minmax.h \
   include/net/sock.h \
+    $(wildcard include/config/inet.h) \
   include/linux/page_counter.h \
   include/linux/memcontrol.h \
     $(wildcard include/config/memcg/swap.h) \
@@ -1145,6 +1147,8 @@ deps_net/ipv6/raw.o := \
   include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h \
   include/net/smc.h \
+  include/net/inet_connection_sock.h \
+  include/net/inet_sock.h \
   include/net/request_sock.h \
   include/net/netns/hash.h \
   include/net/l3mdev.h \
@@ -1181,25 +1185,24 @@ deps_net/ipv6/raw.o := \
     $(wildcard include/config/have/mod/arch/specific.h) \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
-  include/net/route.h \
-  include/net/inetpeer.h \
-  include/net/ipv6.h \
-  include/linux/ipv6.h \
-    $(wildcard include/config/ipv6/router/pref.h) \
-    $(wildcard include/config/ipv6/route/info.h) \
-    $(wildcard include/config/ipv6/optimistic/dad.h) \
-    $(wildcard include/config/ipv6/seg6/hmac.h) \
-    $(wildcard include/config/ipv6/subtrees.h) \
-  include/uapi/linux/ipv6.h \
-  include/linux/tcp.h \
-    $(wildcard include/config/tcp/md5sig.h) \
-  include/linux/win_minmax.h \
-  include/net/inet_connection_sock.h \
   include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h \
   include/uapi/linux/tcp.h \
   include/linux/udp.h \
   include/uapi/linux/udp.h \
+  include/linux/netfilter.h \
+    $(wildcard include/config/nf/nat/needed.h) \
+  include/linux/netfilter/nf_conntrack_zones_common.h \
+  include/linux/netfilter_ipv6.h \
+  include/uapi/linux/netfilter_ipv6.h \
+  arch/arm64/include/generated/uapi/asm/ioctls.h \
+  include/uapi/asm-generic/ioctls.h \
+  include/net/ip.h \
+  include/linux/ip.h \
+  include/uapi/linux/ip.h \
+  include/net/route.h \
+  include/net/inetpeer.h \
+  include/net/ipv6.h \
   include/net/if_inet6.h \
   include/net/ndisc.h \
   include/net/ip_fib.h \

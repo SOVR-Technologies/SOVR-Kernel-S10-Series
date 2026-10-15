@@ -69,7 +69,8 @@ reservation.o: drivers/dma-buf/reservation.c include/linux/kconfig.h \
   include/linux/wait.h include/linux/spinlock.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
@@ -88,8 +89,7 @@ reservation.o: drivers/dma-buf/reservation.c include/linux/kconfig.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \

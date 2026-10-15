@@ -42,16 +42,19 @@ xfrm4_input.o: net/ipv4/xfrm4_input.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
@@ -86,9 +89,6 @@ xfrm4_input.o: net/ipv4/xfrm4_input.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
@@ -172,7 +172,8 @@ xfrm4_input.o: net/ipv4/xfrm4_input.c include/linux/kconfig.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/fcntl.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -306,21 +307,21 @@ xfrm4_input.o: net/ipv4/xfrm4_input.c include/linux/kconfig.h \
   include/net/l3mdev.h include/net/fib_rules.h \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/net/route.h include/net/inetpeer.h include/net/ipv6.h \
-  include/linux/ipv6.h include/uapi/linux/ipv6.h include/linux/icmpv6.h \
+  include/linux/ipv6.h include/uapi/linux/ipv6.h \
   include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/inet_connection_sock.h \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
   include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/xfrm.h include/uapi/linux/pfkeyv2.h \
-  include/uapi/linux/ipsec.h include/linux/audit.h \
-  include/linux/ptrace.h include/linux/sched/signal.h \
-  include/linux/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h include/linux/pid_namespace.h \
-  include/uapi/linux/ptrace.h include/uapi/linux/audit.h \
-  arch/arm64/include/asm/syscall.h include/net/ip6_fib.h \
-  include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
-  include/net/gro_cells.h include/linux/interrupt.h \
-  include/linux/irqreturn.h
+  include/net/if_inet6.h include/net/ndisc.h include/linux/icmpv6.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/net/xfrm.h \
+  include/uapi/linux/pfkeyv2.h include/uapi/linux/ipsec.h \
+  include/linux/audit.h include/linux/ptrace.h \
+  include/linux/sched/signal.h include/linux/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
+  include/uapi/linux/audit.h arch/arm64/include/asm/syscall.h \
+  include/net/ip6_fib.h include/linux/ipv6_route.h \
+  include/uapi/linux/ipv6_route.h include/net/gro_cells.h \
+  include/linux/interrupt.h include/linux/irqreturn.h

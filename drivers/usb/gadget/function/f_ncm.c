@@ -1283,8 +1283,7 @@ static int ncm_unwrap_ntb(struct gether *port,
 		index = index2;
 		dg_len = dg_len2;
 		if (dg_len < 14 + crc_len) { /* ethernet header + crc */
-			INFO(port->func.config->cdev, "Bad dgram length: %x
-",
+			INFO(port->func.config->cdev, "Bad dgram length: %x\n",
 			     dg_len);
 			goto err;
 		}
@@ -1297,8 +1296,7 @@ static int ncm_unwrap_ntb(struct gether *port,
 					 skb->data + index,
 					 dg_len - crc_len);
 			if (crc != crc2) {
-				INFO(port->func.config->cdev, "Bad CRC
-");
+				INFO(port->func.config->cdev, "Bad CRC\n");
 				goto err;
 			}
 		}

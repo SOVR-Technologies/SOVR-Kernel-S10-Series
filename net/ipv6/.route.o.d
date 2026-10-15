@@ -47,14 +47,14 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/thread_info.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/linux/restart_block.h \
-  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/thread_info.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/linux/restart_block.h arch/arm64/include/asm/current.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
   arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
@@ -70,10 +70,16 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/wait.h \
-  include/linux/spinlock.h include/linux/preempt.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/percpu.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
-  include/asm-generic/preempt.h include/linux/irqflags.h \
+  include/asm-generic/preempt.h include/linux/smp.h \
+  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h include/linux/llist.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/linux/wait.h include/linux/spinlock.h include/linux/irqflags.h \
   arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
   arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
   arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
@@ -81,29 +87,26 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/linux/bottom_half.h include/linux/spinlock_types.h \
   arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
   include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/uapi/linux/wait.h include/linux/fcntl.h \
-  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
-  include/uapi/asm-generic/fcntl.h include/linux/rcupdate.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/rcutree.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h include/linux/rculist.h \
-  include/linux/rculist_bl.h include/linux/list_bl.h \
-  include/linux/bit_spinlock.h include/linux/seqlock.h \
-  include/linux/lockref.h include/generated/bounds.h \
-  include/linux/stringhash.h include/linux/hash.h include/linux/path.h \
-  include/linux/stat.h arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h include/linux/sched.h \
-  include/uapi/linux/sched.h include/linux/pid.h include/linux/sem.h \
-  include/linux/time64.h include/uapi/linux/time.h \
+  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/uapi/linux/wait.h \
+  include/linux/fcntl.h include/uapi/linux/fcntl.h \
+  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
+  include/linux/rcupdate.h include/linux/rcutree.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist.h include/linux/rculist_bl.h \
+  include/linux/list_bl.h include/linux/bit_spinlock.h \
+  include/linux/seqlock.h include/linux/lockref.h \
+  include/generated/bounds.h include/linux/stringhash.h \
+  include/linux/hash.h include/linux/path.h include/linux/stat.h \
+  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
+  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
+  include/linux/sem.h include/linux/time64.h include/uapi/linux/time.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
@@ -114,15 +117,12 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/uapi/linux/timex.h include/uapi/linux/param.h \
   arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
   include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
-  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/linux/mutex.h \
-  include/linux/osq_lock.h include/linux/debug_locks.h \
-  include/uapi/linux/ipc.h \
+  arch/arm64/include/asm/arch_timer.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/linux/mutex.h include/linux/osq_lock.h \
+  include/linux/debug_locks.h include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h include/linux/refcount.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -138,7 +138,7 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/rbtree.h include/linux/percpu.h \
+  include/linux/hrtimer.h include/linux/rbtree.h \
   include/linux/timerqueue.h include/linux/seccomp.h \
   include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
   arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
@@ -278,7 +278,7 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/linux/mroute6.h include/linux/pim.h \
   include/uapi/linux/mroute6.h include/linux/if_arp.h \
   include/uapi/linux/if_arp.h include/linux/proc_fs.h include/net/ipv6.h \
-  include/linux/ipv6.h include/uapi/linux/ipv6.h include/linux/icmpv6.h \
+  include/linux/ipv6.h include/uapi/linux/ipv6.h \
   include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
@@ -310,14 +310,18 @@ route.o: net/ipv6/route.c include/linux/kconfig.h \
   include/asm-generic/module.h include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h include/net/if_inet6.h \
-  include/net/ndisc.h include/net/ip6_fib.h include/linux/ipv6_route.h \
-  include/uapi/linux/ipv6_route.h include/net/inetpeer.h \
-  include/net/ip6_route.h include/net/addrconf.h include/net/lwtunnel.h \
-  include/uapi/linux/lwtunnel.h include/net/route.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/linux/ip.h \
-  include/uapi/linux/ip.h include/net/tcp.h \
+  include/net/ndisc.h include/linux/icmpv6.h include/net/ip6_fib.h \
+  include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
+  include/net/inetpeer.h include/net/ip6_route.h include/net/addrconf.h \
+  include/net/lwtunnel.h include/uapi/linux/lwtunnel.h \
+  include/net/route.h include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/linux/ip.h include/uapi/linux/ip.h include/net/tcp.h \
   include/net/inet_hashtables.h include/linux/interrupt.h \
   include/linux/irqreturn.h include/net/ip.h include/net/inet_ecn.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h include/uapi/linux/if_vlan.h \
   include/net/dsfield.h include/linux/bpf.h include/linux/file.h \
   include/linux/bpf_types.h include/net/dst_metadata.h \
   include/net/ip_tunnels.h include/linux/if_tunnel.h \

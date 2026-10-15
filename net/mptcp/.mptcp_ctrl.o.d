@@ -48,6 +48,9 @@ mptcp_ctrl.o: net/mptcp/mptcp_ctrl.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -56,25 +59,22 @@ mptcp_ctrl.o: net/mptcp/mptcp_ctrl.c include/linux/kconfig.h \
   arch/arm64/include/asm/stack_pointer.h include/linux/lockdep.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
   include/linux/context_tracking_state.h include/linux/percpu.h \
-  include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h include/linux/llist.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/static_key.h \
-  include/linux/jump_label.h arch/arm64/include/asm/hardirq.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/asm/kvm_arm.h arch/arm64/include/asm/esr.h \
-  include/linux/irq_cpustat.h include/linux/list_nulls.h \
-  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
-  include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  include/linux/llist.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/linux/static_key.h include/linux/jump_label.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
+  arch/arm64/include/asm/esr.h include/linux/irq_cpustat.h \
+  include/linux/list_nulls.h include/linux/timer.h include/linux/ktime.h \
+  include/linux/time.h include/linux/seqlock.h include/linux/spinlock.h \
   include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
   arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
   arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
@@ -199,10 +199,10 @@ mptcp_ctrl.o: net/mptcp/mptcp_ctrl.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/net/checksum.h include/linux/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
+  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -294,11 +294,11 @@ mptcp_ctrl.o: net/mptcp/mptcp_ctrl.c include/linux/kconfig.h \
   include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h \
   include/net/inet6_hashtables.h include/linux/ipv6.h \
-  include/uapi/linux/ipv6.h include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h include/linux/tcp.h \
-  include/linux/win_minmax.h include/net/inet_connection_sock.h \
-  include/net/inet_sock.h include/net/request_sock.h \
-  include/net/netns/hash.h include/net/l3mdev.h include/net/fib_rules.h \
+  include/uapi/linux/ipv6.h include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h include/linux/win_minmax.h \
+  include/net/inet_connection_sock.h include/net/inet_sock.h \
+  include/net/request_sock.h include/net/netns/hash.h \
+  include/net/l3mdev.h include/net/fib_rules.h \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
   include/linux/elf.h arch/arm64/include/asm/elf.h \
@@ -309,19 +309,22 @@ mptcp_ctrl.o: net/mptcp/mptcp_ctrl.c include/linux/kconfig.h \
   include/asm-generic/module.h include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h include/uapi/linux/tcp.h \
   include/linux/udp.h include/uapi/linux/udp.h include/net/ipv6.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/ip6_checksum.h \
-  include/net/ip.h include/linux/ip.h include/uapi/linux/ip.h \
-  include/net/route.h include/net/inetpeer.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/mptcp.h include/linux/inetdevice.h include/linux/netpoll.h \
+  include/net/if_inet6.h include/net/ndisc.h include/linux/icmpv6.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/ip6_checksum.h include/net/ip.h include/linux/ip.h \
+  include/uapi/linux/ip.h include/net/route.h include/net/inetpeer.h \
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h include/net/mptcp.h \
+  include/linux/inetdevice.h include/linux/netpoll.h \
   include/linux/interrupt.h include/linux/irqreturn.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/crypto/hash.h \
   include/linux/crypto.h include/net/tcp.h include/net/inet_hashtables.h \
-  include/net/inet_ecn.h include/net/dsfield.h include/linux/bpf.h \
-  include/linux/file.h include/linux/bpf_types.h include/net/mptcp_v4.h \
+  include/net/inet_ecn.h include/linux/if_vlan.h \
+  include/linux/etherdevice.h include/uapi/linux/if_vlan.h \
+  include/net/dsfield.h include/linux/bpf.h include/linux/file.h \
+  include/linux/bpf_types.h include/net/mptcp_v4.h \
   include/net/ip6_route.h include/net/addrconf.h include/net/ip6_fib.h \
   include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
   include/net/lwtunnel.h include/uapi/linux/lwtunnel.h \

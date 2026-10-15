@@ -1,4 +1,4 @@
-cmd_net/wireguard/socket.o := ccache clang -Wp,-MD,net/wireguard/.socket.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -DCOMPAT_VERSION=4 -DCOMPAT_PATCHLEVEL=14 -DCOMPAT_SUBLEVEL=176 -I./net/wireguard/compat/version -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -D'pr_fmt(fmt)=KBUILD_MODNAME ": " fmt' -Wframe-larger-than=2048 -I./net/wireguard/crypto/include -DCONFIG_ZINC_ARCH_ARM64 -include ./net/wireguard/compat/compat.h -I./net/wireguard/compat/simd/include    -DKBUILD_BASENAME='"socket"'  -DKBUILD_MODNAME='"wireguard"' -c -o net/wireguard/.tmp_socket.o net/wireguard/socket.c
+cmd_net/wireguard/socket.o := ccache clang -Wp,-MD,net/wireguard/.socket.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -DCOMPAT_VERSION=4 -DCOMPAT_PATCHLEVEL=14 -DCOMPAT_SUBLEVEL=240 -I./net/wireguard/compat/version -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -D'pr_fmt(fmt)=KBUILD_MODNAME ": " fmt' -Wframe-larger-than=2048 -I./net/wireguard/crypto/include -DCONFIG_ZINC_ARCH_ARM64 -include ./net/wireguard/compat/compat.h -I./net/wireguard/compat/simd/include    -DKBUILD_BASENAME='"socket"'  -DKBUILD_MODNAME='"wireguard"' -c -o net/wireguard/.tmp_socket.o net/wireguard/socket.c
 
 source_net/wireguard/socket.o := net/wireguard/socket.c
 
@@ -12,6 +12,7 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/arch/supports/optimized/inlining.h) \
     $(wildcard include/config/optimize/inlining.h) \
     $(wildcard include/config/retpoline.h) \
+    $(wildcard include/config/arm64.h) \
     $(wildcard include/config/gcov/kernel.h) \
     $(wildcard include/config/arch/use/builtin/bswap.h) \
   include/linux/compiler-clang.h \
@@ -56,6 +57,7 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -114,7 +116,6 @@ deps_net/wireguard/socket.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
-  include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
     $(wildcard include/config/debug/atomic/sleep.h) \
@@ -184,6 +185,79 @@ deps_net/wireguard/socket.o := \
   include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
+  include/linux/prandom.h \
+  include/linux/percpu.h \
+    $(wildcard include/config/need/per/cpu/embed/first/chunk.h) \
+    $(wildcard include/config/need/per/cpu/page/first/chunk.h) \
+    $(wildcard include/config/have/setup/per/cpu/area.h) \
+  include/linux/mmdebug.h \
+    $(wildcard include/config/debug/vm.h) \
+    $(wildcard include/config/debug/virtual.h) \
+    $(wildcard include/config/debug/vm/pgflags.h) \
+  include/linux/preempt.h \
+    $(wildcard include/config/preempt/count.h) \
+    $(wildcard include/config/debug/preempt.h) \
+    $(wildcard include/config/preempt/tracer.h) \
+    $(wildcard include/config/preempt.h) \
+    $(wildcard include/config/preempt/notifiers.h) \
+  arch/arm64/include/generated/asm/preempt.h \
+  include/asm-generic/preempt.h \
+  include/linux/thread_info.h \
+    $(wildcard include/config/thread/info/in/task.h) \
+    $(wildcard include/config/have/arch/within/stack/frames.h) \
+    $(wildcard include/config/hardened/usercopy.h) \
+  include/linux/restart_block.h \
+    $(wildcard include/config/compat.h) \
+  include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h \
+  include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h \
+  arch/arm64/include/asm/thread_info.h \
+    $(wildcard include/config/arm64/sw/ttbr0/pan.h) \
+  arch/arm64/include/asm/memory.h \
+    $(wildcard include/config/arm64/va/bits.h) \
+    $(wildcard include/config/vmap/stack.h) \
+    $(wildcard include/config/debug/align/rodata.h) \
+    $(wildcard include/config/blk/dev/initrd.h) \
+    $(wildcard include/config/sparsemem/vmemmap.h) \
+  arch/arm64/include/asm/page-def.h \
+    $(wildcard include/config/arm64/page/shift.h) \
+    $(wildcard include/config/arm64/cont/shift.h) \
+  arch/arm64/include/generated/asm/sizes.h \
+  include/asm-generic/sizes.h \
+  include/linux/sizes.h \
+  include/asm-generic/memory_model.h \
+    $(wildcard include/config/flatmem.h) \
+    $(wildcard include/config/discontigmem.h) \
+    $(wildcard include/config/sparsemem.h) \
+  include/linux/pfn.h \
+  arch/arm64/include/asm/stack_pointer.h \
+  include/linux/smp.h \
+    $(wildcard include/config/up/late/init.h) \
+  include/linux/cpumask.h \
+    $(wildcard include/config/cpumask/offstack.h) \
+    $(wildcard include/config/hotplug/cpu.h) \
+    $(wildcard include/config/debug/per/cpu/maps.h) \
+  include/linux/threads.h \
+    $(wildcard include/config/nr/cpus.h) \
+    $(wildcard include/config/base/small.h) \
+  include/linux/bitmap.h \
+  include/linux/string.h \
+    $(wildcard include/config/binary/printf.h) \
+    $(wildcard include/config/fortify/source.h) \
+  include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h \
+    $(wildcard include/config/arch/has/uaccess/flushcache.h) \
+  include/linux/llist.h \
+    $(wildcard include/config/arch/have/nmi/safe/cmpxchg.h) \
+  arch/arm64/include/asm/smp.h \
+    $(wildcard include/config/arm64/acpi/parking/protocol.h) \
+  arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h \
+    $(wildcard include/config/debug/force/weak/per/cpu.h) \
   include/linux/slab.h \
     $(wildcard include/config/debug/slab.h) \
     $(wildcard include/config/debug/objects.h) \
@@ -206,16 +280,10 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/compaction.h) \
     $(wildcard include/config/cma.h) \
     $(wildcard include/config/hpa.h) \
-  include/linux/mmdebug.h \
-    $(wildcard include/config/debug/vm.h) \
-    $(wildcard include/config/debug/virtual.h) \
-    $(wildcard include/config/debug/vm/pgflags.h) \
   include/linux/mmzone.h \
     $(wildcard include/config/force/max/zoneorder.h) \
     $(wildcard include/config/zsmalloc.h) \
-    $(wildcard include/config/sparsemem.h) \
     $(wildcard include/config/memory/hotplug.h) \
-    $(wildcard include/config/discontigmem.h) \
     $(wildcard include/config/flat/node/mem/map.h) \
     $(wildcard include/config/page/extension.h) \
     $(wildcard include/config/no/bootmem.h) \
@@ -228,7 +296,6 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/have/memblock/node/map.h) \
     $(wildcard include/config/need/multiple/nodes.h) \
     $(wildcard include/config/have/arch/early/pfn/to/nid.h) \
-    $(wildcard include/config/flatmem.h) \
     $(wildcard include/config/sparsemem/extreme.h) \
     $(wildcard include/config/memory/hotremove.h) \
     $(wildcard include/config/have/arch/pfn/valid.h) \
@@ -237,39 +304,7 @@ deps_net/wireguard/socket.o := \
   include/linux/spinlock.h \
     $(wildcard include/config/debug/spinlock.h) \
     $(wildcard include/config/generic/lockbreak.h) \
-    $(wildcard include/config/preempt.h) \
     $(wildcard include/config/debug/lock/alloc.h) \
-  include/linux/preempt.h \
-    $(wildcard include/config/preempt/count.h) \
-    $(wildcard include/config/debug/preempt.h) \
-    $(wildcard include/config/preempt/tracer.h) \
-    $(wildcard include/config/preempt/notifiers.h) \
-  arch/arm64/include/generated/asm/preempt.h \
-  include/asm-generic/preempt.h \
-  include/linux/thread_info.h \
-    $(wildcard include/config/thread/info/in/task.h) \
-    $(wildcard include/config/have/arch/within/stack/frames.h) \
-    $(wildcard include/config/hardened/usercopy.h) \
-  include/linux/restart_block.h \
-    $(wildcard include/config/compat.h) \
-  arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h \
-    $(wildcard include/config/arm64/sw/ttbr0/pan.h) \
-  arch/arm64/include/asm/memory.h \
-    $(wildcard include/config/arm64/va/bits.h) \
-    $(wildcard include/config/vmap/stack.h) \
-    $(wildcard include/config/debug/align/rodata.h) \
-    $(wildcard include/config/blk/dev/initrd.h) \
-    $(wildcard include/config/sparsemem/vmemmap.h) \
-  arch/arm64/include/asm/page-def.h \
-    $(wildcard include/config/arm64/page/shift.h) \
-    $(wildcard include/config/arm64/cont/shift.h) \
-  arch/arm64/include/generated/asm/sizes.h \
-  include/asm-generic/sizes.h \
-  include/linux/sizes.h \
-  include/asm-generic/memory_model.h \
-  include/linux/pfn.h \
-  arch/arm64/include/asm/stack_pointer.h \
   include/linux/irqflags.h \
     $(wildcard include/config/trace/irqflags.h) \
     $(wildcard include/config/irqsoff/tracer.h) \
@@ -313,12 +348,6 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/sec/arm64/lse/spinlock.h) \
   arch/arm64/include/asm/processor.h \
     $(wildcard include/config/have/hw/breakpoint.h) \
-  include/linux/string.h \
-    $(wildcard include/config/binary/printf.h) \
-    $(wildcard include/config/fortify/source.h) \
-  include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h \
-    $(wildcard include/config/arch/has/uaccess/flushcache.h) \
   arch/arm64/include/asm/cpufeature.h \
     $(wildcard include/config/arm64/ssbd.h) \
   arch/arm64/include/asm/fpsimd.h \
@@ -361,14 +390,10 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/inline/write/unlock/irqrestore.h) \
   include/linux/wait.h \
   include/uapi/linux/wait.h \
-  include/linux/threads.h \
-    $(wildcard include/config/nr/cpus.h) \
-    $(wildcard include/config/base/small.h) \
   include/linux/numa.h \
     $(wildcard include/config/nodes/shift.h) \
   include/linux/seqlock.h \
   include/linux/nodemask.h \
-  include/linux/bitmap.h \
   include/linux/pageblock-flags.h \
     $(wildcard include/config/hugetlb/page.h) \
     $(wildcard include/config/hugetlb/page/size/variable.h) \
@@ -388,11 +413,6 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/have/arch/nodedata/extension.h) \
     $(wildcard include/config/have/bootmem/info/node.h) \
   include/linux/notifier.h \
-  include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h \
-  include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h \
     $(wildcard include/config/mutex/spin/on/owner.h) \
     $(wildcard include/config/debug/mutexes.h) \
@@ -419,13 +439,9 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/tree/rcu.h) \
     $(wildcard include/config/tiny/rcu.h) \
     $(wildcard include/config/debug/objects/rcu/head.h) \
-    $(wildcard include/config/hotplug/cpu.h) \
     $(wildcard include/config/prove/rcu.h) \
     $(wildcard include/config/rcu/boost.h) \
     $(wildcard include/config/arch/weak/release/acquire.h) \
-  include/linux/cpumask.h \
-    $(wildcard include/config/cpumask/offstack.h) \
-    $(wildcard include/config/debug/per/cpu/maps.h) \
   include/linux/rcutree.h \
   include/linux/workqueue.h \
     $(wildcard include/config/debug/objects/work.h) \
@@ -455,17 +471,6 @@ deps_net/wireguard/socket.o := \
   arch/arm64/include/asm/timex.h \
   arch/arm64/include/asm/arch_timer.h \
     $(wildcard include/config/arm/arch/timer/ool/workaround.h) \
-  include/linux/smp.h \
-    $(wildcard include/config/up/late/init.h) \
-  include/linux/llist.h \
-    $(wildcard include/config/arch/have/nmi/safe/cmpxchg.h) \
-  arch/arm64/include/asm/smp.h \
-    $(wildcard include/config/arm64/acpi/parking/protocol.h) \
-  arch/arm64/include/asm/percpu.h \
-  include/asm-generic/percpu.h \
-    $(wildcard include/config/have/setup/per/cpu/area.h) \
-  include/linux/percpu-defs.h \
-    $(wildcard include/config/debug/force/weak/per/cpu.h) \
   include/clocksource/arm_arch_timer.h \
     $(wildcard include/config/arm/arch/timer.h) \
   include/linux/timecounter.h \
@@ -484,9 +489,6 @@ deps_net/wireguard/socket.o := \
   include/linux/topology.h \
     $(wildcard include/config/use/percpu/numa/node/id.h) \
     $(wildcard include/config/sched/smt.h) \
-  include/linux/percpu.h \
-    $(wildcard include/config/need/per/cpu/embed/first/chunk.h) \
-    $(wildcard include/config/need/per/cpu/page/first/chunk.h) \
   arch/arm64/include/asm/topology.h \
   include/linux/arch_topology.h \
   include/asm-generic/topology.h \
@@ -1006,8 +1008,8 @@ deps_net/wireguard/socket.o := \
   include/net/netns/can.h \
   include/linux/ns_common.h \
   include/linux/seq_file_net.h \
-  include/linux/icmpv6.h \
-  include/uapi/linux/icmpv6.h \
+  include/net/sch_generic.h \
+    $(wildcard include/config/bql.h) \
   include/linux/netdevice.h \
     $(wildcard include/config/dcb.h) \
     $(wildcard include/config/hyperv/net.h) \
@@ -1020,7 +1022,6 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/ipv6/tunnel.h) \
     $(wildcard include/config/rps.h) \
     $(wildcard include/config/netpoll.h) \
-    $(wildcard include/config/bql.h) \
     $(wildcard include/config/rfs/accel.h) \
     $(wildcard include/config/fcoe.h) \
     $(wildcard include/config/xfrm/offload.h) \
@@ -1105,12 +1106,30 @@ deps_net/wireguard/socket.o := \
   include/linux/hashtable.h \
   include/uapi/linux/net_dropdump.h \
   include/linux/inet.h \
-  include/net/icmp.h \
-  include/linux/icmp.h \
-  include/uapi/linux/icmp.h \
-  include/net/inet_sock.h \
-    $(wildcard include/config/inet.h) \
+  include/net/gen_stats.h \
+  include/uapi/linux/gen_stats.h \
+  include/linux/rtnetlink.h \
+    $(wildcard include/config/net/ingress.h) \
+    $(wildcard include/config/net/egress.h) \
+  include/uapi/linux/rtnetlink.h \
+  include/uapi/linux/if_addr.h \
+  include/net/rtnetlink.h \
+  include/linux/ip.h \
+  include/uapi/linux/ip.h \
+  include/linux/ipv6.h \
+    $(wildcard include/config/ipv6/router/pref.h) \
+    $(wildcard include/config/ipv6/route/info.h) \
+    $(wildcard include/config/ipv6/optimistic/dad.h) \
+    $(wildcard include/config/ipv6/seg6/hmac.h) \
+    $(wildcard include/config/ipv6/mip6.h) \
+    $(wildcard include/config/ipv6/subtrees.h) \
+  include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h \
+  include/linux/tcp.h \
+    $(wildcard include/config/tcp/md5sig.h) \
+  include/linux/win_minmax.h \
   include/net/sock.h \
+    $(wildcard include/config/inet.h) \
   include/linux/page_counter.h \
   include/linux/memcontrol.h \
     $(wildcard include/config/memcg/swap.h) \
@@ -1129,15 +1148,6 @@ deps_net/wireguard/socket.o := \
   include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h \
-  include/net/sch_generic.h \
-  include/net/gen_stats.h \
-  include/uapi/linux/gen_stats.h \
-  include/linux/rtnetlink.h \
-    $(wildcard include/config/net/ingress.h) \
-    $(wildcard include/config/net/egress.h) \
-  include/uapi/linux/rtnetlink.h \
-  include/uapi/linux/if_addr.h \
-  include/net/rtnetlink.h \
   include/uapi/linux/filter.h \
   include/linux/rculist_nulls.h \
   include/linux/poll.h \
@@ -1149,6 +1159,8 @@ deps_net/wireguard/socket.o := \
   include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h \
   include/net/smc.h \
+  include/net/inet_connection_sock.h \
+  include/net/inet_sock.h \
   include/net/request_sock.h \
   include/net/netns/hash.h \
   include/net/l3mdev.h \
@@ -1184,87 +1196,23 @@ deps_net/wireguard/socket.o := \
     $(wildcard include/config/have/mod/arch/specific.h) \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
-  include/net/ip.h \
-  include/linux/ip.h \
-  include/uapi/linux/ip.h \
-  include/net/route.h \
-  include/net/inetpeer.h \
-  include/net/ipv6.h \
-  include/linux/ipv6.h \
-    $(wildcard include/config/ipv6/router/pref.h) \
-    $(wildcard include/config/ipv6/route/info.h) \
-    $(wildcard include/config/ipv6/optimistic/dad.h) \
-    $(wildcard include/config/ipv6/seg6/hmac.h) \
-    $(wildcard include/config/ipv6/mip6.h) \
-    $(wildcard include/config/ipv6/subtrees.h) \
-  include/uapi/linux/ipv6.h \
-  include/linux/tcp.h \
-    $(wildcard include/config/tcp/md5sig.h) \
-  include/linux/win_minmax.h \
-  include/net/inet_connection_sock.h \
   include/net/inet_timewait_sock.h \
   include/net/timewait_sock.h \
   include/uapi/linux/tcp.h \
   include/linux/udp.h \
   include/uapi/linux/udp.h \
-  include/net/if_inet6.h \
-  include/net/ndisc.h \
-  include/linux/if_arp.h \
-    $(wildcard include/config/firewire/net.h) \
-  include/uapi/linux/if_arp.h \
-  include/net/ip_fib.h \
-  include/uapi/linux/in_route.h \
-  include/uapi/linux/route.h \
-  include/net/netfilter/nf_conntrack.h \
-    $(wildcard include/config/nf/conntrack/zones.h) \
-    $(wildcard include/config/nf/conntrack/mark.h) \
-    $(wildcard include/config/nf/conntrack/secmark.h) \
-    $(wildcard include/config/link/forward.h) \
-  include/linux/netfilter/nf_conntrack_proto_gre.h \
-  include/net/gre.h \
-  include/net/ip_tunnels.h \
-    $(wildcard include/config/dst/cache.h) \
-    $(wildcard include/config/ipv6/sit/6rd.h) \
-  include/linux/if_tunnel.h \
-  include/uapi/linux/if_tunnel.h \
-  include/net/dsfield.h \
-  include/net/gro_cells.h \
-  include/net/inet_ecn.h \
-  include/net/netns/generic.h \
-  include/net/lwtunnel.h \
-    $(wildcard include/config/lwtunnel.h) \
-  include/uapi/linux/lwtunnel.h \
   include/net/dst_cache.h \
   include/net/ip6_fib.h \
   include/linux/ipv6_route.h \
   include/uapi/linux/ipv6_route.h \
-  include/net/ip6_route.h \
-  include/net/addrconf.h \
-  include/net/pptp.h \
-  include/net/netfilter/nf_conntrack_tuple.h \
-  include/linux/netfilter/x_tables.h \
-  include/linux/netfilter.h \
-    $(wildcard include/config/nf/nat/needed.h) \
-  include/linux/netfilter/nf_conntrack_zones_common.h \
-  include/uapi/linux/netfilter/x_tables.h \
-  include/linux/netfilter_ipv4.h \
-  include/uapi/linux/netfilter_ipv4.h \
-  include/net/compat.h \
-  include/net/netfilter/ipv6/nf_conntrack_icmpv6.h \
-  include/net/netfilter/ipv4/nf_conntrack_ipv4.h \
-    $(wildcard include/config/nf/ct/proto/udplite.h) \
-  include/net/netfilter/ipv6/nf_conntrack_ipv6.h \
-  include/net/netfilter/nf_nat_core.h \
-  include/net/netfilter/nf_nat.h \
-    $(wildcard include/config/nf/nat/pptp.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv4.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv6.h) \
-  include/uapi/linux/netfilter/nf_nat.h \
-  include/linux/netfilter/nf_conntrack_pptp.h \
-  include/net/netfilter/nf_conntrack_extend.h \
-    $(wildcard include/config/nf/conntrack/timestamp.h) \
-    $(wildcard include/config/nf/conntrack/timeout.h) \
-    $(wildcard include/config/netfilter/synproxy.h) \
+  include/net/inetpeer.h \
+  include/net/ipv6.h \
+  include/net/if_inet6.h \
+  include/net/ndisc.h \
+  include/linux/icmpv6.h \
+  include/linux/if_arp.h \
+    $(wildcard include/config/firewire/net.h) \
+  include/uapi/linux/if_arp.h \
   net/wireguard/device.h \
   net/wireguard/noise.h \
   net/wireguard/messages.h \
@@ -1282,6 +1230,9 @@ deps_net/wireguard/socket.o := \
   net/wireguard/cookie.h \
   include/linux/ptr_ring.h \
   net/wireguard/peer.h \
+  include/linux/netfilter.h \
+    $(wildcard include/config/nf/nat/needed.h) \
+  include/linux/netfilter/nf_conntrack_zones_common.h \
   net/wireguard/socket.h \
   include/linux/if_vlan.h \
   include/linux/etherdevice.h \
@@ -1291,10 +1242,29 @@ deps_net/wireguard/socket.o := \
   include/linux/unaligned/generic.h \
   include/uapi/linux/if_vlan.h \
   net/wireguard/queueing.h \
+  include/net/ip_tunnels.h \
+    $(wildcard include/config/dst/cache.h) \
+    $(wildcard include/config/ipv6/sit/6rd.h) \
+  include/linux/if_tunnel.h \
+  include/uapi/linux/if_tunnel.h \
+  include/net/dsfield.h \
+  include/net/gro_cells.h \
+  include/net/inet_ecn.h \
+  include/net/netns/generic.h \
+  include/net/lwtunnel.h \
+    $(wildcard include/config/lwtunnel.h) \
+  include/uapi/linux/lwtunnel.h \
+  include/net/route.h \
+  include/net/ip_fib.h \
+  include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h \
+  include/net/ip6_route.h \
+  include/net/addrconf.h \
   include/linux/ctype.h \
   include/linux/inetdevice.h \
   include/net/udp_tunnel.h \
   include/net/udp.h \
+  include/net/ip.h \
 
 net/wireguard/socket.o: $(deps_net/wireguard/socket.o)
 

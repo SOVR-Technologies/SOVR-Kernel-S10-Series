@@ -39,11 +39,11 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/capability.h \
-  include/uapi/linux/capability.h include/linux/in.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/capability.h include/uapi/linux/capability.h \
+  include/linux/in.h include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/uapi/linux/in.h include/uapi/linux/libc-compat.h \
@@ -56,7 +56,7 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
   arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/page-def.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -96,7 +96,11 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/wait.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/percpu.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
+  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
@@ -119,12 +123,10 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
   include/asm-generic/param.h include/uapi/asm-generic/param.h \
   arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
-  include/linux/timecounter.h include/asm-generic/timex.h \
-  include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h include/uapi/linux/ipc.h \
+  include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
+  include/asm-generic/timex.h include/generated/timeconst.h \
+  include/linux/timekeeping.h include/linux/debugobjects.h \
+  include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -140,13 +142,13 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/percpu.h \
-  include/linux/timerqueue.h include/linux/seccomp.h \
-  include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
-  arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
-  include/asm-generic/unistd.h include/uapi/asm-generic/unistd.h \
-  include/asm-generic/seccomp.h include/uapi/linux/unistd.h \
-  include/linux/nodemask.h include/linux/numa.h include/linux/resource.h \
+  include/linux/hrtimer.h include/linux/timerqueue.h \
+  include/linux/seccomp.h include/uapi/linux/seccomp.h \
+  arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
+  arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
+  include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
+  include/uapi/linux/unistd.h include/linux/nodemask.h \
+  include/linux/numa.h include/linux/resource.h \
   include/uapi/linux/resource.h \
   arch/arm64/include/generated/uapi/asm/resource.h \
   include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
@@ -280,8 +282,8 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/uapi/linux/elf-em.h include/linux/moduleparam.h \
   include/linux/rbtree_latch.h include/linux/cfi.h \
   arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/icmpv6.h include/uapi/linux/icmpv6.h include/net/ipv6.h \
-  include/linux/ipv6.h include/uapi/linux/ipv6.h include/linux/tcp.h \
+  include/linux/icmpv6.h include/linux/ipv6.h include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/sock.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
@@ -305,9 +307,10 @@ ip6_tables.o: net/ipv6/netfilter/ip6_tables.c include/linux/kconfig.h \
   include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
   include/uapi/linux/tcp.h include/linux/udp.h include/uapi/linux/udp.h \
-  include/net/if_inet6.h include/net/ndisc.h include/linux/if_arp.h \
-  include/uapi/linux/if_arp.h include/net/compat.h \
-  include/linux/proc_fs.h include/linux/netfilter_ipv6/ip6_tables.h \
+  include/net/ipv6.h include/net/if_inet6.h include/net/ndisc.h \
+  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/net/compat.h include/linux/proc_fs.h \
+  include/linux/netfilter_ipv6/ip6_tables.h \
   include/uapi/linux/netfilter_ipv6/ip6_tables.h \
   include/linux/netfilter_ipv6.h include/uapi/linux/netfilter_ipv6.h \
   include/linux/netfilter.h \
