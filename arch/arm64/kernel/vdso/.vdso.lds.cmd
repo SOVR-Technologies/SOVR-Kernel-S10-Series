@@ -7,6 +7,7 @@ deps_arch/arm64/kernel/vdso/vdso.lds := \
     $(wildcard include/config/have/arch/compiler/h.h) \
     $(wildcard include/config/enable/must/check.h) \
     $(wildcard include/config/enable/warn/deprecated.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/page.h \
     $(wildcard include/config/have/arch/pfn/valid.h) \

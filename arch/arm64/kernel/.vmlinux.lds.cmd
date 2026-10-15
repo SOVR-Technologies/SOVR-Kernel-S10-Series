@@ -73,6 +73,7 @@ deps_arch/arm64/kernel/vmlinux.lds := \
     $(wildcard include/config/vmap/stack.h) \
     $(wildcard include/config/debug/align/rodata.h) \
     $(wildcard include/config/debug/virtual.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/types.h \
     $(wildcard include/config/have/uid16.h) \

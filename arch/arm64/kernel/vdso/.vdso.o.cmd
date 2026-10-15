@@ -45,6 +45,7 @@ deps_arch/arm64/kernel/vdso/vdso.o := \
     $(wildcard include/config/trim/unused/ksyms.h) \
     $(wildcard include/config/unused/symbols.h) \
   arch/arm64/include/asm/linkage.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/page.h \
     $(wildcard include/config/have/arch/pfn/valid.h) \

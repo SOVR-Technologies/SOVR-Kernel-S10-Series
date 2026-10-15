@@ -20,11 +20,11 @@ process.o: arch/arm64/kernel/process.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/pid.h \
   include/linux/rculist.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
-  include/linux/linkage.h include/linux/stringify.h \
-  include/linux/export.h arch/arm64/include/asm/linkage.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h include/linux/linkage.h \
+  include/linux/stringify.h include/linux/export.h \
+  arch/arm64/include/asm/linkage.h include/linux/bitops.h \
+  include/linux/bits.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -252,9 +252,9 @@ process.o: arch/arm64/kernel/process.c include/linux/kconfig.h \
   arch/arm64/include/asm/clocksource.h include/linux/utsname.h \
   include/uapi/linux/utsname.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/linux/prandom.h include/linux/hw_breakpoint.h \
-  include/linux/perf_event.h include/uapi/linux/perf_event.h \
-  arch/arm64/include/asm/perf_event.h \
+  include/linux/prandom.h include/linux/siphash.h \
+  include/linux/hw_breakpoint.h include/linux/perf_event.h \
+  include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/generated/asm/local64.h \
   include/asm-generic/local64.h arch/arm64/include/generated/asm/local.h \
   include/asm-generic/local.h include/linux/ftrace.h \

@@ -78,6 +78,7 @@ deps_arch/arm64/mm/proc.o := \
   arch/arm64/include/asm/page-def.h \
     $(wildcard include/config/arm64/page/shift.h) \
     $(wildcard include/config/arm64/cont/shift.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/asm-generic/getorder.h \
   arch/arm64/include/asm/pgtable-hwdef.h \

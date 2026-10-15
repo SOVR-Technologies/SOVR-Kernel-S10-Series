@@ -1263,7 +1263,6 @@ deps_config := \
 	drivers/net/appletalk/Kconfig \
 	net/ipx/Kconfig \
 	net/llc/Kconfig \
-	net/decnet/Kconfig \
 	net/8021q/Kconfig \
 	net/dsa/Kconfig \
 	net/bridge/Kconfig \
@@ -1276,7 +1275,6 @@ deps_config := \
 	net/dccp/ccids/Kconfig \
 	net/dccp/Kconfig \
 	net/bridge/netfilter/Kconfig \
-	net/decnet/netfilter/Kconfig \
 	net/ipv6/netfilter/Kconfig \
 	net/ipv4/netfilter/Kconfig \
 	net/netfilter/ipvs/Kconfig \
@@ -1336,7 +1334,7 @@ deps_config := \
 include/config/auto.conf: \
 	$(deps_config)
 
-ifneq "$(KERNELVERSION)" "4.14.284"
+ifneq "$(KERNELVERSION)" "4.14.336"
 include/config/auto.conf: FORCE
 endif
 ifneq "$(ARCH)" "arm64"

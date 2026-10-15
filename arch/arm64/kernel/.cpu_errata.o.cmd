@@ -6,6 +6,7 @@ deps_arch/arm64/kernel/cpu_errata.o := \
     $(wildcard include/config/kvm.h) \
     $(wildcard include/config/harden/branch/predictor.h) \
     $(wildcard include/config/arm64/ssbd.h) \
+    $(wildcard include/config/arm64/erratum/1742098.h) \
     $(wildcard include/config/arm64/erratum/826319.h) \
     $(wildcard include/config/arm64/erratum/827319.h) \
     $(wildcard include/config/arm64/erratum/824069.h) \
@@ -90,6 +91,7 @@ deps_arch/arm64/kernel/cpu_errata.o := \
   include/linux/cpu.h \
     $(wildcard include/config/hotplug/cpu.h) \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
@@ -118,6 +120,7 @@ deps_arch/arm64/kernel/cpu_errata.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
     $(wildcard include/config/debug/atomic/sleep.h) \

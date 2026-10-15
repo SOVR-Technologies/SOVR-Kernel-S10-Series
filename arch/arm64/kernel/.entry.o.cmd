@@ -92,6 +92,7 @@ deps_arch/arm64/kernel/entry.o := \
   arch/arm64/include/asm/page-def.h \
     $(wildcard include/config/arm64/page/shift.h) \
     $(wildcard include/config/arm64/cont/shift.h) \
+  include/linux/const.h \
   include/asm-generic/getorder.h \
   arch/arm64/include/asm/pgtable-hwdef.h \
     $(wildcard include/config/pgtable/levels.h) \
