@@ -1,0 +1,72 @@
+!<thin>
+//                                              456       `
+sock.o/
+request_sock.o/
+skbuff.o/
+datagram.o/
+stream.o/
+scm.o/
+gen_stats.o/
+gen_estimator.o/
+net_namespace.o/
+secure_seq.o/
+flow_dissector.o/
+sysctl_net_core.o/
+dev.o/
+ethtool.o/
+dev_addr_lists.o/
+dst.o/
+netevent.o/
+neighbour.o/
+rtnetlink.o/
+utils.o/
+link_watch.o/
+filter.o/
+sock_diag.o/
+dev_ioctl.o/
+tso.o/
+sock_reuseport.o/
+fib_notifier.o/
+net-sysfs.o/
+net-procfs.o/
+fib_rules.o/
+net-traces.o/
+netclassid_cgroup.o/
+dst_cache.o/
+gro_cells.o/
+drop_dump.o/
+/0             /0           0     0     644     794904    `
+/8              0           0     0     644     279872    `
+/24             0           0     0     644     984312    `
+/34             0           0     0     644     365464    `
+/46             0           0     0     644     294392    `
+/56             0           0     0     644     301184    `
+/63             0           0     0     644     239640    `
+/76             0           0     0     644     271800    `
+/93             0           0     0     644     420016    `
+/110            0           0     0     644     299528    `
+/124            0           0     0     644     391464    `
+/142            0           0     0     644     319264    `
+/161            0           0     0     644     1409872   `
+/168            0           0     0     644     510232    `
+/179            0           0     0     644     293312    `
+/197            0           0     0     644     315016    `
+/204            0           0     0     644     9144      `
+/216            0           0     0     644     656744    `
+/229            0           0     0     644     721096    `
+/242            0           0     0     644     297816    `
+/251            0           0     0     644     284712    `
+/265            0           0     0     644     633632    `
+/275            0           0     0     644     307024    `
+/288            0           0     0     644     235160    `
+/301            0           0     0     644     282200    `
+/308            0           0     0     644     277856    `
+/326            0           0     0     644     231296    `
+/342            0           0     0     644     531184    `
+/355            0           0     0     644     240688    `
+/369            0           0     0     644     367768    `
+/382            0           0     0     644     547368    `
+/396            0           0     0     644     273648    `
+/417            0           0     0     644     292056    `
+/430            0           0     0     644     223560    `
+/443            0           0     0     644     333232    `

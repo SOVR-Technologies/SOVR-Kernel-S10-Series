@@ -1,0 +1,19 @@
+!<thin>
+//                                              162       `
+nf_nat_core.o/
+nf_nat_proto_unknown.o/
+nf_nat_proto_common.o/
+nf_nat_proto_udp.o/
+nf_nat_proto_tcp.o/
+nf_nat_helper.o/
+nf_nat_proto_dccp.o/
+nf_nat_proto_sctp.o/
+
+/0              0           0     0     644     400360    `
+/15             0           0     0     644     278576    `
+/39             0           0     0     644     285016    `
+/62             0           0     0     644     286512    `
+/82             0           0     0     644     282808    `
+/102            0           0     0     644     314392    `
+/119            0           0     0     644     282648    `
+/140            0           0     0     644     284264    `

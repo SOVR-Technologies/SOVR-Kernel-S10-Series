@@ -1,0 +1,35 @@
+!<thin>
+//                                              398       `
+nf_conntrack_core.o/
+nf_conntrack_standalone.o/
+nf_conntrack_expect.o/
+nf_conntrack_helper.o/
+nf_conntrack_proto.o/
+nf_conntrack_l3proto_generic.o/
+nf_conntrack_proto_generic.o/
+nf_conntrack_proto_tcp.o/
+nf_conntrack_proto_udp.o/
+nf_conntrack_extend.o/
+nf_conntrack_acct.o/
+nf_conntrack_seqadj.o/
+nf_conntrack_ecache.o/
+nf_conntrack_labels.o/
+nf_conntrack_proto_dccp.o/
+nf_conntrack_proto_sctp.o/
+
+/0              0           0     0     644     561392    `
+/21             0           0     0     644     340944    `
+/48             0           0     0     644     368952    `
+/71             0           0     0     644     346632    `
+/94             0           0     0     644     343192    `
+/116            0           0     0     644     280968    `
+/148            0           0     0     644     284248    `
+/178            0           0     0     644     364520    `
+/204            0           0     0     644     314896    `
+/230            0           0     0     644     293240    `
+/253            0           0     0     644     286584    `
+/274            0           0     0     644     315368    `
+/297            0           0     0     644     322752    `
+/320            0           0     0     644     293112    `
+/343            0           0     0     644     329496    `
+/370            0           0     0     644     334080    `

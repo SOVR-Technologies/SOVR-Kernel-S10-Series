@@ -1,0 +1,35 @@
+!<thin>
+//                                              318       `
+ip6_tables.o/
+ip6table_filter.o/
+ip6table_mangle.o/
+ip6table_raw.o/
+ip6table_nat.o/
+nf_conntrack_l3proto_ipv6.o/
+nf_conntrack_proto_icmpv6.o/
+nf_nat_l3proto_ipv6.o/
+nf_nat_proto_icmpv6.o/
+nf_defrag_ipv6_hooks.o/
+nf_conntrack_reasm.o/
+nf_socket_ipv6.o/
+nf_log_ipv6.o/
+nf_reject_ipv6.o/
+ip6t_rpfilter.o/
+ip6t_REJECT.o/
+
+/0              0           0     0     644     458424    `
+/14             0           0     0     644     277272    `
+/33             0           0     0     644     280824    `
+/52             0           0     0     644     271968    `
+/68             0           0     0     644     290464    `
+/84             0           0     0     644     345896    `
+/113            0           0     0     644     305264    `
+/142            0           0     0     644     331880    `
+/165            0           0     0     644     283992    `
+/188            0           0     0     644     292544    `
+/212            0           0     0     644     313312    `
+/234            0           0     0     644     299296    `
+/252            0           0     0     644     318400    `
+/267            0           0     0     644     293344    `
+/285            0           0     0     644     288480    `
+/302            0           0     0     644     279024    `
