@@ -189,6 +189,16 @@ usercopy.o: mm/usercopy.c include/linux/kconfig.h \
   include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
   include/linux/projid.h include/uapi/linux/quota.h \
   include/linux/nfs_fs_i.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/slab.h \
+  include/linux/vm_event_item.h include/linux/highmem.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h include/linux/hardirq.h \
+  include/linux/ftrace_irq.h include/linux/vtime.h \
+  include/linux/context_tracking_state.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irq_cpustat.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/slab.h \
   include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   include/linux/sched/task.h

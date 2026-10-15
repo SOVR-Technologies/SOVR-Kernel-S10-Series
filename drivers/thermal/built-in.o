@@ -13,7 +13,7 @@ samsung/exynos_tmu.o/
 samsung/exynos_acpm_tmu.o/
 gpu_cooling.o/
 isp_cooling.o/
-/0              0           0     0     644     503616    `
+/0              0           0     0     644     503632    `
 /16             0           0     0     644     189296    `
 /33             0           0     0     644     138312    `
 /52             0           0     0     644     138776    `

@@ -8,7 +8,7 @@ cpufreq_performance.o/
 cpufreq_governor_attr_set.o/
 exynos-acme.o/
 exynos-ufc.o/
-/0              0           0     0     644     452280    `
+/0              0           0     0     644     451632    `
 /11             0           0     0     644     81016     `
 /25             0           0     0     644     121392    `
 /42             0           0     0     644     161888    `

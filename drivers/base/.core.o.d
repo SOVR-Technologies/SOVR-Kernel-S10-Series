@@ -1,8 +1,8 @@
 core.o: drivers/base/core.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  include/linux/device.h include/linux/ioport.h include/linux/compiler.h \
-  include/uapi/linux/types.h \
+  include/linux/cpufreq.h include/linux/clk.h include/linux/err.h \
+  include/linux/compiler.h include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
   include/uapi/asm-generic/types.h include/asm-generic/int-ll64.h \
   include/uapi/asm-generic/int-ll64.h \
@@ -14,8 +14,9 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/types.h \
-  include/linux/kobject.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -43,10 +44,10 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
   arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/err.h arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/mutex.h arch/arm64/include/asm/current.h \
+  include/linux/build_bug.h include/linux/notifier.h \
+  include/linux/errno.h include/uapi/linux/errno.h include/linux/mutex.h \
+  arch/arm64/include/asm/current.h include/linux/list.h \
+  include/linux/poison.h include/uapi/linux/const.h \
   include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
   include/linux/lockdep.h include/linux/rwlock_types.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
@@ -65,8 +66,8 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
   arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
   arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/idr.h \
-  include/linux/radix-tree.h include/linux/preempt.h \
+  include/linux/debug_locks.h include/linux/rwsem.h \
+  include/linux/spinlock.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
@@ -74,29 +75,16 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
-  arch/arm64/include/asm/stack_pointer.h include/linux/rcupdate.h \
-  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
-  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
-  include/linux/bottom_half.h include/linux/cpumask.h \
-  include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \
-  include/linux/spinlock.h arch/arm64/include/asm/spinlock.h \
-  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
-  include/linux/rwlock_api_smp.h include/linux/gfp.h \
-  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
-  include/linux/numa.h include/linux/seqlock.h include/linux/nodemask.h \
-  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
-  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
-  arch/arm64/include/asm/page.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
-  arch/arm64/include/asm/pgtable-types.h \
-  include/asm-generic/pgtable-nopud.h \
-  include/asm-generic/pgtable-nop4d-hack.h \
-  include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
-  include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/rwsem.h \
+  arch/arm64/include/asm/stack_pointer.h include/linux/irqflags.h \
+  arch/arm64/include/asm/irqflags.h include/linux/debug-snapshot.h \
+  include/linux/debug-snapshot-binder.h include/linux/bottom_half.h \
+  arch/arm64/include/asm/spinlock.h include/linux/rwlock.h \
+  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
-  include/linux/srcu.h include/linux/workqueue.h include/linux/timer.h \
-  include/linux/ktime.h include/linux/time.h include/linux/math64.h \
+  include/linux/srcu.h include/linux/rcupdate.h include/linux/cpumask.h \
+  include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \
+  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
+  include/linux/time.h include/linux/seqlock.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time64.h include/uapi/linux/time.h \
   include/linux/jiffies.h include/linux/timex.h \
@@ -111,7 +99,20 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   include/generated/timeconst.h include/linux/timekeeping.h \
   include/linux/debugobjects.h include/linux/rcu_segcblist.h \
   include/linux/srcutree.h include/linux/rcu_node_tree.h \
-  include/linux/completion.h include/linux/topology.h \
+  include/linux/completion.h include/linux/wait.h \
+  include/uapi/linux/wait.h include/linux/kobject.h \
+  include/linux/sysfs.h include/linux/kernfs.h include/linux/idr.h \
+  include/linux/radix-tree.h include/linux/gfp.h include/linux/mmzone.h \
+  include/linux/numa.h include/linux/nodemask.h \
+  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
+  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
+  arch/arm64/include/asm/page.h include/linux/personality.h \
+  include/uapi/linux/personality.h \
+  arch/arm64/include/asm/pgtable-types.h \
+  include/asm-generic/pgtable-nopud.h \
+  include/asm-generic/pgtable-nop4d-hack.h \
+  include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
+  include/linux/memory_hotplug.h include/linux/topology.h \
   include/linux/percpu.h arch/arm64/include/asm/topology.h \
   include/linux/arch_topology.h include/asm-generic/topology.h \
   include/linux/rbtree.h include/linux/kobject_ns.h include/linux/stat.h \
@@ -151,7 +152,8 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   include/uapi/asm-generic/siginfo.h include/linux/mm_types_task.h \
   include/linux/task_io_accounting.h include/linux/sec_debug_types.h \
   include/linux/sched/task_stack.h include/uapi/linux/magic.h \
-  include/uapi/linux/stat.h include/linux/kref.h include/linux/klist.h \
+  include/uapi/linux/stat.h include/linux/kref.h include/linux/device.h \
+  include/linux/ioport.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/fs.h include/linux/wait_bit.h \
   include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
