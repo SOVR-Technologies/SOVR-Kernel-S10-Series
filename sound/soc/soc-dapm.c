@@ -820,6 +820,7 @@ static void dapm_set_mixer_path_status(struct snd_soc_dapm_path *p, int i,
 		 * correctly powered up during initialization.
 		 */
 		p->connect = invert;
+	}
 }
 
 /* connect mixer widget to its interconnecting audio paths */

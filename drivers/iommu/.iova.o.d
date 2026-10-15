@@ -38,10 +38,10 @@ iova.o: drivers/iommu/iova.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/rbtree.h \
-  include/linux/rcupdate.h include/linux/atomic.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/rbtree.h include/linux/rcupdate.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
@@ -54,11 +54,14 @@ iova.o: drivers/iommu/iova.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
   include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -73,31 +76,28 @@ iova.o: drivers/iommu/iova.c include/linux/kconfig.h \
   include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \
   include/linux/dma-mapping.h include/linux/device.h \
   include/linux/ioport.h include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/mutex.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/rwlock_types.h \
-  include/linux/osq_lock.h include/linux/debug_locks.h \
-  include/linux/idr.h include/linux/radix-tree.h \
-  include/linux/spinlock.h arch/arm64/include/asm/spinlock.h \
-  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
-  include/linux/rwlock_api_smp.h include/linux/gfp.h \
-  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
-  include/linux/numa.h include/linux/seqlock.h include/linux/nodemask.h \
-  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
-  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
-  arch/arm64/include/asm/page.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
+  include/linux/kernfs.h include/linux/err.h include/linux/mutex.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/rwlock_types.h include/linux/osq_lock.h \
+  include/linux/debug_locks.h include/linux/idr.h \
+  include/linux/radix-tree.h include/linux/spinlock.h \
+  arch/arm64/include/asm/spinlock.h include/linux/rwlock.h \
+  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/wait.h \
+  include/uapi/linux/wait.h include/linux/numa.h include/linux/seqlock.h \
+  include/linux/nodemask.h include/linux/pageblock-flags.h \
+  include/linux/page-flags-layout.h include/generated/bounds.h \
+  arch/arm64/include/asm/sparsemem.h arch/arm64/include/asm/page.h \
+  include/linux/personality.h include/uapi/linux/personality.h \
   arch/arm64/include/asm/pgtable-types.h \
   include/asm-generic/pgtable-nopud.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/rwsem.h \
-  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
-  include/linux/srcu.h include/linux/workqueue.h include/linux/timer.h \
-  include/linux/ktime.h include/linux/time.h include/linux/math64.h \
+  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
+  include/asm-generic/rwsem.h include/linux/srcu.h \
+  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
+  include/linux/time.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time64.h include/uapi/linux/time.h \
   include/linux/jiffies.h include/linux/timex.h \
