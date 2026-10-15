@@ -45,11 +45,11 @@ swapfile.o: mm/swapfile.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/gfp.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
@@ -245,14 +245,15 @@ swapfile.o: mm/swapfile.c include/linux/kconfig.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/random.h include/linux/once.h \
-  include/uapi/linux/random.h include/linux/proc_fs.h \
-  include/linux/ksm.h include/linux/rmap.h include/linux/security.h \
-  include/linux/backing-dev.h include/linux/blk-cgroup.h \
-  include/linux/syscalls.h include/uapi/linux/aio_abi.h \
-  include/linux/signal.h include/trace/syscall.h \
-  include/linux/tracepoint.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/uapi/linux/random.h include/linux/prandom.h \
+  include/linux/proc_fs.h include/linux/ksm.h include/linux/rmap.h \
+  include/linux/security.h include/linux/backing-dev.h \
+  include/linux/blk-cgroup.h include/linux/syscalls.h \
+  include/uapi/linux/aio_abi.h include/linux/signal.h \
+  include/trace/syscall.h include/linux/tracepoint.h \
+  include/linux/trace_events.h include/linux/ring_buffer.h \
+  include/linux/poll.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \

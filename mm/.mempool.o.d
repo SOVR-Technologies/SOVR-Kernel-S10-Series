@@ -45,11 +45,11 @@ mempool.o: mm/mempool.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/gfp.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
@@ -235,4 +235,5 @@ mempool.o: mm/mempool.c include/linux/kconfig.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/fault-inject.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/linux/sched/mm.h
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/linux/sched/mm.h

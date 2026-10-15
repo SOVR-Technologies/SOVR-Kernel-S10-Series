@@ -182,13 +182,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
 
 		if (ret < 0)
 			break;
-		if (in_entry_text(frame.pc)) {
-			stack = frame.fp - offsetof(struct pt_regs, stackframe);
 
-			if (on_accessible_stack(tsk, stack))
-				dump_mem("", "Exception stack", stack,
-					 stack + sizeof(struct pt_regs));
-		}
 		cnt++;
 	}
 
@@ -260,13 +254,7 @@ static void dump_backtrace_auto_summary(struct pt_regs *regs, struct task_struct
 		ret = unwind_frame(tsk, &frame);
 		if (ret < 0)
 			break;
-		if (in_entry_text(frame.pc)) {
-			stack = frame.fp - offsetof(struct pt_regs, stackframe);
 
-			if (on_accessible_stack(tsk, stack))
-				dump_mem("", "Exception stack", stack,
-					 stack + sizeof(struct pt_regs));
-		}
 		cnt++;
 	}
 

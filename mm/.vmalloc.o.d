@@ -48,6 +48,9 @@ vmalloc.o: mm/vmalloc.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -81,18 +84,14 @@ vmalloc.o: mm/vmalloc.c include/linux/kconfig.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/rbtree.h include/linux/rcupdate.h \
   include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/rcutree.h include/linux/mm.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/gfp.h include/linux/mmzone.h include/linux/wait.h \
-  include/uapi/linux/wait.h include/linux/numa.h include/linux/seqlock.h \
-  include/linux/nodemask.h include/linux/pageblock-flags.h \
-  include/linux/page-flags-layout.h include/generated/bounds.h \
-  arch/arm64/include/asm/sparsemem.h include/linux/memory_hotplug.h \
-  include/linux/notifier.h include/linux/mutex.h \
-  include/linux/osq_lock.h include/linux/debug_locks.h \
-  include/linux/rwsem.h include/linux/err.h \
+  include/linux/rcutree.h include/linux/mm.h include/linux/gfp.h \
+  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
+  include/linux/numa.h include/linux/seqlock.h include/linux/nodemask.h \
+  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
+  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
+  include/linux/memory_hotplug.h include/linux/notifier.h \
+  include/linux/mutex.h include/linux/osq_lock.h \
+  include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
   include/linux/srcu.h include/linux/workqueue.h include/linux/timer.h \
   include/linux/ktime.h include/linux/time.h include/linux/math64.h \
@@ -218,5 +217,6 @@ vmalloc.o: mm/vmalloc.c include/linux/kconfig.h \
   include/linux/interrupt.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
   include/linux/proc_fs.h include/linux/seq_file.h \
-  include/linux/kallsyms.h arch/arm64/include/asm/tlbflush.h \
-  mm/internal.h include/linux/pagemap.h include/linux/hugetlb_inline.h
+  include/linux/kallsyms.h include/linux/overflow.h \
+  arch/arm64/include/asm/tlbflush.h mm/internal.h \
+  include/linux/pagemap.h include/linux/hugetlb_inline.h

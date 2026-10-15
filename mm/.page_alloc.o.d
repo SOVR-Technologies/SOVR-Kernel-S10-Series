@@ -46,11 +46,11 @@ page_alloc.o: mm/page_alloc.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/gfp.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
@@ -278,5 +278,5 @@ page_alloc.o: mm/page_alloc.c include/linux/kconfig.h \
   include/uapi/linux/socket.h include/uapi/linux/if.h \
   include/uapi/linux/libc-compat.h include/uapi/linux/hdlc/ioctl.h \
   include/uapi/linux/aio_abi.h include/linux/nmi.h \
-  include/linux/sched/cputime.h include/linux/ologk.h \
-  arch/arm64/include/asm/tlbflush.h mm/internal.h
+  include/linux/khugepaged.h include/linux/sched/cputime.h \
+  include/linux/ologk.h arch/arm64/include/asm/tlbflush.h mm/internal.h
