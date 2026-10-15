@@ -54,6 +54,7 @@ ras.o: drivers/ras/ras.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -94,8 +95,7 @@ ras.o: drivers/ras/ras.c include/linux/kconfig.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/err.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/err.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/jiffies.h include/linux/timex.h \
@@ -202,25 +202,25 @@ ras.o: drivers/ras/ras.c include/linux/kconfig.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/resource_ext.h include/uapi/linux/pci.h \
   include/uapi/linux/pci_regs.h include/linux/pci_ids.h \
   include/linux/pci-dma.h include/linux/dmapool.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/memremap.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h arch/arm64/include/asm/pci.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/pci.h \
   include/linux/dma-mapping.h include/linux/dma-debug.h \
   include/linux/dma-direction.h include/linux/mem_encrypt.h \
   arch/arm64/include/asm/dma-mapping.h \

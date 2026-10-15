@@ -41,19 +41,19 @@ bitmap.o: lib/bitmap.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/restart_block.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h include/uapi/linux/const.h \
-  arch/arm64/include/asm/page-def.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
   arch/arm64/include/asm/stack_pointer.h include/linux/ctype.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/bitmap.h include/linux/string.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/slab.h include/linux/gfp.h include/linux/mmzone.h \

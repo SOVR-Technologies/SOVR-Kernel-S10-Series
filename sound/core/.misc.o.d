@@ -199,27 +199,28 @@ misc.o: sound/core/misc.c include/linux/kconfig.h \
   arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
   arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
   include/linux/io.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/resource_ext.h include/uapi/linux/pci.h \
   include/uapi/linux/pci_regs.h include/linux/pci_ids.h \
   include/linux/pci-dma.h include/linux/dmapool.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  arch/arm64/include/asm/pci.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/pci.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/pci-dma-compat.h

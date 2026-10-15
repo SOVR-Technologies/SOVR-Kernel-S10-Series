@@ -39,35 +39,35 @@ of_pci.o: drivers/of/of_pci.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/of.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/of.h include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/err.h include/linux/mutex.h \
-  arch/arm64/include/asm/current.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h include/linux/atomic.h \
-  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
-  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
-  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
-  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/processor.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
-  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
-  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
-  include/linux/osq_lock.h include/linux/debug_locks.h \
-  include/linux/idr.h include/linux/radix-tree.h include/linux/preempt.h \
+  include/linux/sysfs.h include/linux/kernfs.h include/linux/err.h \
+  include/linux/mutex.h arch/arm64/include/asm/current.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/lockdep.h include/linux/rwlock_types.h \
+  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
+  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
+  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
+  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
+  include/linux/bug.h arch/arm64/include/asm/bug.h \
+  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/processor.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
+  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
+  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
+  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
+  include/linux/debug_locks.h include/linux/idr.h \
+  include/linux/radix-tree.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
@@ -157,45 +157,53 @@ of_pci.o: drivers/of/of_pci.c include/linux/kconfig.h \
   include/uapi/linux/uuid.h include/linux/property.h \
   include/linux/fwnode.h include/linux/of_address.h \
   include/linux/ioport.h include/linux/io.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/mm_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
+  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
+  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h include/linux/shrinker.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/static_key.h include/linux/memremap.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/mm_types.h \
-  include/linux/auxvec.h include/uapi/linux/auxvec.h \
-  arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
-  arch/arm64/include/asm/uprobes.h \
-  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
-  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/of_device.h include/linux/cpu.h \
-  include/linux/node.h include/linux/device.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/seq_file.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h include/linux/rculist_bl.h \
-  include/linux/list_bl.h include/linux/bit_spinlock.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
   include/linux/lockref.h include/linux/stringhash.h \
   include/linux/hash.h include/linux/path.h include/linux/list_lru.h \
-  include/linux/shrinker.h include/linux/capability.h \
-  include/uapi/linux/capability.h include/linux/semaphore.h \
-  include/linux/fcntl.h include/uapi/linux/fcntl.h \
-  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
-  include/uapi/linux/fiemap.h include/linux/migrate_mode.h \
-  include/linux/percpu-rwsem.h include/linux/rcuwait.h \
-  include/linux/rcu_sync.h include/linux/delayed_call.h \
-  include/linux/errseq.h include/uapi/linux/fs.h \
-  include/uapi/linux/limits.h include/uapi/linux/ioctl.h \
+  include/linux/capability.h include/uapi/linux/capability.h \
+  include/linux/semaphore.h include/linux/fcntl.h \
+  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
+  include/uapi/asm-generic/fcntl.h include/uapi/linux/fiemap.h \
+  include/linux/migrate_mode.h include/linux/percpu-rwsem.h \
+  include/linux/rcuwait.h include/linux/rcu_sync.h \
+  include/linux/delayed_call.h include/linux/errseq.h \
+  include/uapi/linux/fs.h include/uapi/linux/limits.h \
+  include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/quota.h include/linux/percpu_counter.h \
   include/uapi/linux/dqblk_xfs.h include/linux/dqblk_v1.h \
   include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
   include/linux/projid.h include/uapi/linux/quota.h \
-  include/linux/nfs_fs_i.h include/linux/cred.h include/linux/key.h \
+  include/linux/nfs_fs_i.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h include/linux/of_device.h include/linux/cpu.h \
+  include/linux/node.h include/linux/device.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/sysctl.h include/uapi/linux/sysctl.h \
   include/linux/assoc_array.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
@@ -208,19 +216,12 @@ of_pci.o: drivers/of/of_pci.c include/linux/kconfig.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
   include/linux/hardirq.h include/linux/ftrace_irq.h \
   include/linux/vtime.h include/linux/context_tracking_state.h \
-  include/linux/static_key.h arch/arm64/include/asm/hardirq.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
-  include/linux/resource_ext.h include/uapi/linux/pci.h \
-  include/uapi/linux/pci_regs.h include/linux/pci_ids.h \
-  include/linux/pci-dma.h include/linux/dmapool.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irq_cpustat.h include/linux/resource_ext.h \
+  include/uapi/linux/pci.h include/uapi/linux/pci_regs.h \
+  include/linux/pci_ids.h include/linux/pci-dma.h \
+  include/linux/dmapool.h include/linux/scatterlist.h \
   arch/arm64/include/asm/pci.h include/linux/dma-mapping.h \
   include/linux/dma-debug.h include/linux/dma-direction.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \

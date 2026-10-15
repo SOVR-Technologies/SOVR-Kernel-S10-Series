@@ -210,18 +210,18 @@ trace_events.o: kernel/trace/trace_events.c include/linux/kconfig.h \
   include/linux/clocksource.h include/linux/of.h \
   include/linux/mod_devicetable.h include/linux/property.h \
   include/linux/fwnode.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/memremap.h \
+  include/linux/ioport.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   arch/arm64/include/asm/clocksource.h include/linux/ring_buffer.h \
-  include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/memremap.h include/linux/ioport.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
   include/linux/poll.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/mmiotrace.h \

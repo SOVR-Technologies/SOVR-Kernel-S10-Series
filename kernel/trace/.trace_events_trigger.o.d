@@ -194,24 +194,23 @@ trace_events_trigger.o: kernel/trace/trace_events_trigger.c \
   include/linux/of.h include/linux/mod_devicetable.h \
   include/linux/property.h include/linux/fwnode.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  arch/arm64/include/asm/clocksource.h include/linux/ring_buffer.h \
-  include/linux/mm.h include/linux/range.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
   include/linux/percpu-refcount.h include/linux/page_ext.h \
   include/linux/stacktrace.h include/linux/stackdepot.h \
   include/linux/page_ref.h include/linux/page-flags.h \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
+  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
+  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  arch/arm64/include/asm/clocksource.h include/linux/ring_buffer.h \
   include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/assoc_array.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/poll.h \

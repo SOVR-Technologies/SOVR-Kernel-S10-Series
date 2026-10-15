@@ -59,8 +59,11 @@ flex_array.o: lib/flex_array.c include/linux/kconfig.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/stack_pointer.h include/linux/irqflags.h \
   arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
   arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
@@ -86,12 +89,9 @@ flex_array.o: lib/flex_array.c include/linux/kconfig.h \
   include/linux/bitmap.h include/linux/pageblock-flags.h \
   include/linux/page-flags-layout.h include/generated/bounds.h \
   arch/arm64/include/asm/sparsemem.h include/linux/memory_hotplug.h \
-  include/linux/notifier.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/mutex.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
+  include/linux/notifier.h include/linux/mutex.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
   include/linux/srcu.h include/linux/rcupdate.h include/linux/cpumask.h \
   include/linux/rcutree.h include/linux/workqueue.h \

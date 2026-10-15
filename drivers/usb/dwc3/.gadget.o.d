@@ -39,21 +39,24 @@ gadget.o: drivers/usb/dwc3/gadget.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/delay.h \
-  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/slab.h include/linux/gfp.h include/linux/mmdebug.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
+  include/asm-generic/delay.h include/linux/slab.h include/linux/gfp.h \
+  include/linux/mmdebug.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
@@ -88,9 +91,6 @@ gadget.o: drivers/usb/dwc3/gadget.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
@@ -201,24 +201,24 @@ gadget.o: drivers/usb/dwc3/gadget.c include/linux/kconfig.h \
   arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
   arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
   include/linux/io.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/dma-mapping.h include/linux/dma-debug.h \
   include/linux/dma-direction.h include/linux/scatterlist.h \
-  include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/usb/ch9.h include/uapi/linux/usb/ch9.h \

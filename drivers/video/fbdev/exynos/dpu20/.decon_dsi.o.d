@@ -39,36 +39,36 @@ decon_dsi.o: drivers/video/fbdev/exynos/dpu20/decon_dsi.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/gpio.h include/asm-generic/gpio.h include/linux/of.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/err.h include/linux/mutex.h \
-  arch/arm64/include/asm/current.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h include/linux/atomic.h \
-  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
-  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
-  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
-  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/processor.h \
-  include/linux/string.h include/uapi/linux/string.h \
-  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
-  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
-  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
-  include/linux/osq_lock.h include/linux/debug_locks.h \
-  include/linux/idr.h include/linux/radix-tree.h include/linux/preempt.h \
+  include/linux/sysfs.h include/linux/kernfs.h include/linux/err.h \
+  include/linux/mutex.h arch/arm64/include/asm/current.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/lockdep.h include/linux/rwlock_types.h \
+  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
+  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
+  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
+  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
+  include/linux/bug.h arch/arm64/include/asm/bug.h \
+  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/processor.h include/linux/string.h \
+  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
+  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
+  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
+  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
+  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
+  include/linux/debug_locks.h include/linux/idr.h \
+  include/linux/radix-tree.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
@@ -197,12 +197,19 @@ decon_dsi.o: drivers/video/fbdev/exynos/dpu20/decon_dsi.c \
   include/linux/irqreturn.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -216,14 +223,7 @@ decon_dsi.o: drivers/video/fbdev/exynos/dpu20/decon_dsi.c \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/clk-provider.h include/linux/pm_runtime.h \
   include/linux/exynos_iovmm.h include/linux/dma-direction.h \
-  include/linux/iommu.h include/linux/scatterlist.h include/linux/mm.h \
-  include/linux/range.h include/linux/percpu-refcount.h \
-  include/linux/page_ext.h include/linux/stacktrace.h \
-  include/linux/stackdepot.h include/linux/page_ref.h \
-  include/linux/page-flags.h include/linux/tracepoint-defs.h \
-  include/linux/static_key.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
+  include/linux/iommu.h include/linux/scatterlist.h \
   include/uapi/linux/sched/types.h include/linux/of_address.h \
   include/media/v4l2-subdev.h include/uapi/linux/v4l2-subdev.h \
   include/uapi/linux/v4l2-common.h include/uapi/linux/v4l2-mediabus.h \

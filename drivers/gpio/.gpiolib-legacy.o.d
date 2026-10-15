@@ -194,12 +194,19 @@ gpiolib-legacy.o: drivers/gpio/gpiolib-legacy.c include/linux/kconfig.h \
   include/linux/irqreturn.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \

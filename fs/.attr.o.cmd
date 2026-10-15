@@ -845,7 +845,8 @@ deps_fs/attr.o := \
     $(wildcard include/config/kexec/jump.h) \
   include/linux/crash_core.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
   include/linux/user.h \
   arch/arm64/include/generated/asm/user.h \
   include/asm-generic/user.h \

@@ -48,6 +48,9 @@ percpu_counter.o: lib/percpu_counter.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -73,15 +76,13 @@ percpu_counter.o: lib/percpu_counter.c include/linux/kconfig.h \
   arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
   arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/smp.h include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/percpu.h include/linux/gfp.h \
-  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
-  include/linux/numa.h include/linux/seqlock.h include/linux/nodemask.h \
+  include/linux/smp.h include/linux/cpumask.h include/linux/threads.h \
+  include/linux/bitmap.h include/linux/llist.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/linux/percpu.h include/linux/gfp.h include/linux/mmzone.h \
+  include/linux/wait.h include/uapi/linux/wait.h include/linux/numa.h \
+  include/linux/seqlock.h include/linux/nodemask.h \
   include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
   include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
   arch/arm64/include/asm/page.h include/linux/personality.h \

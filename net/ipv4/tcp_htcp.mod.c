@@ -24,15 +24,15 @@ MODULE_INFO(retpoline, "Y");
 static const struct modversion_info ____versions[]
 __used
 __attribute__((section("__versions"))) = {
-	{ 0x7145200e, __VMLINUX_SYMBOL_STR(module_layout) },
-	{ 0xde47d9b0, __VMLINUX_SYMBOL_STR(param_ops_int) },
+	{ 0x3ea71da1, __VMLINUX_SYMBOL_STR(module_layout) },
+	{ 0xd2efe4ad, __VMLINUX_SYMBOL_STR(param_ops_int) },
 	{ 0xf1969a8e, __VMLINUX_SYMBOL_STR(__usecs_to_jiffies) },
-	{ 0x5dae8017, __VMLINUX_SYMBOL_STR(tcp_reno_undo_cwnd) },
-	{ 0xb446639, __VMLINUX_SYMBOL_STR(tcp_slow_start) },
+	{ 0x6b74fb34, __VMLINUX_SYMBOL_STR(tcp_reno_undo_cwnd) },
+	{ 0x3cb9713a, __VMLINUX_SYMBOL_STR(tcp_slow_start) },
 	{ 0x2df50b0, __VMLINUX_SYMBOL_STR(jiffies) },
 	{ 0xdcb764ad, __VMLINUX_SYMBOL_STR(memset) },
-	{ 0xdc57d41f, __VMLINUX_SYMBOL_STR(tcp_unregister_congestion_control) },
-	{ 0xb68a452f, __VMLINUX_SYMBOL_STR(tcp_register_congestion_control) },
+	{ 0xe2d0e377, __VMLINUX_SYMBOL_STR(tcp_unregister_congestion_control) },
+	{ 0xf5ebd6bb, __VMLINUX_SYMBOL_STR(tcp_register_congestion_control) },
 };
 
 static const char __module_depends[]

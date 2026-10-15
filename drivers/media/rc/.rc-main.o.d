@@ -48,6 +48,9 @@ rc-main.o: drivers/media/rc/rc-main.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -74,9 +77,6 @@ rc-main.o: drivers/media/rc/rc-main.c include/linux/kconfig.h \
   arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   include/linux/kfifo.h include/linux/scatterlist.h include/linux/mm.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/gfp.h include/linux/mmzone.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/threads.h include/linux/numa.h \
   include/linux/seqlock.h include/linux/nodemask.h \

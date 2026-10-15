@@ -25,6 +25,7 @@ deps_kernel/sysctl.o := \
     $(wildcard include/config/proc/sysctl.h) \
     $(wildcard include/config/magic/sysrq.h) \
     $(wildcard include/config/magic/sysrq/default/enable.h) \
+    $(wildcard include/config/bpf/syscall.h) \
     $(wildcard include/config/epoll.h) \
     $(wildcard include/config/sched/debug.h) \
     $(wildcard include/config/smp.h) \
@@ -52,7 +53,6 @@ deps_kernel/sysctl.o := \
     $(wildcard include/config/acpi/sleep.h) \
     $(wildcard include/config/keys.h) \
     $(wildcard include/config/no/hz/common.h) \
-    $(wildcard include/config/bpf/syscall.h) \
     $(wildcard include/config/tree/rcu.h) \
     $(wildcard include/config/preempt/rcu.h) \
     $(wildcard include/config/hugetlb/page.h) \
@@ -1465,7 +1465,6 @@ deps_kernel/sysctl.o := \
     $(wildcard include/config/kexec/jump.h) \
   include/linux/crash_core.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
   include/linux/user.h \
   include/uapi/linux/elfcore.h \
     $(wildcard include/config/binfmt/elf/fdpic.h) \

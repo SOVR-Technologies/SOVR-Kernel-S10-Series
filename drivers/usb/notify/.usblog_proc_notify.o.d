@@ -16,13 +16,14 @@ usblog_proc_notify.o: drivers/usb/notify/usblog_proc_notify.c \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/time.h include/linux/cache.h include/uapi/linux/kernel.h \
-  include/uapi/linux/sysinfo.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/stringify.h \
-  include/linux/build_bug.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/uapi/linux/sysinfo.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/stringify.h include/linux/build_bug.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bitops.h include/linux/bits.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -44,8 +45,7 @@ usblog_proc_notify.o: drivers/usb/notify/usblog_proc_notify.c \
   include/linux/typecheck.h include/linux/preempt.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/log2.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h arch/arm64/include/generated/asm/preempt.h \

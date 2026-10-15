@@ -70,7 +70,8 @@ ufshcd-pltfrm.o: drivers/scsi/ufs/ufshcd-pltfrm.c include/linux/kconfig.h \
   include/linux/radix-tree.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
@@ -94,10 +95,10 @@ ufshcd-pltfrm.o: drivers/scsi/ufs/ufshcd-pltfrm.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/rwsem.h \
-  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
-  include/linux/srcu.h include/linux/workqueue.h include/linux/timer.h \
-  include/linux/ktime.h include/linux/time.h include/linux/math64.h \
+  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
+  include/asm-generic/rwsem.h include/linux/srcu.h \
+  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
+  include/linux/time.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time64.h include/uapi/linux/time.h \
   include/linux/jiffies.h include/linux/timex.h \
@@ -206,12 +207,18 @@ ufshcd-pltfrm.o: drivers/scsi/ufs/ufshcd-pltfrm.c include/linux/kconfig.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/memremap.h \
+  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -219,17 +226,11 @@ ufshcd-pltfrm.o: drivers/scsi/ufs/ufshcd-pltfrm.c include/linux/kconfig.h \
   include/asm-generic/delay.h include/linux/clk.h \
   include/linux/regulator/consumer.h include/linux/pm_qos.h \
   drivers/scsi/ufs/unipro.h include/scsi/scsi.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/scsi/scsi_common.h include/scsi/scsi_proto.h \
-  include/scsi/scsi_cmnd.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/scatterlist.h include/scsi/scsi_common.h \
+  include/scsi/scsi_proto.h include/scsi/scsi_cmnd.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/blkdev.h include/linux/sched/clock.h \
   include/uapi/linux/major.h include/linux/genhd.h \

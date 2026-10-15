@@ -42,32 +42,32 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/mutex.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/notifier.h include/linux/errno.h \
+  include/uapi/linux/errno.h include/linux/mutex.h \
   arch/arm64/include/asm/current.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
-  include/linux/lockdep.h include/linux/rwlock_types.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/asm-generic/atomic-long.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
-  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/rwsem.h \
-  include/linux/spinlock.h include/linux/preempt.h \
+  include/linux/poison.h include/linux/spinlock_types.h \
+  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
+  include/linux/rwlock_types.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/asm-generic/atomic-long.h arch/arm64/include/asm/processor.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/linux/rwsem.h include/linux/spinlock.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
@@ -198,12 +198,19 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/irqreturn.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -217,7 +224,7 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/interrupt.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
+  include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/mfd/syscon.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
@@ -231,16 +238,10 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/linux/resource_ext.h include/uapi/linux/pci.h \
   include/uapi/linux/pci_regs.h include/linux/pci_ids.h \
   include/linux/pci-dma.h include/linux/dmapool.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  arch/arm64/include/asm/pci.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/pci.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/pci-dma-compat.h include/linux/platform_device.h \
   include/linux/regmap.h include/linux/signal.h \
@@ -258,8 +259,8 @@ pcie-exynos-host-v1.o: drivers/pci/dwc/pcie-exynos-host-v1.c \
   include/asm-generic/msi.h include/linux/pci-epc.h \
   include/linux/pci-epf.h drivers/pci/dwc/pcie-exynos-host-v1.h \
   include/linux/kthread.h include/linux/random.h include/linux/once.h \
-  include/uapi/linux/random.h include/linux/shm_ipc.h \
-  include/linux/soc/samsung/exynos-soc.h \
+  include/uapi/linux/random.h include/linux/prandom.h \
+  include/linux/shm_ipc.h include/linux/soc/samsung/exynos-soc.h \
   include/soc/samsung/exynos-modem-ctrl.h include/linux/skbuff.h \
   include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \

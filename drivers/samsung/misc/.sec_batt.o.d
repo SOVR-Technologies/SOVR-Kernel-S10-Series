@@ -62,8 +62,12 @@ sec_batt.o: drivers/samsung/misc/sec_batt.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -85,17 +89,15 @@ sec_batt.o: drivers/samsung/misc/sec_batt.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -166,17 +168,48 @@ sec_batt.o: drivers/samsung/misc/sec_batt.c include/linux/kconfig.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/mm_types.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/mm_types.h \
   include/linux/auxvec.h include/uapi/linux/auxvec.h \
   arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
   arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
   arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h include/linux/shrinker.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/static_key.h include/linux/memremap.h \
+  include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
+  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
+  include/linux/lockref.h include/linux/stringhash.h \
+  include/linux/hash.h include/linux/path.h include/linux/list_lru.h \
+  include/linux/capability.h include/uapi/linux/capability.h \
+  include/linux/semaphore.h include/linux/fcntl.h \
+  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
+  include/uapi/asm-generic/fcntl.h include/uapi/linux/fiemap.h \
+  include/linux/migrate_mode.h include/linux/percpu-rwsem.h \
+  include/linux/rcuwait.h include/linux/rcu_sync.h \
+  include/linux/delayed_call.h include/linux/uuid.h \
+  include/uapi/linux/uuid.h include/linux/errseq.h \
+  include/uapi/linux/fs.h include/uapi/linux/limits.h \
+  include/uapi/linux/ioctl.h \
+  arch/arm64/include/generated/uapi/asm/ioctl.h \
+  include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
+  include/linux/quota.h include/linux/percpu_counter.h \
+  include/uapi/linux/dqblk_xfs.h include/linux/dqblk_v1.h \
+  include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
+  include/linux/projid.h include/uapi/linux/quota.h \
+  include/linux/nfs_fs_i.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \

@@ -39,15 +39,15 @@ exynos-pm.o: drivers/soc/samsung/exynos-pm.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/module.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h include/linux/stat.h \
-  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
-  include/linux/sched.h include/uapi/linux/sched.h \
-  arch/arm64/include/asm/current.h include/linux/pid.h \
-  include/linux/rculist.h include/linux/rcupdate.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/module.h include/linux/list.h include/linux/poison.h \
+  include/linux/stat.h arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h include/linux/sched.h \
+  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
+  include/linux/pid.h include/linux/rculist.h include/linux/rcupdate.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -62,8 +62,12 @@ exynos-pm.o: drivers/soc/samsung/exynos-pm.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -85,17 +89,15 @@ exynos-pm.o: drivers/soc/samsung/exynos-pm.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \

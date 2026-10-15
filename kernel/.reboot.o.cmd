@@ -44,7 +44,8 @@ deps_kernel/reboot.o := \
   include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
     $(wildcard include/config/ia64.h) \
   include/linux/user.h \
   arch/arm64/include/generated/asm/user.h \

@@ -43,10 +43,10 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
@@ -200,10 +200,10 @@ mdio_device.o: drivers/net/phy/mdio_device.c include/linux/kconfig.h \
   include/uapi/linux/aio_abi.h include/uapi/linux/ethtool.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
-  include/uapi/linux/random.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/net/checksum.h include/linux/uaccess.h \
+  include/uapi/linux/random.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
+  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \

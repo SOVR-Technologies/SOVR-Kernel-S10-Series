@@ -39,48 +39,48 @@ iov_iter.o: lib/iov_iter.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/bug.h arch/arm64/include/asm/bug.h \
+  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/uio.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/page-def.h \
-  arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
-  include/linux/sizes.h include/linux/mmdebug.h \
-  include/asm-generic/memory_model.h include/linux/pfn.h \
-  arch/arm64/include/asm/stack_pointer.h include/uapi/linux/uio.h \
-  include/linux/pagemap.h include/linux/mm.h include/linux/gfp.h \
+  include/linux/mm.h include/linux/mmdebug.h include/linux/gfp.h \
   include/linux/mmzone.h include/linux/spinlock.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
-  include/asm-generic/preempt.h include/linux/irqflags.h \
-  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
-  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
-  include/linux/bottom_half.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/processor.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  arch/arm64/include/asm/cpufeature.h include/linux/jump_label.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/wait.h include/uapi/linux/wait.h include/linux/threads.h \
-  include/linux/numa.h include/linux/seqlock.h include/linux/nodemask.h \
+  include/asm-generic/preempt.h include/linux/thread_info.h \
+  include/linux/restart_block.h arch/arm64/include/asm/current.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
+  arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
+  include/linux/sizes.h include/asm-generic/memory_model.h \
+  include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
+  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
+  include/linux/debug-snapshot-binder.h include/linux/bottom_half.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/lockdep.h include/linux/rwlock_types.h \
+  arch/arm64/include/asm/spinlock.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/processor.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h arch/arm64/include/asm/cpufeature.h \
+  include/linux/jump_label.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/linux/wait.h \
+  include/uapi/linux/wait.h include/linux/threads.h include/linux/numa.h \
+  include/linux/seqlock.h include/linux/nodemask.h \
   include/linux/bitmap.h include/linux/pageblock-flags.h \
   include/linux/page-flags-layout.h include/generated/bounds.h \
   arch/arm64/include/asm/sparsemem.h arch/arm64/include/asm/page.h \
@@ -190,8 +190,10 @@ iov_iter.o: lib/iov_iter.c include/linux/kconfig.h \
   include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
   include/linux/projid.h include/uapi/linux/quota.h \
   include/linux/nfs_fs_i.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/linux/vm_event_item.h include/linux/uio.h \
+  include/uapi/linux/uio.h include/linux/pagemap.h \
+  include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \

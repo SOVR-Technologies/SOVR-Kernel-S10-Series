@@ -213,12 +213,19 @@ max77705_usbc.o: drivers/ccic/max77705_usbc.c include/linux/kconfig.h \
   arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
   include/linux/power_supply.h include/linux/leds.h include/linux/irq.h \
   include/linux/io.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -236,15 +243,9 @@ max77705_usbc.o: drivers/ccic/max77705_usbc.c include/linux/kconfig.h \
   include/linux/file.h include/linux/syscalls.h \
   include/uapi/linux/aio_abi.h include/linux/signal.h \
   include/trace/syscall.h include/linux/tracepoint.h \
-  include/linux/tracepoint-defs.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/memremap.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/trace_events.h include/linux/ring_buffer.h \
+  include/linux/poll.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \

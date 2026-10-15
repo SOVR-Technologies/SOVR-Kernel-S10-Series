@@ -47,14 +47,14 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/asm-generic/atomic-long.h \
-  include/linux/cpumask.h include/linux/bitmap.h include/linux/string.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/asm-generic/atomic-long.h include/linux/cpumask.h \
+  include/linux/bitmap.h include/linux/string.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   arch/arm64/include/asm/page.h arch/arm64/include/asm/page-def.h \
-  include/uapi/linux/const.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
+  include/linux/personality.h include/uapi/linux/personality.h \
   arch/arm64/include/asm/pgtable-types.h \
   include/asm-generic/pgtable-nopud.h \
   include/asm-generic/pgtable-nop4d-hack.h \
@@ -67,8 +67,11 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/linux/list.h include/linux/poison.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/stack_pointer.h include/linux/irqflags.h \
   arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
   arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
@@ -85,12 +88,9 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   include/linux/rbtree.h include/linux/rcupdate.h \
   include/linux/rcutree.h include/linux/rwsem.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/osq_lock.h arch/arm64/include/generated/asm/rwsem.h \
   include/asm-generic/rwsem.h include/linux/completion.h \
   include/linux/wait.h include/uapi/linux/wait.h include/linux/uprobes.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
   arch/arm64/include/asm/probes.h include/linux/page-flags-layout.h \

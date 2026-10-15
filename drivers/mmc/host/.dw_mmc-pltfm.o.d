@@ -42,15 +42,16 @@ dw_mmc-pltfm.o: drivers/mmc/host/dw_mmc-pltfm.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -63,8 +64,7 @@ dw_mmc-pltfm.o: drivers/mmc/host/dw_mmc-pltfm.c include/linux/kconfig.h \
   include/uapi/linux/irqnr.h include/linux/hardirq.h \
   include/linux/lockdep.h include/linux/ftrace_irq.h \
   include/linux/vtime.h include/linux/context_tracking_state.h \
-  include/linux/percpu.h include/linux/smp.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/llist.h \
+  include/linux/percpu.h include/linux/smp.h include/linux/llist.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -170,17 +170,47 @@ dw_mmc-pltfm.o: drivers/mmc/host/dw_mmc-pltfm.c include/linux/kconfig.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
   include/asm-generic/module.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/mm_types.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/mm_types.h \
   include/linux/auxvec.h include/uapi/linux/auxvec.h \
   arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
   arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h \
   arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h include/linux/shrinker.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/memremap.h include/linux/ioport.h \
+  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
+  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
+  include/linux/lockref.h include/linux/stringhash.h \
+  include/linux/hash.h include/linux/path.h include/linux/list_lru.h \
+  include/linux/capability.h include/uapi/linux/capability.h \
+  include/linux/semaphore.h include/linux/fcntl.h \
+  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
+  include/uapi/asm-generic/fcntl.h include/uapi/linux/fiemap.h \
+  include/linux/migrate_mode.h include/linux/percpu-rwsem.h \
+  include/linux/rcuwait.h include/linux/rcu_sync.h \
+  include/linux/delayed_call.h include/linux/uuid.h \
+  include/uapi/linux/uuid.h include/linux/errseq.h \
+  include/uapi/linux/fs.h include/uapi/linux/limits.h \
+  include/uapi/linux/ioctl.h \
+  arch/arm64/include/generated/uapi/asm/ioctl.h \
+  include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
+  include/linux/quota.h include/linux/percpu_counter.h \
+  include/uapi/linux/dqblk_xfs.h include/linux/dqblk_v1.h \
+  include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
+  include/linux/projid.h include/uapi/linux/quota.h \
+  include/linux/nfs_fs_i.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -190,49 +220,19 @@ dw_mmc-pltfm.o: drivers/mmc/host/dw_mmc-pltfm.c include/linux/kconfig.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
   include/linux/platform_device.h include/linux/device.h \
-  include/linux/ioport.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/seq_file.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h include/linux/rculist_bl.h \
-  include/linux/list_bl.h include/linux/bit_spinlock.h \
-  include/linux/lockref.h include/linux/stringhash.h \
-  include/linux/hash.h include/linux/path.h include/linux/list_lru.h \
-  include/linux/shrinker.h include/linux/capability.h \
-  include/uapi/linux/capability.h include/linux/semaphore.h \
-  include/linux/fcntl.h include/uapi/linux/fcntl.h \
-  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
-  include/uapi/linux/fiemap.h include/linux/migrate_mode.h \
-  include/linux/percpu-rwsem.h include/linux/rcuwait.h \
-  include/linux/rcu_sync.h include/linux/delayed_call.h \
-  include/linux/uuid.h include/uapi/linux/uuid.h include/linux/errseq.h \
-  include/uapi/linux/fs.h include/uapi/linux/limits.h \
-  include/uapi/linux/ioctl.h \
-  arch/arm64/include/generated/uapi/asm/ioctl.h \
-  include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/quota.h include/linux/percpu_counter.h \
-  include/uapi/linux/dqblk_xfs.h include/linux/dqblk_v1.h \
-  include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
-  include/linux/projid.h include/uapi/linux/quota.h \
-  include/linux/nfs_fs_i.h include/linux/cred.h include/linux/key.h \
-  include/linux/assoc_array.h include/linux/selinux.h \
-  include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
-  include/linux/pm.h include/linux/ratelimit.h \
-  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
-  include/linux/mod_devicetable.h include/linux/pm_runtime.h \
-  include/linux/mmc/host.h include/linux/fault-inject.h \
-  include/linux/wakelock.h include/linux/mmc/core.h \
-  include/linux/mmc/card.h include/linux/mmc/pm.h \
-  include/linux/dma-direction.h include/linux/mmc/mmc.h \
-  include/linux/of.h include/linux/property.h include/linux/fwnode.h \
-  include/linux/clk.h drivers/mmc/host/dw_mmc.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/linux/dmaengine.h include/linux/uio.h include/uapi/linux/uio.h \
-  include/linux/reset.h include/linux/pm_qos.h \
-  drivers/mmc/host/dw_mmc-pltfm.h
+  include/linux/klist.h include/linux/pinctrl/devinfo.h \
+  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
+  include/linux/cred.h include/linux/key.h include/linux/assoc_array.h \
+  include/linux/selinux.h include/linux/sched/user.h \
+  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
+  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
+  include/linux/pm_wakeup.h include/linux/mod_devicetable.h \
+  include/linux/pm_runtime.h include/linux/mmc/host.h \
+  include/linux/fault-inject.h include/linux/wakelock.h \
+  include/linux/mmc/core.h include/linux/mmc/card.h \
+  include/linux/mmc/pm.h include/linux/dma-direction.h \
+  include/linux/mmc/mmc.h include/linux/of.h include/linux/property.h \
+  include/linux/fwnode.h include/linux/clk.h drivers/mmc/host/dw_mmc.h \
+  include/linux/scatterlist.h include/linux/dmaengine.h \
+  include/linux/uio.h include/uapi/linux/uio.h include/linux/reset.h \
+  include/linux/pm_qos.h drivers/mmc/host/dw_mmc-pltfm.h

@@ -62,8 +62,12 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -85,17 +89,15 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -203,12 +205,19 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/linux/irqreturn.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -218,7 +227,7 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
   include/linux/interrupt.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
+  include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/mfd/core.h \
   include/linux/platform_device.h include/linux/mfd/samsung/s2mpb02.h \
@@ -229,22 +238,16 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
   include/linux/ns_common.h include/linux/nsproxy.h \
   include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/percpu-refcount.h include/linux/bpf-cgroup.h \
-  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/vm_event_item.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
-  include/linux/eventfd.h include/linux/mm.h include/linux/range.h \
-  include/linux/page_ext.h include/linux/stacktrace.h \
-  include/linux/stackdepot.h include/linux/page_ref.h \
-  include/linux/page-flags.h include/linux/tracepoint-defs.h \
-  include/linux/memremap.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/node.h \
-  include/linux/freezer.h include/linux/of_device.h include/linux/cpu.h \
-  include/linux/cpuhotplug.h include/linux/of_platform.h \
-  include/linux/of_gpio.h include/linux/gpio.h \
-  include/asm-generic/gpio.h include/linux/gpio/driver.h \
-  include/linux/irqchip/chained_irq.h include/linux/pinctrl/pinctrl.h \
+  include/linux/eventfd.h include/linux/writeback.h \
+  include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/node.h include/linux/freezer.h include/linux/of_device.h \
+  include/linux/cpu.h include/linux/cpuhotplug.h \
+  include/linux/of_platform.h include/linux/of_gpio.h \
+  include/linux/gpio.h include/asm-generic/gpio.h \
+  include/linux/gpio/driver.h include/linux/irqchip/chained_irq.h \
+  include/linux/pinctrl/pinctrl.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h

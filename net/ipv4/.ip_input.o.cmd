@@ -1261,8 +1261,8 @@ deps_net/ipv4/ip_input.o := \
     $(wildcard include/config/ip/pimsm/v2.h) \
   include/uapi/linux/mroute.h \
   include/net/dst_metadata.h \
-  include/net/ip_tunnels.h \
     $(wildcard include/config/dst/cache.h) \
+  include/net/ip_tunnels.h \
     $(wildcard include/config/ipv6/sit/6rd.h) \
   include/linux/if_tunnel.h \
   include/uapi/linux/if_tunnel.h \

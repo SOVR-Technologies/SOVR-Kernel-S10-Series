@@ -4,6 +4,6 @@ supply/power_supply_core.o/
 supply/power_supply_sysfs.o/
 supply/power_supply_leds.o/
 
-/0              0           0     0     644     233600    `
+/0              0           0     0     644     233808    `
 /28             0           0     0     644     148720    `
-/57             0           0     0     644     127360    `
+/57             0           0     0     644     127368    `

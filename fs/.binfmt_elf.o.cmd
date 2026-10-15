@@ -817,7 +817,8 @@ deps_fs/binfmt_elf.o := \
   include/linux/vmalloc.h \
   include/linux/kasan.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
   include/linux/user.h \
   include/uapi/linux/elfcore.h \
     $(wildcard include/config/binfmt/elf/fdpic.h) \
@@ -851,7 +852,6 @@ deps_fs/binfmt_elf.o := \
   include/linux/ns_common.h \
   include/uapi/linux/ptrace.h \
   include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
     $(wildcard include/config/debug/highmem.h) \
   include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \

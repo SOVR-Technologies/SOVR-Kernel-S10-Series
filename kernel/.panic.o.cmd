@@ -968,7 +968,8 @@ deps_kernel/panic.o := \
     $(wildcard include/config/kexec/jump.h) \
   include/linux/crash_core.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
   include/linux/user.h \
   include/uapi/linux/elfcore.h \
     $(wildcard include/config/binfmt/elf/fdpic.h) \

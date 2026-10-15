@@ -220,12 +220,18 @@ service.o: kernel/sched/ems/service.c include/linux/kconfig.h \
   arch/arm64/include/asm/irq_work.h include/linux/tick.h \
   include/linux/clockchips.h include/linux/clocksource.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -234,10 +240,9 @@ service.o: kernel/sched/ems/service.c include/linux/kconfig.h \
   include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
   include/uapi/linux/taskstats.h include/linux/ns_common.h \
   include/linux/nsproxy.h include/linux/user_namespace.h \
-  include/linux/cgroup-defs.h include/linux/percpu-refcount.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
-  kernel/sched/ems/../stats.h kernel/sched/ems/../autogroup.h \
-  kernel/sched/ems/../features.h kernel/sched/ems/../tune.h \
-  include/linux/reciprocal_div.h kernel/sched/ems/ems.h \
-  kernel/sched/ems/../sched-pelt.h
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h kernel/sched/ems/../stats.h \
+  kernel/sched/ems/../autogroup.h kernel/sched/ems/../features.h \
+  kernel/sched/ems/../tune.h include/linux/reciprocal_div.h \
+  kernel/sched/ems/ems.h kernel/sched/ems/../sched-pelt.h

@@ -211,25 +211,32 @@ hiddev.o: drivers/hid/usbhid/hiddev.c include/linux/kconfig.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/generated/asm/early_ioremap.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h include/linux/ioport.h \
+  include/linux/huge_mm.h include/linux/sched/coredump.h \
+  include/linux/vmstat.h include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/device.h include/linux/ioport.h \
-  include/linux/klist.h include/linux/pinctrl/devinfo.h \
-  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/mod_devicetable.h \
-  include/linux/usb.h include/linux/usb/ch9.h \
-  include/uapi/linux/usb/ch9.h include/linux/delay.h \
-  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/interrupt.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
+  include/linux/sec_ext.h include/linux/device.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/seq_file.h include/linux/pinctrl/pinctrl-state.h \
+  include/linux/pm.h include/linux/ratelimit.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/mod_devicetable.h include/linux/usb.h \
+  include/linux/usb/ch9.h include/uapi/linux/usb/ch9.h \
+  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
+  include/asm-generic/delay.h include/linux/interrupt.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/pm_runtime.h \
   include/linux/hid.h include/linux/power_supply.h include/linux/leds.h \

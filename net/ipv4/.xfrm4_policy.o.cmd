@@ -1237,6 +1237,15 @@ deps_net/ipv4/xfrm4_policy.o := \
     $(wildcard include/config/generic/irq/probe.h) \
     $(wildcard include/config/irq/timings.h) \
   include/linux/irqreturn.h \
+  include/net/inet_ecn.h \
+  include/linux/if_vlan.h \
+  include/linux/etherdevice.h \
+  arch/arm64/include/generated/asm/unaligned.h \
+  include/asm-generic/unaligned.h \
+  include/linux/unaligned/access_ok.h \
+  include/linux/unaligned/generic.h \
+  include/uapi/linux/if_vlan.h \
+  include/net/dsfield.h \
 
 net/ipv4/xfrm4_policy.o: $(deps_net/ipv4/xfrm4_policy.o)
 

@@ -39,15 +39,18 @@ interface.o: drivers/rtc/interface.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -60,44 +63,41 @@ interface.o: drivers/rtc/interface.c include/linux/kconfig.h \
   include/uapi/linux/irqnr.h include/linux/hardirq.h \
   include/linux/lockdep.h include/linux/ftrace_irq.h \
   include/linux/vtime.h include/linux/context_tracking_state.h \
-  include/linux/percpu.h include/linux/smp.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/llist.h include/linux/atomic.h \
-  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
-  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
-  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
-  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
-  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
-  include/asm-generic/percpu.h include/linux/percpu-defs.h \
-  include/linux/static_key.h include/linux/jump_label.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
-  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
-  arch/arm64/include/asm/esr.h include/linux/irq_cpustat.h \
-  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
-  include/linux/debug-snapshot-binder.h include/linux/hrtimer.h \
-  include/linux/rbtree.h include/linux/rcupdate.h \
-  include/linux/bottom_half.h arch/arm64/include/asm/processor.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rcutree.h \
-  include/linux/ktime.h include/linux/time.h include/linux/seqlock.h \
-  include/linux/spinlock.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/rwlock_types.h \
-  arch/arm64/include/asm/spinlock.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
-  include/asm-generic/div64.h include/linux/time64.h \
-  include/uapi/linux/time.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
+  include/linux/percpu.h include/linux/smp.h include/linux/llist.h \
+  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
+  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
+  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
+  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
+  include/asm-generic/atomic-long.h arch/arm64/include/asm/smp.h \
+  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
+  include/linux/percpu-defs.h include/linux/static_key.h \
+  include/linux/jump_label.h arch/arm64/include/asm/hardirq.h \
+  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
+  arch/arm64/include/asm/kvm_arm.h arch/arm64/include/asm/esr.h \
+  include/linux/irq_cpustat.h include/linux/irqflags.h \
+  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
+  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
+  include/linux/hrtimer.h include/linux/rbtree.h \
+  include/linux/rcupdate.h include/linux/bottom_half.h \
+  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rcutree.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/spinlock.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/linux/math64.h \
+  arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
+  include/linux/time64.h include/uapi/linux/time.h \
+  include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h \
   include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
   include/asm-generic/timex.h include/generated/timeconst.h \
   include/linux/timekeeping.h include/linux/timer.h \

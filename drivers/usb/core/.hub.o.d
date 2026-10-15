@@ -39,19 +39,18 @@ hub.o: drivers/usb/core/hub.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/module.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/stat.h \
-  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
-  include/linux/sched.h include/uapi/linux/sched.h \
-  arch/arm64/include/asm/current.h include/linux/pid.h \
-  include/linux/rculist.h include/linux/rcupdate.h \
+  include/linux/stat.h arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h include/linux/sched.h \
+  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
+  include/linux/pid.h include/linux/rculist.h include/linux/rcupdate.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
   arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
@@ -224,8 +223,9 @@ hub.o: drivers/usb/core/hub.c include/linux/kconfig.h \
   include/linux/usb/phy.h include/linux/extcon.h \
   include/uapi/linux/usb/charger.h include/linux/usb/quirks.h \
   include/linux/random.h include/linux/once.h \
-  include/uapi/linux/random.h include/linux/pm_qos.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/uapi/linux/random.h include/linux/prandom.h \
+  include/linux/pm_qos.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \

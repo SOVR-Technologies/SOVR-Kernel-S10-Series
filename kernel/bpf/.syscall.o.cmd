@@ -3,6 +3,7 @@ cmd_kernel/bpf/syscall.o := ccache clang -Wp,-MD,kernel/bpf/.syscall.o.d -nostdi
 source_kernel/bpf/syscall.o := kernel/bpf/syscall.c
 
 deps_kernel/bpf/syscall.o := \
+    $(wildcard include/config/bpf/unpriv/default/off.h) \
     $(wildcard include/config/proc/fs.h) \
     $(wildcard include/config/cgroup/bpf.h) \
   include/linux/compiler_types.h \

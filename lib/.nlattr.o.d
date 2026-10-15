@@ -39,17 +39,17 @@ nlattr.o: lib/nlattr.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/jiffies.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time.h include/linux/seqlock.h include/linux/spinlock.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
@@ -104,7 +104,8 @@ nlattr.o: lib/nlattr.c include/linux/kconfig.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/wait.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/percpu.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
@@ -140,13 +141,13 @@ nlattr.o: lib/nlattr.c include/linux/kconfig.h \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/percpu.h \
-  include/linux/timerqueue.h include/linux/seccomp.h \
-  include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
-  arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
-  include/asm-generic/unistd.h include/uapi/asm-generic/unistd.h \
-  include/asm-generic/seccomp.h include/uapi/linux/unistd.h \
-  include/linux/nodemask.h include/linux/numa.h include/linux/resource.h \
+  include/linux/hrtimer.h include/linux/timerqueue.h \
+  include/linux/seccomp.h include/uapi/linux/seccomp.h \
+  arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
+  arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
+  include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
+  include/uapi/linux/unistd.h include/linux/nodemask.h \
+  include/linux/numa.h include/linux/resource.h \
   include/uapi/linux/resource.h \
   arch/arm64/include/generated/uapi/asm/resource.h \
   include/asm-generic/resource.h include/uapi/asm-generic/resource.h \

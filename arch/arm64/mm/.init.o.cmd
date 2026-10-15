@@ -1007,7 +1007,8 @@ deps_arch/arm64/mm/init.o := \
     $(wildcard include/config/kexec/jump.h) \
   include/linux/crash_core.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
   include/linux/user.h \
   arch/arm64/include/generated/asm/user.h \
   include/asm-generic/user.h \
@@ -1041,7 +1042,6 @@ deps_arch/arm64/mm/init.o := \
     $(wildcard include/config/have/rcu/table/free.h) \
   include/linux/pagemap.h \
   include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
     $(wildcard include/config/debug/highmem.h) \
   arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \

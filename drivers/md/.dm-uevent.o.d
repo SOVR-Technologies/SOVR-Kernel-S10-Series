@@ -48,9 +48,12 @@ dm-uevent.o: drivers/md/dm-uevent.c include/linux/kconfig.h \
   include/linux/mmzone.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
@@ -85,9 +88,6 @@ dm-uevent.o: drivers/md/dm-uevent.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \

@@ -1,4 +1,4 @@
-sound/soc/.tmp_soc-dapm.o: sound/soc/soc-dapm.c include/linux/kconfig.h \
+soc-dapm.o: sound/soc/soc-dapm.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/module.h include/linux/list.h include/linux/types.h \

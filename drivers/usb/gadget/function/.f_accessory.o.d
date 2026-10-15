@@ -62,8 +62,12 @@ f_accessory.o: drivers/usb/gadget/function/f_accessory.c \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -85,17 +89,15 @@ f_accessory.o: drivers/usb/gadget/function/f_accessory.c \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -223,7 +225,14 @@ f_accessory.o: drivers/usb/gadget/function/f_accessory.c \
   include/asm-generic/emergency-restart.h include/linux/irq.h \
   include/linux/irqhandler.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/generated/asm/early_ioremap.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/memremap.h \
+  include/linux/huge_mm.h include/linux/sched/coredump.h \
+  include/linux/vmstat.h include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   arch/arm64/include/generated/asm/irq_regs.h \
@@ -237,19 +246,12 @@ f_accessory.o: drivers/usb/gadget/function/f_accessory.c \
   include/uapi/linux/usb/f_accessory.h include/linux/configfs.h \
   include/linux/usb/composite.h include/linux/bcd.h \
   include/generated/uapi/linux/version.h include/linux/usb/gadget.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/linux/usb_notify.h include/linux/host_notify.h \
-  include/linux/external_notify.h include/linux/usblog_proc_notify.h \
-  include/linux/usb_hw_param.h include/linux/gpio.h \
-  include/asm-generic/gpio.h include/linux/of.h include/linux/property.h \
-  include/linux/fwnode.h include/linux/gpio/driver.h \
-  include/linux/irqchip/chained_irq.h include/linux/irqdomain.h \
-  include/linux/pinctrl/pinctrl.h \
+  include/linux/scatterlist.h include/linux/usb_notify.h \
+  include/linux/host_notify.h include/linux/external_notify.h \
+  include/linux/usblog_proc_notify.h include/linux/usb_hw_param.h \
+  include/linux/gpio.h include/asm-generic/gpio.h include/linux/of.h \
+  include/linux/property.h include/linux/fwnode.h \
+  include/linux/gpio/driver.h include/linux/irqchip/chained_irq.h \
+  include/linux/irqdomain.h include/linux/pinctrl/pinctrl.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h

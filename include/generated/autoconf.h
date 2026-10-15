@@ -1,7 +1,7 @@
 /*
  *
  * Automatically generated file; DO NOT EDIT.
- * Linux/arm64 4.14.240 Kernel Configuration
+ * Linux/arm64 4.14.284 Kernel Configuration
  *
  */
 #define CONFIG_RING_BUFFER 1

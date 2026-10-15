@@ -3,7 +3,6 @@ cmd_mm/zsmalloc.o := ccache clang -Wp,-MD,mm/.zsmalloc.o.d -nostdinc -isystem /h
 source_mm/zsmalloc.o := mm/zsmalloc.c
 
 deps_mm/zsmalloc.o := \
-    $(wildcard include/config/highmem64g.h) \
     $(wildcard include/config/zsmalloc/stat.h) \
     $(wildcard include/config/compaction.h) \
     $(wildcard include/config/pgtable/mapping.h) \

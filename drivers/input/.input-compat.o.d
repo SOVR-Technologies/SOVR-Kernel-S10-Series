@@ -203,7 +203,15 @@ input-compat.o: drivers/input/input-compat.c include/linux/kconfig.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/generated/asm/early_ioremap.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h include/linux/ioport.h \
+  include/linux/huge_mm.h include/linux/sched/coredump.h \
+  include/linux/vmstat.h include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/vmalloc.h include/linux/slab.h include/linux/kmemleak.h \
@@ -213,12 +221,12 @@ input-compat.o: drivers/input/input-compat.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
   include/linux/idr.h include/linux/kobject_ns.h include/linux/kref.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/device.h include/linux/ioport.h \
-  include/linux/klist.h include/linux/pinctrl/devinfo.h \
-  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
-  include/linux/cred.h include/linux/key.h include/linux/sysctl.h \
-  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
-  include/linux/selinux.h include/linux/sched/user.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/mod_devicetable.h
+  include/linux/sec_ext.h include/linux/device.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
+  include/linux/sysctl.h include/uapi/linux/sysctl.h \
+  include/linux/assoc_array.h include/linux/selinux.h \
+  include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
+  include/linux/pm.h include/linux/ratelimit.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/mod_devicetable.h

@@ -39,9 +39,10 @@ chacha20.o: lib/chacha20.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/cryptohash.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/cryptohash.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/crypto/chacha20.h \
@@ -53,14 +54,17 @@ chacha20.o: lib/chacha20.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/asm-generic/atomic-long.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/slab.h include/linux/gfp.h include/linux/mmdebug.h \
-  include/linux/mmzone.h include/linux/spinlock.h \
-  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
+  include/linux/list.h include/linux/poison.h include/linux/slab.h \
+  include/linux/gfp.h include/linux/mmdebug.h include/linux/mmzone.h \
+  include/linux/spinlock.h include/linux/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/asm-generic/memory_model.h \
   include/linux/pfn.h arch/arm64/include/asm/stack_pointer.h \
@@ -90,9 +94,6 @@ chacha20.o: lib/chacha20.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/rwsem.h include/linux/err.h \
   arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \

@@ -39,11 +39,12 @@ phy_device.o: drivers/net/phy/phy_device.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/string.h \
-  include/uapi/linux/string.h arch/arm64/include/asm/string.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/string.h include/uapi/linux/string.h \
+  arch/arm64/include/asm/string.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/uapi/linux/unistd.h arch/arm64/include/asm/unistd.h \
@@ -54,7 +55,7 @@ phy_device.o: drivers/net/phy/phy_device.c include/linux/kconfig.h \
   arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/mmzone.h include/linux/spinlock.h \
   include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
   arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
@@ -201,9 +202,9 @@ phy_device.o: drivers/net/phy/phy_device.c include/linux/kconfig.h \
   include/uapi/linux/ethtool.h include/linux/if_ether.h \
   include/linux/skbuff.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/net/checksum.h include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
+  include/linux/prandom.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/net/checksum.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \

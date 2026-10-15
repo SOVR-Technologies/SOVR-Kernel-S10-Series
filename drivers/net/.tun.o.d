@@ -62,8 +62,12 @@ tun.o: drivers/net/tun.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -85,17 +89,15 @@ tun.o: drivers/net/tun.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -210,11 +212,11 @@ tun.o: drivers/net/tun.c include/linux/kconfig.h \
   include/linux/uio.h include/uapi/linux/uio.h \
   include/uapi/linux/socket.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
-  include/linux/dma-mapping.h include/linux/device.h \
-  include/linux/ioport.h include/linux/klist.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h arch/arm64/include/asm/checksum.h \
+  include/asm-generic/checksum.h include/linux/dma-mapping.h \
+  include/linux/device.h include/linux/ioport.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/pinctrl/pinctrl-state.h \
   include/linux/pm.h include/linux/ratelimit.h \
@@ -301,7 +303,8 @@ tun.o: drivers/net/tun.c include/linux/kconfig.h \
   include/uapi/linux/filter.h include/linux/if_vlan.h \
   include/uapi/linux/if_vlan.h include/linux/crc32.h \
   include/linux/bitrev.h arch/arm64/include/asm/bitrev.h \
-  include/linux/virtio_net.h include/uapi/linux/virtio_net.h \
+  include/linux/virtio_net.h include/uapi/linux/tcp.h \
+  include/uapi/linux/udp.h include/uapi/linux/virtio_net.h \
   include/uapi/linux/virtio_ids.h include/linux/virtio_config.h \
   include/linux/virtio.h include/linux/mod_devicetable.h \
   include/linux/vringh.h include/uapi/linux/virtio_ring.h \
@@ -318,16 +321,23 @@ tun.o: drivers/net/tun.c include/linux/kconfig.h \
   include/linux/file.h include/linux/bpf_types.h \
   include/linux/bpf_trace.h include/trace/events/bpf.h \
   include/linux/tracepoint.h include/trace/define_trace.h \
-  include/trace/events/xdp.h include/linux/udp.h include/net/inet_sock.h \
-  include/net/request_sock.h include/net/netns/hash.h \
-  include/net/l3mdev.h include/net/fib_rules.h \
-  include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
-  include/uapi/linux/udp.h include/linux/tcp.h \
+  include/trace/events/xdp.h include/linux/ieee802154.h \
+  include/linux/if_ltalk.h include/uapi/linux/if_ltalk.h \
+  include/uapi/linux/if_fddi.h include/uapi/linux/if_hippi.h \
+  include/uapi/linux/if_fc.h include/net/ax25.h \
+  include/uapi/linux/ax25.h include/net/rose.h include/uapi/linux/rose.h \
+  include/net/6lowpan.h include/linux/debugfs.h include/net/ipv6.h \
+  include/linux/ipv6.h include/uapi/linux/ipv6.h \
+  include/uapi/linux/icmpv6.h include/linux/tcp.h \
   include/linux/win_minmax.h include/net/inet_connection_sock.h \
+  include/net/inet_sock.h include/net/request_sock.h \
+  include/net/netns/hash.h include/net/l3mdev.h include/net/fib_rules.h \
+  include/uapi/linux/fib_rules.h include/net/fib_notifier.h \
   include/net/inet_timewait_sock.h include/net/timewait_sock.h \
-  include/uapi/linux/tcp.h include/linux/ip.h include/uapi/linux/ip.h \
+  include/linux/udp.h include/net/if_inet6.h include/net/ndisc.h \
+  include/linux/icmpv6.h include/net/mac802154.h \
+  include/net/af_ieee802154.h include/net/cfg802154.h \
+  include/net/nl802154.h include/linux/ip.h include/uapi/linux/ip.h \
   include/net/ip.h include/net/route.h include/net/inetpeer.h \
-  include/net/ipv6.h include/linux/ipv6.h include/uapi/linux/ipv6.h \
-  include/linux/icmpv6.h include/uapi/linux/icmpv6.h \
-  include/net/if_inet6.h include/net/ndisc.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h
+  include/net/ip_fib.h include/uapi/linux/in_route.h \
+  include/uapi/linux/route.h

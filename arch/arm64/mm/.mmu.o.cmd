@@ -148,7 +148,8 @@ deps_arch/arm64/mm/mmu.o := \
     $(wildcard include/config/kexec/jump.h) \
   include/linux/crash_core.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
     $(wildcard include/config/ia64.h) \
   include/linux/user.h \
   arch/arm64/include/generated/asm/user.h \
@@ -852,7 +853,6 @@ deps_arch/arm64/mm/mmu.o := \
     $(wildcard include/config/have/rcu/table/free.h) \
   include/linux/pagemap.h \
   include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
     $(wildcard include/config/debug/highmem.h) \
   include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \

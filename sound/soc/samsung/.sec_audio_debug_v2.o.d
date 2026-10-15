@@ -49,6 +49,9 @@ sec_audio_debug_v2.o: sound/soc/samsung/sec_audio_debug_v2.c \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -90,10 +93,7 @@ sec_audio_debug_v2.o: sound/soc/samsung/sec_audio_debug_v2.c \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/err.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/jiffies.h include/linux/timex.h \
@@ -182,30 +182,29 @@ sec_audio_debug_v2.o: sound/soc/samsung/sec_audio_debug_v2.c \
   include/linux/assoc_array.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/iommu.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
   include/linux/percpu-refcount.h include/linux/page_ext.h \
   include/linux/stacktrace.h include/linux/stackdepot.h \
   include/linux/page_ref.h include/linux/page-flags.h \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kernfs.h include/linux/idr.h include/linux/kobject_ns.h \
-  include/linux/kref.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h include/linux/slab.h \
+  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
+  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h include/linux/iommu.h \
+  include/linux/scatterlist.h include/linux/device.h \
+  include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
+  include/linux/idr.h include/linux/kobject_ns.h include/linux/kref.h \
+  include/linux/klist.h include/linux/pinctrl/devinfo.h \
+  include/linux/pinctrl/consumer.h include/linux/pinctrl/pinctrl-state.h \
+  include/linux/pm.h include/linux/ratelimit.h include/linux/slab.h \
   include/linux/kmemleak.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/of.h include/linux/mod_devicetable.h \

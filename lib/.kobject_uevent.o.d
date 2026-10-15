@@ -48,6 +48,9 @@ kobject_uevent.o: lib/kobject_uevent.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -74,9 +77,7 @@ kobject_uevent.o: lib/kobject_uevent.c include/linux/kconfig.h \
   arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/err.h arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/mutex.h include/linux/osq_lock.h \
+  include/linux/err.h include/linux/mutex.h include/linux/osq_lock.h \
   include/linux/debug_locks.h include/linux/idr.h \
   include/linux/radix-tree.h include/linux/rcupdate.h \
   include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
@@ -92,10 +93,10 @@ kobject_uevent.o: lib/kobject_uevent.c include/linux/kconfig.h \
   include/asm-generic/pgtable-nop4d-hack.h \
   include/asm-generic/5level-fixup.h include/asm-generic/getorder.h \
   include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/rwsem.h \
-  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
-  include/linux/srcu.h include/linux/workqueue.h include/linux/timer.h \
-  include/linux/ktime.h include/linux/time.h include/linux/math64.h \
+  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
+  include/asm-generic/rwsem.h include/linux/srcu.h \
+  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
+  include/linux/time.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/linux/time64.h include/uapi/linux/time.h \
   include/linux/jiffies.h include/linux/timex.h \
@@ -164,7 +165,8 @@ kobject_uevent.o: lib/kobject_uevent.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/fcntl.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/prandom.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
   include/uapi/asm-generic/fcntl.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \

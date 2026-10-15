@@ -1262,8 +1262,8 @@ deps_net/ipv6/ip6_input.o := \
   include/uapi/linux/if_vlan.h \
   include/net/dsfield.h \
   include/net/dst_metadata.h \
-  include/net/ip_tunnels.h \
     $(wildcard include/config/dst/cache.h) \
+  include/net/ip_tunnels.h \
     $(wildcard include/config/ipv6/sit/6rd.h) \
   include/linux/if_tunnel.h \
   include/uapi/linux/if_tunnel.h \

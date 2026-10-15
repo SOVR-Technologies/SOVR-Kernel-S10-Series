@@ -197,26 +197,26 @@ idle.o: kernel/sched/idle.c include/linux/kconfig.h \
   include/linux/clocksource.h include/linux/of.h \
   include/linux/mod_devicetable.h include/linux/property.h \
   include/linux/fwnode.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/static_key.h include/linux/memremap.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   arch/arm64/include/asm/clocksource.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
-  include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  include/linux/stackprotector.h include/linux/random.h \
-  include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
+  include/linux/context_tracking_state.h include/linux/stackprotector.h \
+  include/linux/random.h include/linux/once.h \
+  include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
   arch/arm64/include/asm/stackprotector.h \
   include/generated/uapi/linux/version.h include/linux/suspend.h \

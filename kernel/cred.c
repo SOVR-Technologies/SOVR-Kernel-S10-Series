@@ -69,6 +69,9 @@ void put_cred(const struct cred *_cred)
 {
 	struct cred *cred = (struct cred *) _cred;
 
+	if (!cred)
+		return;
+
 	validate_creds(cred);
 
 	if (rkp_ro_page((unsigned long)cred)) {

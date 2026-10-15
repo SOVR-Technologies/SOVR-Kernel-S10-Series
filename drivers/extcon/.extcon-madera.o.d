@@ -205,12 +205,19 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -229,7 +236,7 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
   include/linux/interrupt.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
+  include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/platform_device.h \
   include/linux/pm_runtime.h include/linux/regmap.h \
@@ -241,14 +248,7 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
-  include/uapi/asm-generic/poll.h include/linux/mm.h \
-  include/linux/range.h include/linux/percpu-refcount.h \
-  include/linux/page_ext.h include/linux/stacktrace.h \
-  include/linux/stackdepot.h include/linux/page_ref.h \
-  include/linux/page-flags.h include/linux/tracepoint-defs.h \
-  include/linux/memremap.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/pm_qos.h \
+  include/uapi/asm-generic/poll.h include/linux/pm_qos.h \
   include/sound/compress_driver.h include/uapi/sound/compress_offload.h \
   include/uapi/sound/compress_params.h include/sound/control.h \
   include/linux/nospec.h include/sound/ac97_codec.h include/sound/info.h \

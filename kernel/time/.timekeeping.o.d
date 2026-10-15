@@ -155,42 +155,24 @@ timekeeping.o: kernel/time/timekeeping.c include/linux/kconfig.h \
   include/linux/mod_devicetable.h include/linux/uuid.h \
   include/uapi/linux/uuid.h include/linux/property.h \
   include/linux/fwnode.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/mm_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
+  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
+  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h include/linux/shrinker.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/static_key.h include/linux/memremap.h \
+  include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/mm_types.h \
-  include/linux/auxvec.h include/uapi/linux/auxvec.h \
-  arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
-  arch/arm64/include/asm/uprobes.h \
-  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
-  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h arch/arm64/include/asm/clocksource.h \
-  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
-  include/linux/sysctl.h include/uapi/linux/sysctl.h include/linux/elf.h \
-  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
-  include/asm-generic/user.h include/uapi/linux/elf.h \
-  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
-  include/linux/rbtree_latch.h include/linux/cfi.h \
-  arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/interrupt.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/hardirq.h include/linux/ftrace_irq.h \
-  include/linux/vtime.h include/linux/context_tracking_state.h \
-  include/linux/static_key.h arch/arm64/include/asm/hardirq.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
-  include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/bit_spinlock.h \
-  include/linux/shrinker.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/ioport.h include/linux/huge_mm.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
@@ -213,7 +195,25 @@ timekeeping.o: kernel/time/timekeeping.c include/linux/kconfig.h \
   include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
   include/linux/projid.h include/uapi/linux/quota.h \
   include/linux/nfs_fs_i.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/nmi.h \
+  include/linux/vm_event_item.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h arch/arm64/include/asm/clocksource.h \
+  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
+  include/linux/sysctl.h include/uapi/linux/sysctl.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/interrupt.h include/linux/irqreturn.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irq_cpustat.h include/linux/nmi.h \
   include/linux/sched/loadavg.h include/linux/syscore_ops.h \
   include/linux/tick.h include/linux/clockchips.h \
   include/linux/stop_machine.h include/linux/cpu.h include/linux/node.h \

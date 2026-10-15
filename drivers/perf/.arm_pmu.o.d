@@ -41,10 +41,10 @@ arm_pmu.o: drivers/perf/arm_pmu.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/cpumask.h \
-  include/linux/threads.h include/linux/bug.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/cpumask.h include/linux/threads.h include/linux/bug.h \
   arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
   arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/cpu_pm.h include/linux/notifier.h include/linux/errno.h \
@@ -52,7 +52,7 @@ arm_pmu.o: drivers/perf/arm_pmu.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h arch/arm64/include/asm/current.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
+  include/linux/list.h include/linux/poison.h \
   include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
   include/linux/lockdep.h include/linux/rwlock_types.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \

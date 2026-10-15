@@ -3,6 +3,7 @@ cmd_net/netfilter/nf_queue.o := ccache clang -Wp,-MD,net/netfilter/.nf_queue.o.d
 source_net/netfilter/nf_queue.o := net/netfilter/nf_queue.c
 
 deps_net/netfilter/nf_queue.o := \
+    $(wildcard include/config/inet.h) \
     $(wildcard include/config/bridge/netfilter.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
@@ -1154,7 +1155,6 @@ deps_net/netfilter/nf_queue.o := \
   include/linux/if_pppopns.h \
   include/uapi/linux/if_pppopns.h \
   include/net/sock.h \
-    $(wildcard include/config/inet.h) \
   include/linux/page_counter.h \
   include/linux/memcontrol.h \
     $(wildcard include/config/memcg/swap.h) \

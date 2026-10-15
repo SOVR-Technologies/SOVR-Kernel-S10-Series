@@ -182,16 +182,11 @@ sync.o: fs/sync.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/sched/xacct.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
   include/linux/percpu-refcount.h include/linux/kref.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  include/linux/syscalls.h include/uapi/linux/aio_abi.h \
-  include/linux/signal.h include/linux/key.h include/linux/sysctl.h \
-  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
-  include/trace/syscall.h include/linux/tracepoint.h \
-  include/linux/tracepoint-defs.h include/linux/static_key.h \
-  include/linux/trace_events.h include/linux/ring_buffer.h \
-  include/linux/mm.h include/linux/range.h include/linux/page_ext.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/page_ext.h \
   include/linux/stacktrace.h include/linux/stackdepot.h \
   include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
@@ -199,7 +194,12 @@ sync.o: fs/sync.c include/linux/kconfig.h include/generated/autoconf.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/seq_file.h \
+  include/linux/vm_event_item.h include/linux/syscalls.h \
+  include/uapi/linux/aio_abi.h include/linux/signal.h \
+  include/linux/key.h include/linux/sysctl.h include/uapi/linux/sysctl.h \
+  include/linux/assoc_array.h include/trace/syscall.h \
+  include/linux/tracepoint.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/seq_file.h \
   include/linux/cred.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/poll.h \
   include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \

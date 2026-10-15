@@ -1207,6 +1207,7 @@ deps_net/ipv4/inet_hashtables.o := \
   include/net/ip_fib.h \
   include/uapi/linux/in_route.h \
   include/uapi/linux/route.h \
+  include/net/inet6_hashtables.h \
   include/net/secure_seq.h \
   include/net/ip.h \
   include/net/tcp.h \

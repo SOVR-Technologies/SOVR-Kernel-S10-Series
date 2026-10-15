@@ -315,9 +315,9 @@ inet_hashtables.o: net/ipv4/inet_hashtables.c include/linux/kconfig.h \
   include/linux/irqreturn.h include/linux/ip.h include/uapi/linux/ip.h \
   include/net/route.h include/net/inetpeer.h include/net/ip_fib.h \
   include/uapi/linux/in_route.h include/uapi/linux/route.h \
-  include/net/secure_seq.h include/net/ip.h include/net/tcp.h \
-  include/net/inet_ecn.h include/linux/if_vlan.h \
-  include/linux/etherdevice.h \
+  include/net/inet6_hashtables.h include/net/secure_seq.h \
+  include/net/ip.h include/net/tcp.h include/net/inet_ecn.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/uapi/linux/if_vlan.h \

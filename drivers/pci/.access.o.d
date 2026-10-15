@@ -39,16 +39,15 @@ access.o: drivers/pci/access.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h arch/arm64/include/generated/asm/delay.h \
-  include/asm-generic/delay.h include/linux/pci.h \
-  include/linux/mod_devicetable.h include/linux/uuid.h \
-  include/uapi/linux/uuid.h include/linux/string.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
+  include/linux/pci.h include/linux/mod_devicetable.h \
+  include/linux/uuid.h include/uapi/linux/uuid.h include/linux/string.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/ioport.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
@@ -200,28 +199,29 @@ access.o: drivers/pci/access.c include/linux/kconfig.h \
   arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
   arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
   include/linux/io.h arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/mm.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/resource_ext.h include/uapi/linux/pci.h \
   include/uapi/linux/pci_regs.h include/linux/pci_ids.h \
   include/linux/pci-dma.h include/linux/dmapool.h \
-  include/linux/scatterlist.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/memremap.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  arch/arm64/include/asm/pci.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/pci.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/pci-dma-compat.h include/linux/module.h \
   include/linux/kmod.h include/linux/umh.h include/linux/elf.h \

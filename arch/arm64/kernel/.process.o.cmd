@@ -908,7 +908,8 @@ deps_arch/arm64/kernel/process.o := \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/cpuhotplug.h \
   include/linux/elfcore.h \
-    $(wildcard include/config/um.h) \
+    $(wildcard include/config/uml.h) \
+    $(wildcard include/config/x86/32.h) \
   arch/arm64/include/asm/elf.h \
   include/uapi/linux/elfcore.h \
     $(wildcard include/config/binfmt/elf/fdpic.h) \

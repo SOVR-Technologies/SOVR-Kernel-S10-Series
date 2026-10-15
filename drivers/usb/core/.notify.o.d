@@ -39,14 +39,15 @@ notify.o: drivers/usb/core/notify.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/notifier.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/notifier.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mutex.h arch/arm64/include/asm/current.h \
-  include/linux/list.h include/linux/poison.h include/uapi/linux/const.h \
+  include/linux/list.h include/linux/poison.h \
   include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
   include/linux/lockdep.h include/linux/rwlock_types.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \

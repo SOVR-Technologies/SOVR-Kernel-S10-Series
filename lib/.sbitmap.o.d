@@ -60,8 +60,12 @@ sbitmap.o: lib/sbitmap.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -83,17 +87,15 @@ sbitmap.o: lib/sbitmap.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -140,32 +142,33 @@ sbitmap.o: lib/sbitmap.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
-  include/linux/sbitmap.h include/linux/slab.h include/linux/gfp.h \
-  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
-  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
-  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
-  include/linux/memory_hotplug.h include/linux/notifier.h \
-  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
-  include/asm-generic/rwsem.h include/linux/srcu.h \
-  include/linux/rcu_segcblist.h include/linux/srcutree.h \
-  include/linux/rcu_node_tree.h include/linux/completion.h \
-  include/linux/topology.h arch/arm64/include/asm/topology.h \
-  include/linux/arch_topology.h include/asm-generic/topology.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/linux/seq_file.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h include/linux/rculist_bl.h \
-  include/linux/list_bl.h include/linux/bit_spinlock.h \
-  include/linux/lockref.h include/linux/stringhash.h \
-  include/linux/hash.h include/linux/path.h include/linux/stat.h \
-  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
-  include/linux/sched/task_stack.h include/uapi/linux/magic.h \
-  include/uapi/linux/stat.h include/linux/list_lru.h \
-  include/linux/shrinker.h include/linux/radix-tree.h \
-  include/linux/mm_types.h include/linux/auxvec.h \
-  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
-  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
+  include/linux/prandom.h include/linux/sbitmap.h include/linux/slab.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/wait.h \
+  include/uapi/linux/wait.h include/linux/pageblock-flags.h \
+  include/linux/page-flags-layout.h include/generated/bounds.h \
+  arch/arm64/include/asm/sparsemem.h include/linux/memory_hotplug.h \
+  include/linux/notifier.h include/linux/rwsem.h \
+  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
+  include/linux/srcu.h include/linux/rcu_segcblist.h \
+  include/linux/srcutree.h include/linux/rcu_node_tree.h \
+  include/linux/completion.h include/linux/topology.h \
+  arch/arm64/include/asm/topology.h include/linux/arch_topology.h \
+  include/asm-generic/topology.h include/linux/kmemleak.h \
+  include/linux/vmalloc.h include/linux/kasan.h include/linux/seq_file.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
+  include/linux/bit_spinlock.h include/linux/lockref.h \
+  include/linux/stringhash.h include/linux/hash.h include/linux/path.h \
+  include/linux/stat.h arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h include/linux/sched/task_stack.h \
+  include/uapi/linux/magic.h include/uapi/linux/stat.h \
+  include/linux/list_lru.h include/linux/shrinker.h \
+  include/linux/radix-tree.h include/linux/mm_types.h \
+  include/linux/auxvec.h include/uapi/linux/auxvec.h \
+  arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
+  arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
   arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
   include/linux/capability.h include/uapi/linux/capability.h \

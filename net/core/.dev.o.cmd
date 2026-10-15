@@ -1247,8 +1247,8 @@ deps_net/core/dev.o := \
   include/uapi/linux/in_route.h \
   include/uapi/linux/route.h \
   include/net/dst_metadata.h \
-  include/net/ip_tunnels.h \
     $(wildcard include/config/dst/cache.h) \
+  include/net/ip_tunnels.h \
     $(wildcard include/config/ipv6/sit/6rd.h) \
   include/linux/if_tunnel.h \
   include/uapi/linux/if_tunnel.h \

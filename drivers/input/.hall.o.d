@@ -198,12 +198,19 @@ hall.o: drivers/input/hall.c include/linux/kconfig.h \
   include/linux/irq_cpustat.h include/linux/irq.h \
   include/linux/irqhandler.h include/linux/io.h \
   arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/asm/pgtable.h \
+  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
+  include/linux/percpu-refcount.h include/linux/page_ext.h \
+  include/linux/stacktrace.h include/linux/stackdepot.h \
+  include/linux/page_ref.h include/linux/page-flags.h \
+  include/linux/tracepoint-defs.h include/linux/memremap.h \
+  include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
   include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/vmstat.h \
+  include/linux/vm_event_item.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
@@ -214,16 +221,16 @@ hall.o: drivers/input/hall.c include/linux/kconfig.h \
   include/linux/pm.h include/linux/proc_fs.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
   include/linux/platform_device.h include/linux/device.h \
-  include/linux/ioport.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
-  include/linux/assoc_array.h include/linux/selinux.h \
-  include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
-  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/mod_devicetable.h \
-  include/linux/input.h include/uapi/linux/input.h \
-  include/uapi/linux/input-event-codes.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
+  include/linux/klist.h include/linux/pinctrl/devinfo.h \
+  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
+  include/linux/cred.h include/linux/key.h include/linux/assoc_array.h \
+  include/linux/selinux.h include/linux/sched/user.h \
+  include/linux/pinctrl/pinctrl-state.h include/linux/ratelimit.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/mod_devicetable.h include/linux/input.h \
+  include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
+  include/linux/sec_debug.h include/linux/reboot.h \
+  include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
   include/linux/gpio.h include/asm-generic/gpio.h include/linux/of.h \

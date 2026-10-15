@@ -62,7 +62,8 @@ dm.o: drivers/md/dm.c include/linux/kconfig.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
@@ -85,15 +86,15 @@ dm.o: drivers/md/dm.c include/linux/kconfig.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -255,8 +256,9 @@ dm.o: drivers/md/dm.c include/linux/kconfig.h \
   include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
   include/linux/rbtree_latch.h include/linux/cfi.h \
   arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/sched/signal.h include/linux/signal.h \
-  include/linux/sched/jobctl.h include/linux/sched/task.h \
-  include/linux/blkpg.h include/uapi/linux/blkpg.h include/linux/dax.h \
-  include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
-  include/asm-generic/delay.h include/linux/pr.h include/uapi/linux/pr.h
+  include/linux/sched/mm.h include/linux/sched/signal.h \
+  include/linux/signal.h include/linux/sched/jobctl.h \
+  include/linux/sched/task.h include/linux/blkpg.h \
+  include/uapi/linux/blkpg.h include/linux/dax.h include/linux/delay.h \
+  arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
+  include/linux/pr.h include/uapi/linux/pr.h
