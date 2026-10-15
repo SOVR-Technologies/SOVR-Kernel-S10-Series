@@ -41,10 +41,10 @@ irq_work.o: kernel/irq_work.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/irq_work.h \
-  include/linux/llist.h include/linux/atomic.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/irq_work.h include/linux/llist.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
@@ -56,18 +56,17 @@ irq_work.o: kernel/irq_work.c include/linux/kconfig.h \
   include/linux/bitmap.h include/linux/string.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/thread_info.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h include/uapi/linux/const.h \
-  arch/arm64/include/asm/page-def.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
   include/linux/percpu.h include/linux/preempt.h include/linux/list.h \
   include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/smp.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/hardirq.h include/linux/lockdep.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
   include/linux/context_tracking_state.h include/linux/static_key.h \

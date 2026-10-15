@@ -48,6 +48,9 @@ clock.o: kernel/sched/clock.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -75,25 +78,22 @@ clock.o: kernel/sched/clock.c include/linux/kconfig.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
   include/linux/hardirq.h include/linux/ftrace_irq.h \
   include/linux/vtime.h include/linux/context_tracking_state.h \
-  include/linux/percpu.h include/linux/smp.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/llist.h arch/arm64/include/asm/smp.h \
-  arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/static_key.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
-  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
-  arch/arm64/include/asm/esr.h include/linux/irq_cpustat.h \
-  include/linux/ktime.h include/linux/time.h include/linux/seqlock.h \
-  include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
-  include/asm-generic/div64.h include/linux/time64.h \
-  include/uapi/linux/time.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
+  include/linux/percpu.h include/linux/smp.h include/linux/cpumask.h \
+  include/linux/threads.h include/linux/bitmap.h include/linux/llist.h \
+  arch/arm64/include/asm/smp.h arch/arm64/include/asm/percpu.h \
+  include/asm-generic/percpu.h include/linux/percpu-defs.h \
+  include/linux/static_key.h arch/arm64/include/asm/hardirq.h \
+  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
+  arch/arm64/include/asm/kvm_arm.h arch/arm64/include/asm/esr.h \
+  include/linux/irq_cpustat.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/math64.h \
+  arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
+  include/linux/time64.h include/uapi/linux/time.h \
+  include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h \
   include/clocksource/arm_arch_timer.h include/linux/timecounter.h \
   include/asm-generic/timex.h include/generated/timeconst.h \
   include/linux/timekeeping.h include/linux/sched.h \

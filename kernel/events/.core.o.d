@@ -48,6 +48,9 @@ core.o: kernel/events/core.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -89,10 +92,7 @@ core.o: kernel/events/core.c include/linux/kconfig.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/err.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/jiffies.h include/linux/timex.h \
@@ -268,12 +268,12 @@ core.o: kernel/events/core.c include/linux/kconfig.h \
   include/linux/bpf.h include/linux/bpf_types.h include/linux/filter.h \
   include/linux/skbuff.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/net/checksum.h arch/arm64/include/asm/checksum.h \
-  include/asm-generic/checksum.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/scatterlist.h include/linux/mem_encrypt.h \
-  arch/arm64/include/asm/dma-mapping.h \
+  include/linux/prandom.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/net/checksum.h \
+  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/scatterlist.h \
+  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \

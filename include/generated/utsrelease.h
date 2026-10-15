@@ -1,1 +1,1 @@
-#define UTS_RELEASE "4.14.176-SOVR-v1.3-00037-gf82f86571"
+#define UTS_RELEASE "4.14.240-SOVR-v1.3-00039-gd40d8da99ca6-dirty"

@@ -267,7 +267,9 @@ timer.o: kernel/time/timer.c include/linux/kconfig.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   arch/arm64/include/asm/clocksource.h include/linux/sched/sysctl.h \
   include/linux/sched/nohz.h include/linux/sched/debug.h \
-  include/linux/sched/clock.h kernel/time/tick-internal.h \
+  include/linux/sched/clock.h include/linux/random.h \
+  include/linux/once.h include/uapi/linux/random.h \
+  include/linux/prandom.h kernel/time/tick-internal.h \
   kernel/time/timekeeping.h kernel/time/tick-sched.h \
   include/trace/events/timer.h include/trace/define_trace.h \
   include/trace/trace_events.h include/trace/perf.h

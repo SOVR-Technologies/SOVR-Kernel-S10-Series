@@ -46,16 +46,16 @@ audit.o: kernel/audit.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/asm-generic/atomic-long.h \
-  include/linux/mm.h include/linux/errno.h include/uapi/linux/errno.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/asm-generic/atomic-long.h include/linux/mm.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/mmdebug.h include/linux/gfp.h include/linux/mmzone.h \
   include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
   arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
@@ -252,13 +252,14 @@ audit.o: kernel/audit.c include/linux/kconfig.h \
   include/linux/if_ether.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
-  include/linux/dma-mapping.h include/linux/dma-debug.h \
-  include/linux/dma-direction.h include/linux/scatterlist.h \
-  arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h arch/arm64/include/generated/asm/early_ioremap.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h arch/arm64/include/asm/checksum.h \
+  include/asm-generic/checksum.h include/linux/dma-mapping.h \
+  include/linux/dma-debug.h include/linux/dma-direction.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/io.h \
+  include/linux/blk_types.h include/linux/bvec.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \

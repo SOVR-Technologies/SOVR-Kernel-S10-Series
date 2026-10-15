@@ -51,6 +51,9 @@ power-traces.o: kernel/trace/power-traces.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -82,9 +85,6 @@ power-traces.o: kernel/trace/power-traces.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
   include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
   arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
-  include/linux/errno.h include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \

@@ -45,11 +45,11 @@ exit.o: kernel/exit.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/gfp.h include/linux/mmzone.h \
-  include/linux/spinlock.h include/linux/preempt.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/gfp.h include/linux/mmzone.h include/linux/spinlock.h \
+  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h arch/arm64/include/asm/current.h \
@@ -326,12 +326,12 @@ exit.o: kernel/exit.c include/linux/kconfig.h \
   include/uapi/linux/xfrm.h include/net/netns/mpls.h \
   include/net/netns/can.h include/linux/skbuff.h include/linux/net.h \
   include/linux/random.h include/linux/once.h \
-  include/uapi/linux/random.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/net/checksum.h \
-  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
-  include/linux/dma-mapping.h include/linux/dma-debug.h \
-  include/linux/dma-direction.h include/linux/mem_encrypt.h \
-  arch/arm64/include/asm/dma-mapping.h \
+  include/uapi/linux/random.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/net/checksum.h arch/arm64/include/asm/checksum.h \
+  include/asm-generic/checksum.h include/linux/dma-mapping.h \
+  include/linux/dma-debug.h include/linux/dma-direction.h \
+  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/splice.h \
   include/uapi/linux/if_packet.h include/linux/seq_file_net.h \

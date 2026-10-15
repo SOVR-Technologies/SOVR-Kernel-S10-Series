@@ -61,8 +61,12 @@ umh.o: kernel/umh.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/debug-snapshot-binder.h include/linux/preempt.h \
   arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
+  arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -84,17 +88,15 @@ umh.o: kernel/umh.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/rwlock.h include/linux/spinlock_api_smp.h \
   include/linux/rwlock_api_smp.h include/linux/uidgid.h \
   include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/errno.h include/uapi/linux/errno.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
-  include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \
-  include/linux/timex.h include/uapi/linux/timex.h \
-  include/uapi/linux/param.h arch/arm64/include/uapi/asm/param.h \
-  include/asm-generic/param.h include/uapi/asm-generic/param.h \
-  arch/arm64/include/asm/timex.h arch/arm64/include/asm/arch_timer.h \
-  include/linux/smp.h include/linux/llist.h arch/arm64/include/asm/smp.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/timex.h include/uapi/linux/param.h \
+  arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
+  include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
+  arch/arm64/include/asm/arch_timer.h include/linux/smp.h \
+  include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
@@ -250,11 +252,11 @@ umh.o: kernel/umh.c include/linux/kconfig.h include/generated/autoconf.h \
   include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
   include/linux/cgroup_subsys.h include/linux/file.h \
   include/linux/fdtable.h include/linux/nospec.h \
-  include/linux/security.h include/linux/mount.h include/linux/suspend.h \
-  include/linux/swap.h include/linux/memcontrol.h \
-  include/linux/page_counter.h include/linux/vmpressure.h \
-  include/linux/eventfd.h include/linux/writeback.h \
-  include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/freezer.h \
-  include/linux/async.h include/trace/events/module.h \
-  include/trace/define_trace.h
+  include/linux/fs_struct.h include/linux/security.h \
+  include/linux/mount.h include/linux/suspend.h include/linux/swap.h \
+  include/linux/memcontrol.h include/linux/page_counter.h \
+  include/linux/vmpressure.h include/linux/eventfd.h \
+  include/linux/writeback.h include/linux/flex_proportions.h \
+  include/linux/backing-dev-defs.h include/linux/blk_types.h \
+  include/linux/bvec.h include/linux/freezer.h include/linux/async.h \
+  include/trace/events/module.h include/trace/define_trace.h

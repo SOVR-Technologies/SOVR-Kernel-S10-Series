@@ -180,15 +180,16 @@ handle.o: kernel/irq/handle.c include/linux/kconfig.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/interrupt.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
-  include/linux/irq_cpustat.h include/linux/kernel_stat.h \
-  include/trace/events/irq.h include/linux/tracepoint.h \
-  include/linux/tracepoint-defs.h include/trace/define_trace.h \
-  kernel/irq/internals.h include/linux/pm_runtime.h \
-  include/linux/device.h include/linux/ioport.h include/linux/klist.h \
+  include/linux/prandom.h include/linux/interrupt.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
+  include/linux/static_key.h arch/arm64/include/asm/hardirq.h \
+  arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
+  include/linux/kernel_stat.h include/trace/events/irq.h \
+  include/linux/tracepoint.h include/linux/tracepoint-defs.h \
+  include/trace/define_trace.h kernel/irq/internals.h \
+  include/linux/pm_runtime.h include/linux/device.h \
+  include/linux/ioport.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/fs.h include/linux/wait_bit.h \
   include/linux/kdev_t.h include/uapi/linux/kdev_t.h \

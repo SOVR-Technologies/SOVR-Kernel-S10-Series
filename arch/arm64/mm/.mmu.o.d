@@ -12,13 +12,14 @@ mmu.o: arch/arm64/mm/mmu.c include/linux/kconfig.h \
   include/uapi/asm-generic/bitsperlong.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
-  include/uapi/asm-generic/posix_types.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/stringify.h \
-  include/linux/build_bug.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/uapi/asm-generic/posix_types.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/stringify.h include/linux/build_bug.h \
+  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
+  include/asm-generic/barrier.h include/linux/kasan-checks.h \
+  include/linux/bitops.h include/linux/bits.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -53,8 +54,7 @@ mmu.o: arch/arm64/mm/mmu.c include/linux/kconfig.h \
   include/linux/sched/task_stack.h include/linux/sched.h \
   include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
   include/linux/pid.h include/linux/rculist.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/rcupdate.h include/linux/atomic.h \
+  include/linux/poison.h include/linux/rcupdate.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \

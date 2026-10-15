@@ -39,15 +39,18 @@ rwsem-xadd.o: kernel/locking/rwsem-xadd.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
-  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/spinlock.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
+  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
+  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
+  include/linux/list.h include/linux/poison.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -73,16 +76,14 @@ rwsem-xadd.o: kernel/locking/rwsem-xadd.c include/linux/kconfig.h \
   arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
   arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
   include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/err.h arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/osq_lock.h arch/arm64/include/generated/asm/rwsem.h \
-  include/asm-generic/rwsem.h include/linux/sched/signal.h \
-  include/linux/rculist.h include/linux/rcupdate.h \
-  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
-  include/linux/rcutree.h include/linux/signal.h \
-  include/linux/signal_types.h include/uapi/linux/signal.h \
-  arch/arm64/include/uapi/asm/signal.h include/asm-generic/signal.h \
-  include/uapi/asm-generic/signal.h \
+  include/linux/err.h include/linux/osq_lock.h \
+  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
+  include/linux/sched/signal.h include/linux/rculist.h \
+  include/linux/rcupdate.h include/linux/cpumask.h \
+  include/linux/threads.h include/linux/bitmap.h include/linux/rcutree.h \
+  include/linux/signal.h include/linux/signal_types.h \
+  include/uapi/linux/signal.h arch/arm64/include/uapi/asm/signal.h \
+  include/asm-generic/signal.h include/uapi/asm-generic/signal.h \
   include/uapi/asm-generic/signal-defs.h \
   arch/arm64/include/uapi/asm/sigcontext.h \
   arch/arm64/include/uapi/asm/siginfo.h \
@@ -92,8 +93,7 @@ rwsem-xadd.o: kernel/locking/rwsem-xadd.c include/linux/kconfig.h \
   include/linux/math64.h arch/arm64/include/generated/asm/div64.h \
   include/asm-generic/div64.h include/uapi/linux/sem.h \
   include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \

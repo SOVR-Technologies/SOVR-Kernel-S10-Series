@@ -53,6 +53,9 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/restart_block.h \
+  include/linux/errno.h include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
   arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
@@ -79,11 +82,8 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   include/linux/rwlock_api_smp.h include/linux/seqlock.h \
   include/linux/namei.h include/linux/path.h include/linux/fcntl.h \
   include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
-  include/uapi/asm-generic/fcntl.h include/linux/errno.h \
-  include/uapi/linux/errno.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  include/linux/fs.h include/linux/wait_bit.h include/linux/wait.h \
+  include/uapi/asm-generic/fcntl.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist.h include/linux/rcupdate.h \
@@ -191,10 +191,10 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   include/uapi/linux/aio_abi.h include/linux/skbuff.h \
   include/linux/net.h include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/uapi/linux/net.h \
-  include/linux/textsearch.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
-  include/net/checksum.h include/linux/uaccess.h \
+  include/uapi/linux/irqnr.h include/linux/prandom.h \
+  include/uapi/linux/net.h include/linux/textsearch.h \
+  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
+  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \

@@ -151,16 +151,14 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
 	frame.graph = tsk->curr_ret_stack;
 #endif
 
-	printk("Call trace:
-");
+	printk("Call trace:\n");
 	while (1) {
 		unsigned long stack;
 		int ret;
 
 #ifdef CONFIG_SEC_DEBUG_LIMIT_BACKTRACE
 		if (MAX_UNWINDING_LOOP < cnt) {
-			pr_info("%s: Forcely break dump_backtrace to avoid infinity backtrace
-", __func__);
+			pr_info("%s: Forcely break dump_backtrace to avoid infinity backtrace\n", __func__);
 			break;
 		}
 #endif

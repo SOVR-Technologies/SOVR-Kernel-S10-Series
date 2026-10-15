@@ -59,9 +59,12 @@ groups.o: kernel/groups.c include/linux/kconfig.h \
   include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
-  include/linux/restart_block.h arch/arm64/include/asm/current.h \
-  arch/arm64/include/asm/thread_info.h arch/arm64/include/asm/memory.h \
-  arch/arm64/include/asm/page-def.h \
+  include/linux/restart_block.h include/linux/errno.h \
+  include/uapi/linux/errno.h \
+  arch/arm64/include/generated/uapi/asm/errno.h \
+  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
+  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/memory.h arch/arm64/include/asm/page-def.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
@@ -81,8 +84,6 @@ groups.o: kernel/groups.c include/linux/kconfig.h \
   include/linux/rwlock_api_smp.h include/uapi/linux/wait.h \
   include/linux/uidgid.h include/linux/highuid.h \
   include/uapi/linux/sysctl.h include/linux/rwsem.h include/linux/err.h \
-  arch/arm64/include/generated/uapi/asm/errno.h \
-  include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/osq_lock.h arch/arm64/include/generated/asm/rwsem.h \
   include/asm-generic/rwsem.h include/linux/assoc_array.h \
   include/linux/refcount.h include/linux/mutex.h \
@@ -92,8 +93,7 @@ groups.o: kernel/groups.c include/linux/kconfig.h \
   include/uapi/linux/time.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
   include/uapi/linux/sem.h include/linux/ipc.h \
-  include/linux/rhashtable.h include/linux/errno.h \
-  include/uapi/linux/errno.h include/linux/jhash.h \
+  include/linux/rhashtable.h include/linux/jhash.h \
   include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
   include/linux/workqueue.h include/linux/timer.h include/linux/ktime.h \
   include/linux/time.h include/linux/seqlock.h include/linux/jiffies.h \

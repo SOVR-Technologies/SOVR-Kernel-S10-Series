@@ -683,7 +683,7 @@ main:                                   // @main
 	.loc	1 177 2                         // scripts/mod/devicetable-offsets.c:177:2
 	//APP
 	
-.ascii "->SIZE_x86_cpu_id 16 sizeof(struct x86_cpu_id)"
+.ascii "->SIZE_x86_cpu_id 24 sizeof(struct x86_cpu_id)"
 	//NO_APP
 	.loc	1 178 2                         // scripts/mod/devicetable-offsets.c:178:2
 	//APP

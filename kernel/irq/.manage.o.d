@@ -187,14 +187,15 @@ manage.o: kernel/irq/manage.c include/linux/kconfig.h \
   include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
-  include/linux/interrupt.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h include/linux/static_key.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
-  include/linux/irq_cpustat.h include/linux/sched/rt.h \
-  include/linux/sched/task.h include/uapi/linux/sched/types.h \
-  include/linux/task_work.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
+  include/linux/prandom.h include/linux/interrupt.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
+  include/linux/static_key.h arch/arm64/include/asm/hardirq.h \
+  arch/arm64/include/asm/kvm_arm.h include/linux/irq_cpustat.h \
+  include/linux/sched/rt.h include/linux/sched/task.h \
+  include/uapi/linux/sched/types.h include/linux/task_work.h \
+  include/linux/sec_debug.h include/linux/reboot.h \
+  include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
   kernel/irq/internals.h include/linux/kernel_stat.h \
