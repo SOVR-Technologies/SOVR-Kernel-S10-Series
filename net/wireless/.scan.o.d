@@ -286,8 +286,8 @@ scan.o: net/wireless/scan.c include/linux/kconfig.h \
   include/uapi/linux/nl80211.h include/linux/etherdevice.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
-  include/linux/unaligned/generic.h include/net/arp.h \
-  include/linux/if_arp.h include/uapi/linux/if_arp.h \
+  include/linux/unaligned/generic.h include/linux/overflow.h \
+  include/net/arp.h include/linux/if_arp.h include/uapi/linux/if_arp.h \
   include/net/neighbour.h include/net/rtnetlink.h \
   include/linux/rtnetlink.h include/uapi/linux/rtnetlink.h \
   include/uapi/linux/if_addr.h include/net/netlink.h \

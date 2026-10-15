@@ -222,4 +222,5 @@ ff-core.o: drivers/input/ff-core.c include/linux/kconfig.h \
   include/asm-generic/user.h include/uapi/linux/elf.h \
   include/uapi/linux/elf-em.h include/linux/moduleparam.h \
   include/linux/rbtree_latch.h include/linux/cfi.h \
-  arch/arm64/include/asm/module.h include/asm-generic/module.h
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/overflow.h

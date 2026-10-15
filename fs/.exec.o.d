@@ -275,4 +275,4 @@ exec.o: fs/exec.c include/linux/kconfig.h include/generated/autoconf.h \
   arch/arm64/include/asm/tlbflush.h arch/arm64/include/asm/tlb.h \
   include/asm-generic/tlb.h arch/arm64/include/asm/pgalloc.h \
   include/trace/events/task.h include/trace/define_trace.h fs/internal.h \
-  include/trace/events/sched.h
+  include/trace/events/sched.h include/linux/kthread.h

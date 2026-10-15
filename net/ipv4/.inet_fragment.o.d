@@ -316,4 +316,8 @@ inet_fragment.o: net/ipv4/inet_fragment.c include/linux/kconfig.h \
   include/net/ipv6.h include/net/if_inet6.h include/net/ndisc.h \
   include/linux/icmpv6.h include/linux/if_arp.h \
   include/uapi/linux/if_arp.h include/net/ip_fib.h \
-  include/uapi/linux/in_route.h include/uapi/linux/route.h
+  include/uapi/linux/in_route.h include/uapi/linux/route.h \
+  net/ipv4/../core/sock_destructor.h include/net/tcp.h \
+  include/net/inet_hashtables.h include/linux/interrupt.h \
+  include/linux/irqreturn.h include/linux/bpf.h include/linux/file.h \
+  include/linux/bpf_types.h

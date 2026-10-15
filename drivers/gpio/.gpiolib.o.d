@@ -220,7 +220,7 @@ gpiolib.o: drivers/gpio/gpiolib.c include/linux/kconfig.h \
   include/linux/kasan.h arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/device.h include/linux/klist.h \
+  include/linux/nospec.h include/linux/device.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/assoc_array.h include/linux/selinux.h \

@@ -276,4 +276,5 @@ coredump.o: fs/coredump.c include/linux/kconfig.h \
   arch/arm64/include/asm/tlb.h include/asm-generic/tlb.h \
   arch/arm64/include/asm/pgalloc.h include/trace/events/task.h \
   include/trace/define_trace.h fs/internal.h \
-  include/trace/events/sched.h include/linux/sched/numa_balancing.h
+  include/trace/events/sched.h include/linux/kthread.h \
+  include/linux/sched/numa_balancing.h
