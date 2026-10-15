@@ -25,7 +25,8 @@ memcontrol.o: mm/memcontrol.c include/linux/kconfig.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -46,12 +47,11 @@ memcontrol.o: mm/memcontrol.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/page.h \
-  arch/arm64/include/asm/page-def.h include/linux/personality.h \
-  include/uapi/linux/personality.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/page.h arch/arm64/include/asm/page-def.h \
+  include/linux/personality.h include/uapi/linux/personality.h \
   arch/arm64/include/asm/pgtable-types.h \
   include/asm-generic/pgtable-nopud.h \
   include/asm-generic/pgtable-nop4d-hack.h \
@@ -266,14 +266,15 @@ memcontrol.o: mm/memcontrol.c include/linux/kconfig.h \
   include/linux/skbuff.h include/linux/net.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/net/checksum.h arch/arm64/include/asm/checksum.h \
-  include/asm-generic/checksum.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/net/checksum.h \
+  arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
+  include/linux/dma-mapping.h include/linux/dma-debug.h \
+  include/linux/dma-direction.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/net/flow_dissector.h \
-  include/linux/in6.h include/uapi/linux/in6.h include/linux/siphash.h \
+  include/linux/in6.h include/uapi/linux/in6.h \
   include/uapi/linux/if_ether.h include/linux/splice.h \
   include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
   include/net/flow.h include/net/net_namespace.h \

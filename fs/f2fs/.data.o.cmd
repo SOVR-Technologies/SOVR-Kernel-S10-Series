@@ -85,6 +85,7 @@ deps_fs/f2fs/data.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -1001,6 +1002,7 @@ deps_fs/f2fs/data.o := \
     $(wildcard include/config/dax.h) \
   include/uapi/linux/mempolicy.h \
   include/linux/hugetlb.h \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
 
 fs/f2fs/data.o: $(deps_fs/f2fs/data.o)
 

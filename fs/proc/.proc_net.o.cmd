@@ -120,6 +120,7 @@ deps_fs/proc/proc_net.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -868,7 +869,6 @@ deps_fs/proc/proc_net.o := \
     $(wildcard include/config/netfilter/xt/target/trace.h) \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \

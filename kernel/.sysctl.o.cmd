@@ -124,6 +124,7 @@ deps_kernel/sysctl.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -951,13 +952,14 @@ deps_kernel/sysctl.o := \
   include/linux/ctype.h \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/uapi/linux/net.h \
   include/linux/socket.h \
   arch/arm64/include/generated/uapi/asm/socket.h \
@@ -972,6 +974,7 @@ deps_kernel/sysctl.o := \
   include/linux/compaction.h \
   include/linux/hugetlb.h \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/hugetlb_inline.h \
   include/linux/initrd.h \
   include/uapi/linux/times.h \
@@ -1041,6 +1044,7 @@ deps_kernel/sysctl.o := \
   include/uapi/linux/hdlc/ioctl.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/cpuhotplug.h \
   include/linux/irq_work.h \
@@ -1073,7 +1077,6 @@ deps_kernel/sysctl.o := \
   include/linux/sunrpc/xdr.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h \
   include/linux/scatterlist.h \
@@ -1120,7 +1123,6 @@ deps_kernel/sysctl.o := \
   include/linux/in6.h \
   include/uapi/linux/in6.h \
   include/net/flow_dissector.h \
-  include/linux/siphash.h \
   include/uapi/linux/if_ether.h \
   include/net/netns/core.h \
   include/net/netns/mib.h \

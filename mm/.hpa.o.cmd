@@ -42,6 +42,7 @@ deps_mm/hpa.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -805,6 +806,7 @@ deps_mm/hpa.o := \
   include/uapi/linux/mempolicy.h \
   include/linux/hugetlb.h \
     $(wildcard include/config/cgroup/hugetlb.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \

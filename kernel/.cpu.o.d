@@ -14,8 +14,8 @@ cpu.o: kernel/cpu.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
@@ -248,12 +248,14 @@ cpu.o: kernel/cpu.c include/linux/kconfig.h include/generated/autoconf.h \
   include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
-  include/soc/samsung/exynos-emc.h include/trace/events/power.h \
-  include/linux/pm_qos.h include/linux/tracepoint.h \
-  include/linux/trace_events.h include/linux/ring_buffer.h \
-  include/linux/trace_seq.h include/linux/seq_buf.h \
-  include/linux/perf_event.h include/uapi/linux/perf_event.h \
-  arch/arm64/include/asm/perf_event.h \
+  include/soc/samsung/exynos-emc.h include/linux/random.h \
+  include/linux/once.h include/uapi/linux/random.h \
+  include/linux/prandom.h include/linux/siphash.h \
+  include/trace/events/power.h include/linux/pm_qos.h \
+  include/linux/tracepoint.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/trace_seq.h \
+  include/linux/seq_buf.h include/linux/perf_event.h \
+  include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/generated/asm/local64.h \
   include/asm-generic/local64.h arch/arm64/include/generated/asm/local.h \
   include/asm-generic/local.h include/linux/pid_namespace.h \

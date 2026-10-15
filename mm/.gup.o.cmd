@@ -74,6 +74,8 @@ deps_mm/gup.o := \
   include/linux/kasan-checks.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -120,7 +122,6 @@ deps_mm/gup.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -904,6 +905,7 @@ deps_mm/gup.o := \
     $(wildcard include/config/arch/wants/dynamic/task/struct.h) \
   include/linux/hugetlb.h \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   arch/arm64/include/asm/mmu_context.h \
     $(wildcard include/config/pid/in/contextidr.h) \
     $(wildcard include/config/arm64/va/bits/48.h) \

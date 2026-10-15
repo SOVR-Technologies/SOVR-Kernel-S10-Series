@@ -102,6 +102,8 @@ deps_fs/ecryptfs/crypto.o := \
   arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -144,7 +146,6 @@ deps_fs/ecryptfs/crypto.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -792,13 +793,14 @@ deps_fs/ecryptfs/crypto.o := \
   include/asm-generic/kmap_types.h \
   include/linux/hugetlb_inline.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/key.h \
     $(wildcard include/config/keys.h) \
   include/linux/sysctl.h \
@@ -839,7 +841,6 @@ deps_fs/ecryptfs/crypto.o := \
     $(wildcard include/config/generic/pci/iomap.h) \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h \
-    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h \
   include/crypto/rng.h \

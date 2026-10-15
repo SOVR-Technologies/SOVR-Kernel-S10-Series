@@ -93,6 +93,7 @@ deps_mm/io_record.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -982,6 +983,7 @@ deps_mm/io_record.o := \
   include/linux/sched/idle.h \
   include/linux/hugetlb.h \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/cleancache.h \
     $(wildcard include/config/cleancache.h) \
   include/linux/exportfs.h \

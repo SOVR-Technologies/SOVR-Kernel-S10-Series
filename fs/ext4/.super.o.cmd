@@ -70,6 +70,7 @@ deps_fs/ext4/super.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -970,13 +971,14 @@ deps_fs/ext4/super.o := \
   include/asm-generic/statfs.h \
   include/uapi/asm-generic/statfs.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/mount.h \
   include/linux/namei.h \
   include/linux/quotaops.h \
@@ -1111,6 +1113,7 @@ deps_fs/ext4/super.o := \
   arch/arm64/include/asm/ftrace.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/cpuhotplug.h \
   include/linux/irq_work.h \

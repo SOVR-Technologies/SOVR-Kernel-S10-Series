@@ -6,6 +6,8 @@ deps_kernel/panic.o := \
     $(wildcard include/config/sec/debug/extra/info.h) \
     $(wildcard include/config/panic/on/oops/value.h) \
     $(wildcard include/config/panic/timeout.h) \
+    $(wildcard include/config/sysctl.h) \
+    $(wildcard include/config/sysfs.h) \
     $(wildcard include/config/sec/debug/auto/comment.h) \
     $(wildcard include/config/debug/bugverbose.h) \
     $(wildcard include/config/vt.h) \
@@ -80,6 +82,8 @@ deps_kernel/panic.o := \
   include/linux/kasan-checks.h \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -125,7 +129,6 @@ deps_kernel/panic.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -416,7 +419,6 @@ deps_kernel/panic.o := \
   include/linux/workqueue.h \
     $(wildcard include/config/debug/objects/work.h) \
     $(wildcard include/config/freezer.h) \
-    $(wildcard include/config/sysfs.h) \
     $(wildcard include/config/wq/watchdog.h) \
   include/linux/kmsg_dump.h \
   include/linux/kallsyms.h \
@@ -447,7 +449,6 @@ deps_kernel/panic.o := \
   include/linux/vt.h \
     $(wildcard include/config/vt/console.h) \
   include/uapi/linux/vt.h \
-  include/linux/kd.h \
   include/uapi/linux/kd.h \
   include/linux/tty.h \
     $(wildcard include/config/tty.h) \
@@ -784,7 +785,6 @@ deps_kernel/panic.o := \
     $(wildcard include/config/debug/credentials.h) \
     $(wildcard include/config/keys.h) \
   include/linux/key.h \
-    $(wildcard include/config/sysctl.h) \
   include/linux/sysctl.h \
   include/uapi/linux/sysctl.h \
   include/linux/assoc_array.h \
@@ -902,11 +902,12 @@ deps_kernel/panic.o := \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \
   include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/ftrace.h \
     $(wildcard include/config/function/tracer.h) \
     $(wildcard include/config/dynamic/ftrace/with/regs.h) \

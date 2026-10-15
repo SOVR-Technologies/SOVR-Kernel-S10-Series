@@ -36,6 +36,7 @@ deps_mm/page_alloc.o := \
     $(wildcard include/config/fault/injection/debug/fs.h) \
     $(wildcard include/config/compaction.h) \
     $(wildcard include/config/lockdep.h) \
+    $(wildcard include/config/memory/hotremove.h) \
     $(wildcard include/config/mmu.h) \
     $(wildcard include/config/ion/rbin/heap.h) \
     $(wildcard include/config/numa/balancing.h) \
@@ -43,7 +44,6 @@ deps_mm/page_alloc.o := \
     $(wildcard include/config/need/multiple/nodes.h) \
     $(wildcard include/config/flatmem.h) \
     $(wildcard include/config/memory/hotplug.h) \
-    $(wildcard include/config/memory/hotremove.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
     $(wildcard include/config/enable/must/check.h) \
@@ -150,6 +150,8 @@ deps_mm/page_alloc.o := \
     $(wildcard include/config/phys/addr/t/64bit.h) \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -196,7 +198,6 @@ deps_mm/page_alloc.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -1012,6 +1013,7 @@ deps_mm/page_alloc.o := \
   include/uapi/linux/oom.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/cpuhotplug.h \
   include/linux/cpuset.h \
@@ -1044,6 +1046,7 @@ deps_mm/page_alloc.o := \
   include/linux/migrate.h \
     $(wildcard include/config/migrate/vma/helper.h) \
   include/linux/hugetlb.h \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/sched/rt.h \
   include/linux/sched/mm.h \
   include/linux/page_owner.h \

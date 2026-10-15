@@ -125,6 +125,8 @@ deps_mm/util.o := \
     $(wildcard include/config/phys/addr/t/64bit.h) \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -171,7 +173,6 @@ deps_mm/util.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -889,8 +890,18 @@ deps_mm/util.o := \
     $(wildcard include/config/mmap/allow/uninitialized.h) \
   include/linux/hugetlb.h \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/hugetlb_inline.h \
   include/linux/userfaultfd_k.h \
+  include/linux/random.h \
+    $(wildcard include/config/arch/random.h) \
+  include/linux/once.h \
+  include/uapi/linux/random.h \
+  include/linux/irqnr.h \
+  include/uapi/linux/irqnr.h \
+  include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
     $(wildcard include/config/arm64/pan.h) \

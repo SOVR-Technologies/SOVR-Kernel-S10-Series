@@ -4,6 +4,8 @@ source_kernel/exit.o := kernel/exit.c
 
 deps_kernel/exit.o := \
     $(wildcard include/config/security/defex.h) \
+    $(wildcard include/config/sysctl.h) \
+    $(wildcard include/config/sysfs.h) \
     $(wildcard include/config/posix/timers.h) \
     $(wildcard include/config/memcg.h) \
     $(wildcard include/config/debug/stack/usage.h) \
@@ -25,7 +27,6 @@ deps_kernel/exit.o := \
     $(wildcard include/config/ftrace/mcount/record.h) \
   include/linux/mm.h \
     $(wildcard include/config/need/multiple/nodes.h) \
-    $(wildcard include/config/sysctl.h) \
     $(wildcard include/config/have/arch/mmap/rnd/bits.h) \
     $(wildcard include/config/have/arch/mmap/rnd/compat/bits.h) \
     $(wildcard include/config/mmu.h) \
@@ -130,6 +131,8 @@ deps_kernel/exit.o := \
     $(wildcard include/config/phys/addr/t/64bit.h) \
   include/linux/bitops.h \
   include/linux/bits.h \
+  include/linux/const.h \
+  include/uapi/linux/const.h \
   arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
@@ -176,7 +179,6 @@ deps_kernel/exit.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h \
@@ -423,7 +425,6 @@ deps_kernel/exit.o := \
   include/linux/workqueue.h \
     $(wildcard include/config/debug/objects/work.h) \
     $(wildcard include/config/freezer.h) \
-    $(wildcard include/config/sysfs.h) \
     $(wildcard include/config/wq/watchdog.h) \
   include/linux/timer.h \
     $(wildcard include/config/debug/objects/timers.h) \
@@ -901,6 +902,7 @@ deps_kernel/exit.o := \
   include/linux/iocontext.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
@@ -1230,7 +1232,6 @@ deps_kernel/exit.o := \
     $(wildcard include/config/netfilter/xt/target/trace.h) \
   include/linux/net.h \
   include/linux/random.h \
-    $(wildcard include/config/gcc/plugin/latent/entropy.h) \
     $(wildcard include/config/arch/random.h) \
   include/linux/once.h \
   include/uapi/linux/random.h \

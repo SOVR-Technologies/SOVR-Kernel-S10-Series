@@ -15,8 +15,8 @@ inode.o: fs/fuse/inode.c include/linux/kconfig.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
@@ -249,5 +249,5 @@ inode.o: fs/fuse/inode.c include/linux/kconfig.h \
   include/uapi/asm-generic/statfs.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/linux/exportfs.h include/linux/posix_acl.h \
-  include/uapi/linux/posix_acl.h
+  include/linux/siphash.h include/linux/exportfs.h \
+  include/linux/posix_acl.h include/uapi/linux/posix_acl.h

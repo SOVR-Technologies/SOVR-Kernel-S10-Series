@@ -124,7 +124,7 @@ void rkp_get_init_cred(void)
         if (rkp_ro_page((unsigned long)&init_cred))
 				rocred_uc_inc((&init_cred));
 		else 
-                atomic_inc(&init_cred.usage);
+                atomic_long_inc(&init_cred.usage);
 }
 EXPORT_SYMBOL(rkp_get_init_cred);
 #endif /*CONFIG_RKP_KDP*/

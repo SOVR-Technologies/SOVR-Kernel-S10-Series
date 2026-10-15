@@ -25,6 +25,7 @@ deps_mm/compaction.o := \
     $(wildcard include/config/hotplug/cpu.h) \
     $(wildcard include/config/smp.h) \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
@@ -81,6 +82,7 @@ deps_mm/compaction.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -898,6 +900,7 @@ deps_mm/compaction.o := \
   include/linux/hugetlb_inline.h \
   include/uapi/linux/mempolicy.h \
   include/linux/hugetlb.h \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/compaction.h \
   include/linux/mm_inline.h \
   include/linux/sched/signal.h \

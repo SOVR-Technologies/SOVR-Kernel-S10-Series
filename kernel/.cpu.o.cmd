@@ -92,6 +92,7 @@ deps_kernel/cpu.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -715,6 +716,7 @@ deps_kernel/cpu.o := \
   include/linux/sched/smt.h \
   include/linux/static_key.h \
   include/linux/cpu.h \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
     $(wildcard include/config/hugetlbfs.h) \
@@ -1024,6 +1026,13 @@ deps_kernel/cpu.o := \
     $(wildcard include/config/sec/ext.h) \
   include/soc/samsung/exynos-emc.h \
     $(wildcard include/config/exynos/pstate/mode/changer.h) \
+  include/linux/random.h \
+    $(wildcard include/config/arch/random.h) \
+  include/linux/once.h \
+  include/uapi/linux/random.h \
+  include/linux/prandom.h \
+  include/linux/siphash.h \
+    $(wildcard include/config/have/efficient/unaligned/access.h) \
   include/trace/events/power.h \
   include/linux/pm_qos.h \
   include/linux/tracepoint.h \

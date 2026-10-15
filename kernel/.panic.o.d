@@ -18,7 +18,8 @@ panic.o: kernel/panic.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/compiler.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -39,19 +40,18 @@ panic.o: kernel/panic.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/linux/bug.h arch/arm64/include/asm/bug.h \
-  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/asm-generic/atomic-long.h \
-  include/linux/sched/debug.h include/linux/interrupt.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
+  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
+  include/asm-generic/atomic-long.h include/linux/sched/debug.h \
+  include/linux/interrupt.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
@@ -112,22 +112,21 @@ panic.o: kernel/panic.c include/linux/kconfig.h \
   include/linux/srcutree.h include/linux/rcu_node_tree.h \
   include/linux/completion.h include/linux/wait.h \
   include/uapi/linux/wait.h include/linux/vt_kern.h include/linux/vt.h \
-  include/uapi/linux/vt.h include/linux/kd.h include/uapi/linux/kd.h \
-  include/linux/tty.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/kdev_t.h include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h include/linux/rculist.h \
-  include/linux/rculist_bl.h include/linux/list_bl.h \
-  include/linux/bit_spinlock.h include/linux/lockref.h \
-  include/generated/bounds.h include/linux/stringhash.h \
-  include/linux/hash.h include/linux/path.h include/linux/stat.h \
-  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
-  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
-  include/linux/sem.h include/uapi/linux/sem.h include/linux/ipc.h \
-  include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
-  include/uapi/linux/ipc.h \
+  include/uapi/linux/vt.h include/uapi/linux/kd.h include/linux/tty.h \
+  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist.h include/linux/rculist_bl.h \
+  include/linux/list_bl.h include/linux/bit_spinlock.h \
+  include/linux/lockref.h include/generated/bounds.h \
+  include/linux/stringhash.h include/linux/hash.h include/linux/path.h \
+  include/linux/stat.h arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h include/linux/sched.h \
+  include/uapi/linux/sched.h include/linux/pid.h include/linux/sem.h \
+  include/uapi/linux/sem.h include/linux/ipc.h include/linux/uidgid.h \
+  include/linux/highuid.h include/linux/rhashtable.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -234,7 +233,7 @@ panic.o: kernel/panic.c include/linux/kconfig.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
   include/asm-generic/module.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/linux/prandom.h include/linux/ftrace.h \
+  include/linux/prandom.h include/linux/siphash.h include/linux/ftrace.h \
   include/linux/trace_clock.h \
   arch/arm64/include/generated/asm/trace_clock.h \
   include/asm-generic/trace_clock.h include/linux/ptrace.h \

@@ -97,6 +97,7 @@ deps_mm/filemap.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \
@@ -984,6 +985,7 @@ deps_mm/filemap.o := \
   include/linux/sched/idle.h \
   include/linux/hugetlb.h \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/cleancache.h \
     $(wildcard include/config/cleancache.h) \
   include/linux/exportfs.h \
@@ -1059,6 +1061,7 @@ deps_mm/filemap.o := \
   include/uapi/linux/aio_abi.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/cpuhotplug.h \
   include/linux/irq_work.h \

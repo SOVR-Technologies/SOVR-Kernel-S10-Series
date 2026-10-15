@@ -17,8 +17,8 @@ char_dev.o: fs/char_dev.c include/linux/kconfig.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \

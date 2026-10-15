@@ -53,6 +53,7 @@ deps_fs/proc/array.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
@@ -903,6 +904,7 @@ deps_fs/proc/array.o := \
   include/linux/hugetlb.h \
     $(wildcard include/config/cgroup/hugetlb.h) \
     $(wildcard include/config/arch/enable/hugepage/migration.h) \
+    $(wildcard include/config/arch/want/huge/pmd/share.h) \
   include/linux/hugetlb_inline.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \

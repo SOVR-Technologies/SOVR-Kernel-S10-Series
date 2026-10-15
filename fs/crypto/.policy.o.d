@@ -1,7 +1,10 @@
 policy.o: fs/crypto/policy.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  include/linux/random.h include/linux/list.h include/linux/types.h \
+  include/linux/random.h include/linux/bug.h \
+  arch/arm64/include/asm/bug.h include/linux/stringify.h \
+  arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
+  include/asm-generic/bug.h include/linux/compiler.h \
   include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
   include/uapi/asm-generic/types.h include/asm-generic/int-ll64.h \
@@ -11,15 +14,14 @@ policy.o: fs/crypto/policy.c include/linux/kconfig.h \
   include/uapi/asm-generic/bitsperlong.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
-  include/uapi/asm-generic/posix_types.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/uapi/asm-generic/posix_types.h \
+  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
-  include/linux/linkage.h include/linux/stringify.h \
-  include/linux/export.h arch/arm64/include/asm/linkage.h \
-  include/linux/compiler.h arch/arm64/include/asm/barrier.h \
-  include/asm-generic/barrier.h include/linux/kasan-checks.h \
-  include/linux/bitops.h include/linux/bits.h \
-  arch/arm64/include/asm/bitops.h \
+  include/linux/linkage.h include/linux/export.h \
+  arch/arm64/include/asm/linkage.h include/linux/types.h \
+  include/linux/bitops.h include/linux/bits.h include/linux/const.h \
+  include/uapi/linux/const.h arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -42,16 +44,13 @@ policy.o: fs/crypto/policy.c include/linux/kconfig.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
   arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
   arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
-  include/linux/build_bug.h include/linux/once.h \
-  include/linux/jump_label.h include/linux/atomic.h \
+  include/linux/build_bug.h include/linux/list.h include/linux/poison.h \
+  include/linux/once.h include/linux/jump_label.h include/linux/atomic.h \
   arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
   arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
   arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
-  arch/arm64/include/asm/cmpxchg.h include/linux/bug.h \
-  arch/arm64/include/asm/bug.h arch/arm64/include/asm/asm-bug.h \
-  arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
-  include/asm-generic/atomic-long.h include/uapi/linux/random.h \
-  include/uapi/linux/ioctl.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  include/uapi/linux/random.h include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
   include/asm-generic/ioctl.h include/uapi/asm-generic/ioctl.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
@@ -72,24 +71,25 @@ policy.o: fs/crypto/policy.c include/linux/kconfig.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/llist.h arch/arm64/include/asm/smp.h \
   arch/arm64/include/asm/percpu.h include/asm-generic/percpu.h \
-  include/linux/percpu-defs.h include/linux/mount.h \
-  include/linux/nodemask.h include/linux/numa.h include/linux/spinlock.h \
-  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
-  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
-  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
-  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
-  include/linux/debug-snapshot-binder.h include/linux/bottom_half.h \
-  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
-  include/linux/lockdep.h include/linux/rwlock_types.h \
-  arch/arm64/include/asm/spinlock.h arch/arm64/include/asm/processor.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/seqlock.h fs/crypto/fscrypt_private.h \
-  include/linux/fscrypt.h include/linux/fs.h include/linux/wait_bit.h \
-  include/linux/wait.h include/uapi/linux/wait.h include/linux/kdev_t.h \
+  include/linux/percpu-defs.h include/linux/siphash.h \
+  include/linux/mount.h include/linux/nodemask.h include/linux/numa.h \
+  include/linux/spinlock.h include/linux/irqflags.h \
+  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
+  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
+  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
+  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
+  include/linux/bottom_half.h include/linux/spinlock_types.h \
+  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
+  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
+  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/linux/seqlock.h \
+  fs/crypto/fscrypt_private.h include/linux/fscrypt.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/wait.h \
+  include/uapi/linux/wait.h include/linux/kdev_t.h \
   include/uapi/linux/kdev_t.h include/linux/dcache.h \
   include/linux/rculist.h include/linux/rcupdate.h \
   include/linux/rcutree.h include/linux/rculist_bl.h \

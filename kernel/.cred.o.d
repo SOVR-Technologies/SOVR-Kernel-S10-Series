@@ -1,4 +1,4 @@
-cred.o: kernel/cred.c include/linux/kconfig.h \
+kernel/.tmp_cred.o: kernel/cred.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/export.h include/linux/cred.h include/linux/capability.h \
@@ -16,7 +16,8 @@ cred.o: kernel/cred.c include/linux/kconfig.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/linux/key.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
