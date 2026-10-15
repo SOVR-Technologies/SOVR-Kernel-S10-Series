@@ -21,7 +21,8 @@ compat.o: kernel/compat.c include/linux/kconfig.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/pid.h \
   include/linux/rculist.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/bitops.h include/linux/bits.h \
   arch/arm64/include/asm/bitops.h \

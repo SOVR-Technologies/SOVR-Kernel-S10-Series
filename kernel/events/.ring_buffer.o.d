@@ -17,10 +17,7 @@ ring_buffer.o: kernel/events/ring_buffer.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/byteorder.h \
   include/linux/byteorder/little_endian.h \
   include/uapi/linux/byteorder/little_endian.h include/linux/swab.h \
-  include/uapi/linux/swab.h include/linux/compiler.h \
-  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
-  include/linux/kasan-checks.h \
-  arch/arm64/include/generated/uapi/asm/swab.h \
+  include/uapi/linux/swab.h arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/asm/stack_pointer.h \
@@ -29,11 +26,14 @@ ring_buffer.o: kernel/events/ring_buffer.c include/linux/kconfig.h \
   include/linux/mmdebug.h include/linux/bug.h \
   arch/arm64/include/asm/bug.h include/linux/stringify.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
-  include/asm-generic/bug.h include/linux/kernel.h \
+  include/asm-generic/bug.h include/linux/compiler.h \
+  arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
+  include/linux/kasan-checks.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -49,11 +49,10 @@ ring_buffer.o: kernel/events/ring_buffer.c include/linux/kconfig.h \
   include/linux/typecheck.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/preempt.h include/linux/list.h include/linux/poison.h \
-  arch/arm64/include/generated/asm/preempt.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/preempt.h include/linux/list.h \
+  include/linux/poison.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \

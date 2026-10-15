@@ -1292,8 +1292,6 @@ static int drbg_seed(struct drbg_state *drbg, struct drbg_string *pers,
 		}
 		memcpy(entropy, buf + ENTROPY_BLOCK_LEN, entropylen);
 #else
-		/* Get seed from in-kernel /dev/urandom */
-#else
 		if (!rng_is_initialized())
 			new_seed_state = DRBG_SEED_STATE_PARTIAL;
 

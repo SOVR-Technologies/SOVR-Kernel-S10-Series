@@ -50,6 +50,7 @@ deps_kernel/time/jiffies.o := \
     $(wildcard include/config/arch/has/cache/line/size.h) \
   include/uapi/linux/kernel.h \
   include/uapi/linux/sysinfo.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \

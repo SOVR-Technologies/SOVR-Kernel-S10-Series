@@ -16,7 +16,8 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   include/linux/kasan-checks.h include/linux/types.h \
   include/uapi/linux/magic.h include/uapi/linux/major.h \
   include/linux/mount.h include/linux/list.h include/linux/poison.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -192,9 +193,10 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   include/linux/net.h include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
-  include/uapi/linux/net.h include/linux/textsearch.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/vmalloc.h \
-  include/linux/kasan.h include/net/checksum.h include/linux/uaccess.h \
+  include/linux/siphash.h include/uapi/linux/net.h \
+  include/linux/textsearch.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/net/checksum.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
@@ -231,11 +233,10 @@ inode.o: kernel/bpf/inode.c include/linux/kconfig.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \
-  include/uapi/linux/in6.h include/linux/siphash.h \
-  include/uapi/linux/if_ether.h include/linux/splice.h \
-  include/linux/pipe_fs_i.h include/uapi/linux/if_packet.h \
-  include/net/flow.h include/linux/cryptohash.h \
-  include/linux/set_memory.h \
+  include/uapi/linux/in6.h include/uapi/linux/if_ether.h \
+  include/linux/splice.h include/linux/pipe_fs_i.h \
+  include/uapi/linux/if_packet.h include/net/flow.h \
+  include/linux/cryptohash.h include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/linux/netdevice.h include/linux/delay.h \

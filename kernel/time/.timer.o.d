@@ -15,8 +15,8 @@ timer.o: kernel/time/timer.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -269,7 +269,8 @@ timer.o: kernel/time/timer.c include/linux/kconfig.h \
   include/linux/sched/nohz.h include/linux/sched/debug.h \
   include/linux/sched/clock.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
-  include/linux/prandom.h kernel/time/tick-internal.h \
-  kernel/time/timekeeping.h kernel/time/tick-sched.h \
-  include/trace/events/timer.h include/trace/define_trace.h \
-  include/trace/trace_events.h include/trace/perf.h
+  include/linux/prandom.h include/linux/siphash.h \
+  kernel/time/tick-internal.h kernel/time/timekeeping.h \
+  kernel/time/tick-sched.h include/trace/events/timer.h \
+  include/trace/define_trace.h include/trace/trace_events.h \
+  include/trace/perf.h

@@ -21,7 +21,8 @@ trace_printk.o: kernel/trace/trace_printk.c include/linux/kconfig.h \
   arch/arm64/include/asm/brk-imm.h include/asm-generic/bug.h \
   include/linux/kernel.h include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
-  include/linux/bits.h arch/arm64/include/asm/bitops.h \
+  include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
+  arch/arm64/include/asm/bitops.h \
   include/asm-generic/bitops/builtin-__ffs.h \
   include/asm-generic/bitops/builtin-ffs.h \
   include/asm-generic/bitops/builtin-__fls.h \
@@ -42,27 +43,26 @@ trace_printk.o: kernel/trace/trace_printk.c include/linux/kconfig.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/cache.h \
   include/uapi/linux/kernel.h include/uapi/linux/sysinfo.h \
-  include/uapi/linux/const.h arch/arm64/include/asm/cache.h \
-  arch/arm64/include/asm/cputype.h arch/arm64/include/asm/sysreg.h \
-  arch/arm64/include/asm/compiler.h include/linux/build_bug.h \
-  include/linux/mutex.h arch/arm64/include/asm/current.h \
-  include/linux/list.h include/linux/poison.h \
-  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
-  include/linux/lockdep.h include/linux/rwlock_types.h \
-  include/linux/atomic.h arch/arm64/include/asm/atomic.h \
-  arch/arm64/include/asm/lse.h arch/arm64/include/asm/alternative.h \
-  arch/arm64/include/asm/cpucaps.h arch/arm64/include/asm/insn.h \
-  arch/arm64/include/asm/atomic_lse.h arch/arm64/include/asm/cmpxchg.h \
-  include/asm-generic/atomic-long.h arch/arm64/include/asm/processor.h \
-  arch/arm64/include/asm/cpufeature.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/linux/jump_label.h \
-  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h include/asm-generic/ptrace.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/osq_lock.h \
-  include/linux/debug_locks.h include/linux/cpumask.h \
-  include/linux/threads.h include/linux/bitmap.h \
+  arch/arm64/include/asm/cache.h arch/arm64/include/asm/cputype.h \
+  arch/arm64/include/asm/sysreg.h arch/arm64/include/asm/compiler.h \
+  include/linux/build_bug.h include/linux/mutex.h \
+  arch/arm64/include/asm/current.h include/linux/list.h \
+  include/linux/poison.h include/linux/spinlock_types.h \
+  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
+  include/linux/rwlock_types.h include/linux/atomic.h \
+  arch/arm64/include/asm/atomic.h arch/arm64/include/asm/lse.h \
+  arch/arm64/include/asm/alternative.h arch/arm64/include/asm/cpucaps.h \
+  arch/arm64/include/asm/insn.h arch/arm64/include/asm/atomic_lse.h \
+  arch/arm64/include/asm/cmpxchg.h include/asm-generic/atomic-long.h \
+  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  include/asm-generic/ptrace.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
+  include/linux/cpumask.h include/linux/threads.h include/linux/bitmap.h \
   include/linux/nodemask.h include/linux/numa.h include/linux/fs.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/spinlock.h \
   include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \

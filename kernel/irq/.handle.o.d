@@ -15,8 +15,8 @@ handle.o: kernel/irq/handle.c include/linux/kconfig.h \
   include/uapi/linux/posix_types.h include/linux/stddef.h \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h include/linux/list.h \
-  include/linux/poison.h include/uapi/linux/const.h \
-  include/linux/kernel.h \
+  include/linux/poison.h include/linux/const.h \
+  include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
@@ -207,9 +207,9 @@ handle.o: kernel/irq/handle.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
   include/linux/random.h include/linux/once.h \
   include/uapi/linux/random.h include/linux/prandom.h \
-  include/linux/interrupt.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h \
+  include/linux/siphash.h include/linux/interrupt.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/kernel_stat.h \
   include/trace/events/irq.h include/linux/tracepoint.h \

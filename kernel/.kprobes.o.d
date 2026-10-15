@@ -16,7 +16,7 @@ kprobes.o: kernel/kprobes.c include/linux/kconfig.h \
   include/linux/kasan-checks.h include/linux/linkage.h \
   include/linux/stringify.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
-  include/linux/types.h include/linux/poison.h \
+  include/linux/types.h include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/bitops.h include/linux/bits.h \

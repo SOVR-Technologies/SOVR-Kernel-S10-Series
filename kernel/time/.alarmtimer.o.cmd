@@ -5,6 +5,7 @@ source_kernel/time/alarmtimer.o := kernel/time/alarmtimer.c
 deps_kernel/time/alarmtimer.o := \
     $(wildcard include/config/posix/timers.h) \
     $(wildcard include/config/rtc/class.h) \
+    $(wildcard include/config/high/res/timers.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
     $(wildcard include/config/enable/must/check.h) \
@@ -46,6 +47,7 @@ deps_kernel/time/alarmtimer.o := \
   include/uapi/linux/stddef.h \
   arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \
@@ -308,7 +310,6 @@ deps_kernel/time/alarmtimer.o := \
   include/linux/time64.h \
   include/uapi/linux/time.h \
   include/linux/hrtimer.h \
-    $(wildcard include/config/high/res/timers.h) \
     $(wildcard include/config/time/low/res.h) \
     $(wildcard include/config/timerfd.h) \
     $(wildcard include/config/debug/objects/timers.h) \
@@ -960,6 +961,7 @@ deps_kernel/time/alarmtimer.o := \
   arch/arm64/include/asm/ftrace.h \
   include/linux/cpu.h \
     $(wildcard include/config/pm/sleep/smp.h) \
+    $(wildcard include/config/arch/has/cpu/finalize/init.h) \
     $(wildcard include/config/hotplug/smt.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \

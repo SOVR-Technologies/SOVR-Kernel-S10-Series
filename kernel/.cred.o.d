@@ -1,4 +1,4 @@
-kernel/.tmp_cred.o: kernel/cred.c include/linux/kconfig.h \
+cred.o: kernel/cred.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/export.h include/linux/cred.h include/linux/capability.h \
