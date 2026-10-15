@@ -3,7 +3,6 @@ cmd_drivers/usb/storage/scsiglue.o := ccache clang -Wp,-MD,drivers/usb/storage/.
 source_drivers/usb/storage/scsiglue.o := drivers/usb/storage/scsiglue.c
 
 deps_drivers/usb/storage/scsiglue.o := \
-    $(wildcard include/config/usb/debug/detailed/log.h) \
   include/linux/compiler_types.h \
     $(wildcard include/config/have/arch/compiler/h.h) \
     $(wildcard include/config/enable/must/check.h) \
@@ -60,6 +59,7 @@ deps_drivers/usb/storage/scsiglue.o := \
   include/linux/poison.h \
     $(wildcard include/config/illegal/pointer/value.h) \
     $(wildcard include/config/page/poisoning/zero.h) \
+  include/linux/const.h \
   include/uapi/linux/const.h \
   include/linux/kernel.h \
     $(wildcard include/config/preempt/voluntary.h) \

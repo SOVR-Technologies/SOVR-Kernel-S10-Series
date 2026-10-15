@@ -1,7 +1,7 @@
-drivers/usb/dwc3/.tmp_gadget.o: drivers/usb/dwc3/gadget.c \
-  include/linux/kconfig.h include/generated/autoconf.h \
-  include/linux/compiler_types.h include/linux/compiler-gcc.h \
-  include/linux/compiler-clang.h include/linux/kernel.h \
+gadget.o: drivers/usb/dwc3/gadget.c include/linux/kconfig.h \
+  include/generated/autoconf.h include/linux/compiler_types.h \
+  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
