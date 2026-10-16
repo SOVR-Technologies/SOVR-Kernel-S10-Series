@@ -235,8 +235,8 @@ int elevator_init(struct request_queue *q, char *name)
 		 * to "none".
 		 */
 		if (q->mq_ops) {
-			if (q->nr_hw_queues == 1)
-				e = elevator_get(q, "mq-deadline", false);
+			/* SOVR v2.0: default to mq-deadline for blk-mq storage */
+			e = elevator_get(q, "mq-deadline", false);
 			if (!e)
 				return 0;
 		} else

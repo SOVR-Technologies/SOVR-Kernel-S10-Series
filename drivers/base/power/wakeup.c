@@ -587,11 +587,34 @@ static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
  *
  * It is safe to call this function from interrupt context.
  */
-/* SOVR Wakelock Blocker */
-char sovr_blocked_wakelocks[1024] = "wlan_wake;ssp_wake_lock;qbt2000_wakelock;";
+/* SOVR Wakelock Blocker v2.0 - Smart Notification Preserving Blocker */
+char sovr_blocked_wakelocks[1024] = "wlan_pno_wl;wlan_extscan_wl;wlan_nan_wake;";
 EXPORT_SYMBOL_GPL(sovr_blocked_wakelocks);
 DEFINE_SPINLOCK(sovr_wakelock_lock);
 EXPORT_SYMBOL_GPL(sovr_wakelock_lock);
+
+/* Permanent Whitelist: NEVER delay or block WhatsApp, Instagram, FCM, or telephony */
+static bool is_wakelock_protected(const char *name)
+{
+	static const char * const prot[] = {
+		"alarm", "gcm", "fcm", "whatsapp", "instagram",
+		"telephony", "ril", "radio", "sms", "mms",
+		"wlan_rx", "wlan_wake", "wlan_oob_irq",
+		"qbt2000", "sec-battery", "gpio_keys", "tsp",
+		NULL
+	};
+	int i;
+	const char *s;
+
+	for (i = 0; prot[i]; i++) {
+		size_t plen = strlen(prot[i]);
+		for (s = name; *s; s++) {
+			if (strncasecmp(s, prot[i], plen) == 0)
+				return true;
+		}
+	}
+	return false;
+}
 
 bool is_wakelock_blocked(const char *name)
 {
@@ -600,6 +623,10 @@ bool is_wakelock_blocked(const char *name)
 	size_t len;
 
 	if (!name || !*name)
+		return false;
+
+	/* 100% guarantee: protected notifications/telephony are NEVER blocked */
+	if (is_wakelock_protected(name))
 		return false;
 
 	len = strlen(name);

@@ -104,14 +104,14 @@ static struct impedance_table {
 	char imp_region[4];	/* impedance region */
 } imp_table = {
 	.hp_gain_table = {
-		{    0,      13,  6 },
-		{   14,      25, 12 },
-		{   26,      42, 16 },
-		{   43,     100, 20 },
-		{  101,     200, 22 },
-		{  201,     450, 24 },
-		{  451,    1000, 24 },
-		{ 1001, INT_MAX, 22 },
+		{    0,      13, 14 }, /* +4 dB clean analog boost */
+		{   14,      25, 20 }, /* +4 dB (earbuds / 16 ohm) */
+		{   26,      42, 24 }, /* +4 dB (headphones / 32 ohm) */
+		{   43,     100, 26 }, /* +3 dB */
+		{  101,     200, 30 }, /* +4 dB */
+		{  201,     450, 30 }, /* +3 dB */
+		{  451,    1000, 30 }, /* +3 dB */
+		{ 1001, INT_MAX, 32 }, /* +5 dB AUX / External Speakers line-out */
 	},
 };
 
@@ -476,6 +476,8 @@ static int beyond_madera_put_impedance_volsw(struct snd_kcontrol *kcontrol,
 
 	val = (unsigned int)(ucontrol->value.integer.value[0] & mask);
 	val += drvdata->hp_impedance_step;
+	if (val > (unsigned int)max)
+		val = (unsigned int)max; /* Prevent register overflow or digital clipping */
 	dev_info(card->dev, "SET GAIN %d by impedance, move to %d step\n",
 			val, drvdata->hp_impedance_step);
 
