@@ -412,7 +412,7 @@ static struct binder_buffer *binder_alloc_new_buf_locked(
 	size = max(size, sizeof(void *));
 
 #ifdef CONFIG_SAMSUNG_FREECESS
-	if (is_async && (alloc->free_async_space < 3*(size + sizeof(struct binder_buffer))
+	if (is_async && (alloc->free_async_space < 3 * size
 		|| (alloc->free_async_space < ((alloc->buffer_size/2)*9/10)))) {
 		rcu_read_lock();
 		p = find_task_by_vpid(alloc->pid);
@@ -422,8 +422,7 @@ static struct binder_buffer *binder_alloc_new_buf_locked(
 		}
 	}
 #endif
-	if (is_async &&
-	    alloc->free_async_space < size + sizeof(struct binder_buffer)) {
+	if (is_async && alloc->free_async_space < size) {
 		//binder_alloc_debug(BINDER_DEBUG_BUFFER_ALLOC,
 		//         "%d: binder_alloc_buf size %zd failed, no async space left\n",
 		//         alloc->pid, size);
@@ -543,7 +542,7 @@ static struct binder_buffer *binder_alloc_new_buf_locked(
 	buffer->async_transaction = is_async;
 	buffer->extra_buffers_size = extra_buffers_size;
 	if (is_async) {
-		alloc->free_async_space -= size + sizeof(struct binder_buffer);
+		alloc->free_async_space -= size;
 		if ((system_server_pid == alloc->pid) && (alloc->free_async_space <= 153600)) { // 150K
 			pr_info("%d: [free_size<150K] binder_alloc_buf size %zd async free %zd\n",
                                  alloc->pid, size, alloc->free_async_space);
