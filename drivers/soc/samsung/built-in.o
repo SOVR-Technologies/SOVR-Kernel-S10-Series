@@ -1,5 +1,5 @@
 !<thin>
-//                                              1940      `
+//                                              1962      `
 exynos-pmu.o/
 exynos-el3_mon.o/
 exynos-smc.o/
@@ -79,6 +79,8 @@ exynos_cpu_perf/exynos_perf_ncmemcpy.o/
 exynos_cpu_perf/exynos_perf_cpuidle.o/
 exynos_cpu_perf/exynos_perf_cpu.o/
 exynos_cpu_perf/exynos_perf_cpufreq.o/
+sovr_boot_booster.o/
+
 /0              0           0     0     644     146728    `
 /14             0           0     0     644     21432     `
 /32             0           0     0     644     119504    `
@@ -119,7 +121,7 @@ exynos_cpu_perf/exynos_perf_cpufreq.o/
 /659            0           0     0     644     137920    `
 /676            0           0     0     644     44096     `
 /696            0           0     0     644     221720    `
-/709            0           0     0     644     205104    `
+/709            0           0     0     644     205112    `
 /725            0           0     0     644     129728    `
 /744            0           0     0     644     304288    `
 /758            0           0     0     644     275656    `
@@ -158,3 +160,4 @@ exynos_cpu_perf/exynos_perf_cpufreq.o/
 /1827           0           0     0     644     142648    `
 /1866           0           0     0     644     1008      `
 /1901           0           0     0     644     168632    `
+/1940           0           0     0     644     195256    `

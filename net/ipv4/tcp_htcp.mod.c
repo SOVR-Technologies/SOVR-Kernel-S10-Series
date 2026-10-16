@@ -27,12 +27,12 @@ __attribute__((section("__versions"))) = {
 	{ 0xe4f89cb5, __VMLINUX_SYMBOL_STR(module_layout) },
 	{ 0xd2efe4ad, __VMLINUX_SYMBOL_STR(param_ops_int) },
 	{ 0xf1969a8e, __VMLINUX_SYMBOL_STR(__usecs_to_jiffies) },
-	{ 0x41d45301, __VMLINUX_SYMBOL_STR(tcp_reno_undo_cwnd) },
-	{ 0xf2a982a0, __VMLINUX_SYMBOL_STR(tcp_slow_start) },
+	{ 0x67430f63, __VMLINUX_SYMBOL_STR(tcp_reno_undo_cwnd) },
+	{ 0xac262690, __VMLINUX_SYMBOL_STR(tcp_slow_start) },
 	{ 0x2df50b0, __VMLINUX_SYMBOL_STR(jiffies) },
 	{ 0xdcb764ad, __VMLINUX_SYMBOL_STR(memset) },
-	{ 0xad4a24ef, __VMLINUX_SYMBOL_STR(tcp_unregister_congestion_control) },
-	{ 0xf8fcd13d, __VMLINUX_SYMBOL_STR(tcp_register_congestion_control) },
+	{ 0x7513eb21, __VMLINUX_SYMBOL_STR(tcp_unregister_congestion_control) },
+	{ 0xc96f3e48, __VMLINUX_SYMBOL_STR(tcp_register_congestion_control) },
 };
 
 static const char __module_depends[]

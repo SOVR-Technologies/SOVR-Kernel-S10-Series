@@ -1,5 +1,5 @@
 !<thin>
-//                                              222       `
+//                                              470       `
 first_file_asm.o/
 sha1-ce-glue.o/
 sha1-ce-core.o/
@@ -9,11 +9,26 @@ aes-ce-core.o/
 aes-ce-glue.o/
 aes-glue-ce.o/
 aes-ce.o/
+ghash-ce-glue.o/
+ghash-ce-core.o/
 last_file_asm.o/
+aes-ce-ccm-glue.o/
+aes-ce-ccm-core.o/
+aes-glue-neon.o/
+aes-neon.o/
 sha256-glue.o/
 sha256-core.o/
 aes-cipher-core.o/
 aes-cipher-glue.o/
+aes-neonbs-core.o/
+aes-neonbs-glue.o/
+crc32-ce-core.o/
+crc32-ce-glue.o/
+sha512-glue.o/
+sha512-core.o/
+chacha20-neon-core.o/
+chacha20-neon-glue.o/
+
 /0              0           0     0     644     3528      `
 /18             0           0     0     644     153960    `
 /34             0           0     0     644     2824      `
@@ -23,8 +38,22 @@ aes-cipher-glue.o/
 /97             0           0     0     644     78192     `
 /112            0           0     0     644     197216    `
 /127            0           0     0     644     6224      `
-/137            0           0     0     644     3512      `
-/154            0           0     0     644     162184    `
-/169            0           0     0     644     11120     `
-/184            0           0     0     644     4976      `
-/203            0           0     0     644     71264     `
+/137            0           0     0     644     190416    `
+/154            0           0     0     644     3760      `
+/171            0           0     0     644     3512      `
+/188            0           0     0     644     167456    `
+/207            0           0     0     644     3096      `
+/226            0           0     0     644     198488    `
+/243            0           0     0     644     6600      `
+/255            0           0     0     644     162184    `
+/270            0           0     0     644     11120     `
+/285            0           0     0     644     4976      `
+/304            0           0     0     644     71264     `
+/323            0           0     0     644     8160      `
+/342            0           0     0     644     175552    `
+/361            0           0     0     644     2936      `
+/378            0           0     0     644     152632    `
+/395            0           0     0     644     150720    `
+/410            0           0     0     644     7256      `
+/425            0           0     0     644     3456      `
+/447            0           0     0     644     145360    `

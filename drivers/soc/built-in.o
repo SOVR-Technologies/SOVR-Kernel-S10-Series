@@ -1,5 +1,5 @@
 !<thin>
-//                                              2572      `
+//                                              2602      `
 samsung/exynos-pmu.o/
 samsung/exynos-el3_mon.o/
 samsung/exynos-smc.o/
@@ -79,6 +79,8 @@ samsung/exynos_cpu_perf/exynos_perf_ncmemcpy.o/
 samsung/exynos_cpu_perf/exynos_perf_cpuidle.o/
 samsung/exynos_cpu_perf/exynos_perf_cpu.o/
 samsung/exynos_cpu_perf/exynos_perf_cpufreq.o/
+samsung/sovr_boot_booster.o/
+
 /0              0           0     0     644     146728    `
 /22             0           0     0     644     21432     `
 /48             0           0     0     644     119504    `
@@ -119,7 +121,7 @@ samsung/exynos_cpu_perf/exynos_perf_cpufreq.o/
 /955            0           0     0     644     137920    `
 /980            0           0     0     644     44096     `
 /1008           0           0     0     644     221720    `
-/1029           0           0     0     644     205104    `
+/1029           0           0     0     644     205112    `
 /1053           0           0     0     644     129728    `
 /1080           0           0     0     644     304288    `
 /1102           0           0     0     644     275656    `
@@ -158,3 +160,4 @@ samsung/exynos_cpu_perf/exynos_perf_cpufreq.o/
 /2435           0           0     0     644     142648    `
 /2482           0           0     0     644     1008      `
 /2525           0           0     0     644     168632    `
+/2572           0           0     0     644     195256    `
