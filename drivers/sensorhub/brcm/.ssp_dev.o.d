@@ -1,7 +1,8 @@
-ssp_dev.o: drivers/sensorhub/brcm/ssp_dev.c include/linux/kconfig.h \
-  include/generated/autoconf.h include/linux/compiler_types.h \
-  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  drivers/sensorhub/brcm/ssp.h include/linux/kernel.h \
+drivers/sensorhub/brcm/.tmp_ssp_dev.o: drivers/sensorhub/brcm/ssp_dev.c \
+  include/linux/kconfig.h include/generated/autoconf.h \
+  include/linux/compiler_types.h include/linux/compiler-gcc.h \
+  include/linux/compiler-clang.h drivers/sensorhub/brcm/ssp.h \
+  include/linux/kernel.h \
   /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
