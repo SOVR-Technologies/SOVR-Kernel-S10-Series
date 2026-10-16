@@ -644,6 +644,7 @@ void sugov_update_rate_limit_us(struct cpufreq_policy *policy,
 {
 	struct sugov_policy *sg_policy;
 	struct sugov_tunables *tunables;
+	unsigned int up_us;
 
 	sg_policy = policy->governor_data;
 	if (!sg_policy)
@@ -653,10 +654,15 @@ void sugov_update_rate_limit_us(struct cpufreq_policy *policy,
 	if (!tunables)
 		return;
 
-	tunables->up_rate_limit_us = (unsigned int)(up_rate_limit_ms * USEC_PER_MSEC);
+	/* SOVR: Clamp up rate limit to 500us for instantaneous UI responsiveness */
+	up_us = (unsigned int)(up_rate_limit_ms * USEC_PER_MSEC);
+	if (up_us > 500)
+		up_us = 500;
+
+	tunables->up_rate_limit_us = up_us;
 	tunables->down_rate_limit_us = (unsigned int)(down_rate_limit_ms * USEC_PER_MSEC);
 
-	sg_policy->up_rate_delay_ns = up_rate_limit_ms * NSEC_PER_MSEC;
+	sg_policy->up_rate_delay_ns = (u64)up_us * NSEC_PER_USEC;
 	sg_policy->down_rate_delay_ns = down_rate_limit_ms * NSEC_PER_MSEC;
 
 	update_min_rate_limit_ns(sg_policy);

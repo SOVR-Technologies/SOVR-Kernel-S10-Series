@@ -67,16 +67,24 @@ void ib_set_booster(int *qos_values)
 	int res_type = 0;
 
 	for (res_type = 0; res_type < MAX_RES_COUNT; res_type++) {
-		pr_info(" ib_set_booster qos_values[%d] : %d", res_type, qos_values[res_type]);
+		pr_debug(" ib_set_booster qos_values[%d] : %d\n", res_type, qos_values[res_type]);
 		value = qos_values[res_type];
 
 		if (value <= 0)
 			continue;
 
+		/* SOVR Touch Booster Enhancements: Ensure responsive boost floors on touch */
+		if (res_type == 0 && value < 1248000)
+			value = 1248000; /* Boost M4 Cheetah to at least 1.25 GHz */
+		else if (res_type == 1 && value < 1404000)
+			value = 1404000; /* Boost A75 mid cores to at least 1.40 GHz */
+		else if (res_type == 3 && value < 1352000)
+			value = 1352000; /* Boost MIF memory bus to at least 1.35 GHz */
+
 		if (informations[res_type].qos) {
-			pm_qos_update_request(informations[res_type].qos, qos_values[res_type]);
+			pm_qos_update_request(informations[res_type].qos, value);
 		} else {
-			informations[res_type].set_func(qos_values[res_type]);
+			informations[res_type].set_func(value);
 		}
 	}
 }
@@ -89,7 +97,7 @@ void ib_release_booster(int res_id)
 		informations[res_id].set_func(informations[res_id].release_value);
 	}
 
-	pr_info("ib_release_booster %d value : %d", res_id, informations[res_id].release_value);
+	pr_debug("ib_release_booster %d value : %d\n", res_id, informations[res_id].release_value);
 }
 
 void input_booster_init_vendor(int *release_val)

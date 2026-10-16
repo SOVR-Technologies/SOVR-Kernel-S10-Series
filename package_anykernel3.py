@@ -8,7 +8,7 @@ import glob
 KERNEL_DIR = "/home/rui/kernel_s10"
 AK3_DIR = os.path.join(KERNEL_DIR, "anykernel3")
 IMAGE_SRC = os.path.join(KERNEL_DIR, "arch/arm64/boot/Image")
-ZIP_OUT_NAME = "SOVR-Kernel-v1.3-beyond2lte.zip"
+ZIP_OUT_NAME = "SOVR-Kernel-v1.4-beyond2lte.zip"
 OUT_WINDOWS_DIR = "/mnt/d/Kernels/SOVR S10/out"
 
 BANNER_TEXT = """==========================================
