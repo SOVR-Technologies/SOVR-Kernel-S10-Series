@@ -139,7 +139,6 @@ kernel/drivers/input/touchscreen/sec_ts/y771/sec_ts_ioctl.ko
 kernel/drivers/input/serio/serio.ko
 kernel/drivers/input/serio/libps2.ko
 kernel/drivers/iommu/iova.ko
-kernel/drivers/kernelsu/kernelsu.ko
 kernel/drivers/leds/led-class.ko
 kernel/drivers/leds/trigger/ledtrig-timer.ko
 kernel/drivers/leds/trigger/ledtrig-oneshot.ko

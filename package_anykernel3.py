@@ -1,37 +1,52 @@
 #!/usr/bin/env python3
 import os
+import sys
 import shutil
 import zipfile
 import subprocess
 import glob
+import argparse
 
 KERNEL_DIR = "/home/rui/kernel_s10"
 AK3_DIR = os.path.join(KERNEL_DIR, "anykernel3")
 IMAGE_SRC = os.path.join(KERNEL_DIR, "arch/arm64/boot/Image")
-ZIP_OUT_NAME = "SOVR-Kernel-v2.0-beyond2lte.zip"
 OUT_WINDOWS_DIR = "/mnt/d/Kernels/SOVR S10/out"
 
 BANNER_TEXT = """==========================================
     _____ _____  _    _ _____  
    / ____/ __ \ | |  | |  __ \ 
-  | (___| |  | || |  | | |__) |
-   \___ \| |  | || |  | |  _  / 
+  | (___| |  | || |  | |  _  / 
    ____) | |__| |\ \_/ /| | \ \ 
   |_____/ \____/  \___/ |_|  \_\
 ==========================================
          S O V R   K E R N E L
     Samsung Galaxy S10+ (Exynos 9820)
-       Base: 4.14.113 Stock Clean
+       Base: 4.14.357-openela LTS
 ==========================================
 """
 
-ANYKERNEL_SH = """# AnyKernel3 Ramdisk Mod Script
+def generate_anykernel_sh(variant="oneui"):
+    if variant == "lineageos":
+        kernel_str = "SOVR Kernel v2.2 (LineageOS / AOSP) - Galaxy S10+"
+        ksu_block = ""
+    else:
+        kernel_str = "SOVR Kernel v2.2 (OneUI + KSU 3.4.2) - Galaxy S10+"
+        ksu_block = """
+if [ -d "/data/adb/modules" ]; then
+    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
+    mkdir -p /data/adb/modules/sovr_led;
+    cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
+    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
+fi;
+"""
+
+    return f"""# AnyKernel3 Ramdisk Mod Script
 # SOVR Kernel for Samsung Galaxy S10+ (beyond2lte / exynos9820)
 
 ## AnyKernel setup
 # begin properties
-properties() { '
-kernel.string=SOVR Kernel v2.0 - Galaxy S10+
+properties() {{ '
+kernel.string={kernel_str}
 do.devicecheck=0
 do.modules=0
 do.systemless=1
@@ -49,7 +64,7 @@ device.name9=SM-G973F
 device.name10=SM-G970F
 supported.versions=
 supported.patchlevels=
-'; } # end properties
+'; }} # end properties
 
 # shell variables
 block=/dev/block/by-name/boot;
@@ -67,7 +82,7 @@ $bin/busybox fstrim -v /data 2>/dev/null;
 ui_print "  • Desempaquetando boot.img existente...";
 split_boot;
 
-# Hardware & fstab suffix fixes for One UI 5/6 and modern Android init
+# Hardware & fstab suffix fixes for One UI and modern AOSP / LineageOS init
 patch_cmdline "androidboot.fstab_suffix" "androidboot.fstab_suffix=exynos9820";
 patch_cmdline "androidboot.hardware" "androidboot.hardware=exynos9820";
 
@@ -77,20 +92,34 @@ fi;
 
 ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;
-
-if [ -d "/data/adb/modules" ]; then
-    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
-    mkdir -p /data/adb/modules/sovr_led;
-    cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
-    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
-fi;
-
-ui_print "  • Instalación completada con éxito.";
+{ksu_block}
+ui_print "  • ¡Instalación completada con éxito!";
 ## end boot install
 """
 
 def main():
-    print("=== Empaquetando SOVR Kernel con AnyKernel3 ===")
+    parser = argparse.ArgumentParser(description="Empaquetador AnyKernel3 para SOVR Kernel")
+    parser.add_argument("--variant", choices=["oneui", "lineageos"], default=None,
+                        help="Variante de kernel: oneui o lineageos")
+    args = parser.parse_args()
+
+    variant = args.variant
+    if not variant:
+        cfg_file = os.path.join(KERNEL_DIR, ".config")
+        if not os.path.isfile(cfg_file):
+            cfg_file = os.path.join(KERNEL_DIR, "arch/arm64/configs/exynos9820-beyond2lte_defconfig")
+        with open(cfg_file) as f:
+            cfg_data = f.read()
+        if "LineageOS" in cfg_data or "# CONFIG_KSU is not set" in cfg_data:
+            variant = "lineageos"
+        else:
+            variant = "oneui" 
+    if variant == "lineageos":
+        zip_name = "SOVR-Kernel-v2.2-LineageOS-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v2.2 para LineageOS / AOSP (Sin KSU) ===")
+    else:
+        zip_name = "SOVR-Kernel-v2.2-OneUI-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v2.2 para One UI 4 (Con KSU Next v3.4.2) ===")
     
     if not os.path.isfile(IMAGE_SRC):
         print(f"[-] Error: No se encontró el binario del kernel en {IMAGE_SRC}")
@@ -109,7 +138,7 @@ def main():
         f.write(BANNER_TEXT)
         
     with open(os.path.join(AK3_DIR, "anykernel.sh"), "w", encoding="utf-8") as f:
-        f.write(ANYKERNEL_SH)
+        f.write(generate_anykernel_sh(variant))
 
     # Clean unused files
     for clean_item in [".git", "README.md", "version", "modules"]:
@@ -119,8 +148,14 @@ def main():
         elif os.path.isfile(p):
             os.remove(p)
 
+    # If LineageOS, do not include ksu_module in ZIP
+    if variant == "lineageos":
+        ksu_mod = os.path.join(AK3_DIR, "ksu_module")
+        if os.path.exists(ksu_mod):
+            shutil.rmtree(ksu_mod)
+
     # Create ZIP archive
-    zip_path_wsl = os.path.join(OUT_WINDOWS_DIR, ZIP_OUT_NAME)
+    zip_path_wsl = os.path.join(OUT_WINDOWS_DIR, zip_name)
     print(f"[*] Creando archivo zip flasheable: {zip_path_wsl}...")
     
     if os.path.exists(zip_path_wsl):
@@ -132,9 +167,13 @@ def main():
         print("[-] Error creando el archivo zip")
         return False
 
+    if variant == "oneui":
+        general_zip = os.path.join(OUT_WINDOWS_DIR, "SOVR-Kernel-v2.2-beyond2lte.zip")
+        shutil.copy2(zip_path_wsl, general_zip)
+
     size_mb = os.path.getsize(zip_path_wsl) / (1024 * 1024)
     print(f"[V] ¡ZIP GENERADO CON ÉXITO! ({size_mb:.2f} MB)")
-    print(f"    Ruta en Windows: D:\\Kernels\\SOVR S10\\out\\{ZIP_OUT_NAME}")
+    print(f"    Ruta en Windows: D:\\Kernels\\SOVR S10\\out\\{zip_name}")
     return True
 
 if __name__ == "__main__":

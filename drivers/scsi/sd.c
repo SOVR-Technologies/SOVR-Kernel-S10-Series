@@ -44,6 +44,7 @@
 #include <linux/interrupt.h>
 #include <linux/init.h>
 #include <linux/blkdev.h>
+#include <linux/blk-mq.h>
 #include <linux/backing-dev.h>
 #include <linux/blkpg.h>
 #include <linux/delay.h>
@@ -3868,11 +3869,16 @@ static void sd_shutdown(struct device *dev)
 	}
 
 	if (sdp->host->by_ufs) {
-		spin_lock_irqsave(q->queue_lock, flags);
-		queue_flag_set(QUEUE_FLAG_DYING, q);
-		__blk_drain_queue(q, true);
-		queue_flag_set(QUEUE_FLAG_DEAD, q);
-		spin_unlock_irqrestore(q->queue_lock, flags);
+		if (q->mq_ops) {
+			blk_mq_freeze_queue(q);
+			blk_mq_quiesce_queue(q);
+		} else {
+			spin_lock_irqsave(q->queue_lock, flags);
+			queue_flag_set(QUEUE_FLAG_DYING, q);
+			__blk_drain_queue(q, true);
+			queue_flag_set(QUEUE_FLAG_DEAD, q);
+			spin_unlock_irqrestore(q->queue_lock, flags);
+		}
 	}
 }
 

@@ -1,5 +1,5 @@
 !<thin>
-//                                              52978     `
+//                                              51608     `
 irqchip/irqchip.o/
 irqchip/exynos-combiner.o/
 irqchip/irq-madera.o/
@@ -1605,38 +1605,6 @@ samsung/sec_dump_sink.o/
 security/samsung/tzic/tzic64.o/
 security/samsung/tzic/tzic_tzdev.o/
 spu_verify/spu-sign-verify.o/
-../KernelSU-Next/kernel/core/init.o/
-../KernelSU-Next/kernel/compat/kernel_compat.o/
-../KernelSU-Next/kernel/feature/kernel_umount.o/
-../KernelSU-Next/kernel/feature/sulog.o/
-../KernelSU-Next/kernel/feature/sucompat.o/
-../KernelSU-Next/kernel/hook/hook_manager.o/
-../KernelSU-Next/kernel/hook/lsm_hooks.o/
-../KernelSU-Next/kernel/hook/setuid_hook.o/
-../KernelSU-Next/kernel/extras.o/
-../KernelSU-Next/kernel/infra/file_wrapper.o/
-../KernelSU-Next/kernel/infra/event_queue.o/
-../KernelSU-Next/kernel/infra/seccomp_cache.o/
-../KernelSU-Next/kernel/infra/su_mount_ns.o/
-../KernelSU-Next/kernel/manager/apk_sign.o/
-../KernelSU-Next/kernel/manager/throne_tracker.o/
-../KernelSU-Next/kernel/manager/pkg_observer.o/
-../KernelSU-Next/kernel/policy/allowlist.o/
-../KernelSU-Next/kernel/policy/app_profile.o/
-../KernelSU-Next/kernel/policy/feature.o/
-../KernelSU-Next/kernel/runtime/boot_event.o/
-../KernelSU-Next/kernel/runtime/ksud_integration.o/
-../KernelSU-Next/kernel/selinux/selinux.o/
-../KernelSU-Next/kernel/selinux/rules.o/
-../KernelSU-Next/kernel/selinux/sepolicy.o/
-../KernelSU-Next/kernel/sulog/event.o/
-../KernelSU-Next/kernel/sulog/fd.o/
-../KernelSU-Next/kernel/supercall/dispatch.o/
-../KernelSU-Next/kernel/supercall/perm.o/
-../KernelSU-Next/kernel/supercall/supercall.o/
-../KernelSU-Next/kernel/feature/adb_root.o/
-../KernelSU-Next/kernel/feature/selinux_hide.o/
-
 /0              0           0     0     644     3936      `
 /19             0           0     0     644     153440    `
 /46             0           0     0     644     198528    `
@@ -2029,13 +1997,13 @@ spu_verify/spu-sign-verify.o/
 /12710          0           0     0     644     190248    `
 /12757          0           0     0     644     211880    `
 /12804          0           0     0     644     133200    `
-/12845          0           0     0     644     157400    `
+/12845          0           0     0     644     157320    `
 /12889          0           0     0     644     198008    `
 /12925          0           0     0     644     222192    `
 /12963          0           0     0     644     225040    `
 /13007          0           0     0     644     9152      `
 /13046          0           0     0     644     220216    `
-/13091          0           0     0     644     207616    `
+/13091          0           0     0     644     207448    `
 /13128          0           0     0     644     232216    `
 /13171          0           0     0     644     189104    `
 /13217          0           0     0     644     143384    `
@@ -2111,7 +2079,7 @@ spu_verify/spu-sign-verify.o/
 /15158          0           0     0     644     157928    `
 /15182          0           0     0     644     164848    `
 /15202          0           0     0     644     163128    `
-/15223          0           0     0     644     298440    `
+/15223          0           0     0     644     298456    `
 /15246          0           0     0     644     121656    `
 /15261          0           0     0     644     552488    `
 /15283          0           0     0     644     187744    `
@@ -2128,8 +2096,8 @@ spu_verify/spu-sign-verify.o/
 /15551          0           0     0     644     171992    `
 /15573          0           0     0     644     212296    `
 /15586          0           0     0     644     395712    `
-/15600          0           0     0     644     120824    `
-/15620          0           0     0     644     607808    `
+/15600          0           0     0     644     121104    `
+/15620          0           0     0     644     607816    `
 /15643          0           0     0     644     184408    `
 /15665          0           0     0     644     190368    `
 /15689          0           0     0     644     195408    `
@@ -2243,7 +2211,7 @@ spu_verify/spu-sign-verify.o/
 /18258          0           0     0     644     260096    `
 /18285          0           0     0     644     42056     `
 /18310          0           0     0     644     227912    `
-/18337          0           0     0     644     465992    `
+/18337          0           0     0     644     466264    `
 /18348          0           0     0     644     259112    `
 /18375          0           0     0     644     624216    `
 /18386          0           0     0     644     214592    `
@@ -2444,7 +2412,7 @@ spu_verify/spu-sign-verify.o/
 /24490          0           0     0     644     315752    `
 /24532          0           0     0     644     249896    `
 /24553          0           0     0     644     155552    `
-/24575          0           0     0     644     382728    `
+/24575          0           0     0     644     382912    `
 /24590          0           0     0     644     131984    `
 /24612          0           0     0     644     155568    `
 /24630          0           0     0     644     151296    `
@@ -3058,7 +3026,7 @@ spu_verify/spu-sign-verify.o/
 /46126          0           0     0     644     166912    `
 /46159          0           0     0     644     251296    `
 /46178          0           0     0     644     149080    `
-/46216          0           0     0     644     336280    `
+/46216          0           0     0     644     336344    `
 /46249          0           0     0     644     131232    `
 /46278          0           0     0     644     812448    `
 /46304          0           0     0     644     398128    `
@@ -3242,34 +3210,3 @@ spu_verify/spu-sign-verify.o/
 /51510          0           0     0     644     152336    `
 /51542          0           0     0     644     7800      `
 /51578          0           0     0     644     181152    `
-/51608          0           0     0     644     290584    `
-/51645          0           0     0     644     261040    `
-/51693          0           0     0     644     291544    `
-/51742          0           0     0     644     9944      `
-/51783          0           0     0     644     301936    `
-/51827          0           0     0     644     5296      `
-/51872          0           0     0     644     277040    `
-/51914          0           0     0     644     255344    `
-/51958          0           0     0     644     17104     `
-/51992          0           0     0     644     329768    `
-/52038          0           0     0     644     119768    `
-/52083          0           0     0     644     1008      `
-/52130          0           0     0     644     166320    `
-/52175          0           0     0     644     265880    `
-/52219          0           0     0     644     191200    `
-/52269          0           0     0     644     113816    `
-/52317          0           0     0     644     333952    `
-/52361          0           0     0     644     291416    `
-/52407          0           0     0     644     16928     `
-/52449          0           0     0     644     86320     `
-/52495          0           0     0     644     350416    `
-/52547          0           0     0     644     299608    `
-/52590          0           0     0     644     321536    `
-/52631          0           0     0     644     74848     `
-/52675          0           0     0     644     296432    `
-/52714          0           0     0     644     92840     `
-/52750          0           0     0     644     391216    `
-/52796          0           0     0     644     87424     `
-/52838          0           0     0     644     306648    `
-/52885          0           0     0     644     308224    `
-/52929          0           0     0     644     4880      `

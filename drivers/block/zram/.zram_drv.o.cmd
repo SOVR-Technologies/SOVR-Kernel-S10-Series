@@ -3,8 +3,8 @@ cmd_drivers/block/zram/zram_drv.o := ccache clang -Wp,-MD,drivers/block/zram/.zr
 source_drivers/block/zram/zram_drv.o := drivers/block/zram/zram_drv.c
 
 deps_drivers/block/zram/zram_drv.o := \
-    $(wildcard include/config/crypto/lz4.h) \
     $(wildcard include/config/crypto/zstd.h) \
+    $(wildcard include/config/crypto/lz4.h) \
     $(wildcard include/config/zram/writeback.h) \
     $(wildcard include/config/zram/lru/writeback.h) \
     $(wildcard include/config/zram/lru/writeback/limit.h) \

@@ -1073,6 +1073,19 @@ static int exynos_devfreq_parse_dt(struct device_node *np, struct exynos_devfreq
 	data->max_freq = freq_array[4];
 	data->reboot_freq = freq_array[5];
 
+#if defined(CONFIG_ECT)
+	/* SOVR v2.1: Raise NPU minimum floor to 334 MHz (eliminate sluggish 167 MHz tier) */
+	if (devfreq_domain_name && !strcmp(devfreq_domain_name, "dvfs_npu")) {
+		if (data->min_freq < 334000)
+			data->min_freq = 334000;
+		if (data->default_qos < 334000)
+			data->default_qos = 334000;
+		if (data->devfreq_profile.initial_freq < 334000)
+			data->devfreq_profile.initial_freq = 334000;
+		pr_info("SOVR: dvfs_npu floor raised to %u kHz\n", data->min_freq);
+	}
+#endif
+
 	if (of_property_read_u32_array(np, "boot_info", (u32 *)&boot_array,
 				       (size_t)(ARRAY_SIZE(boot_array)))) {
 		data->boot_qos_timeout = 0;

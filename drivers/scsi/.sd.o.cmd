@@ -940,6 +940,8 @@ deps_drivers/scsi/sd.o := \
   include/linux/blk-crypt.h \
   include/linux/elevator.h \
   include/linux/hashtable.h \
+  include/linux/blk-mq.h \
+  include/linux/sbitmap.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
   include/linux/blk-cgroup.h \
@@ -1029,8 +1031,6 @@ deps_drivers/scsi/sd.o := \
   include/xen/arm/hypervisor.h \
   include/scsi/scsi_device.h \
   include/scsi/scsi_request.h \
-  include/linux/blk-mq.h \
-  include/linux/sbitmap.h \
   include/scsi/scsi_dbg.h \
     $(wildcard include/config/scsi/constants.h) \
   include/scsi/scsi_driver.h \

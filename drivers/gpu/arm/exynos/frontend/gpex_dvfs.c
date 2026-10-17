@@ -82,7 +82,8 @@ static void gpex_dvfs_context_init(struct device **dev)
 	}
 
 	dvfs.gpu_dvfs_config_clock = gpexbe_devicetree_get_int(gpu_dvfs_bl_config_clock);
-	dvfs.polling_speed = gpexbe_devicetree_get_int(gpu_dvfs_polling_time);
+	/* SOVR v2.1: 15ms frame-by-frame polling speed (66.6Hz) */
+	dvfs.polling_speed = 15;
 }
 
 static int gpu_dvfs_calculate_env_data()

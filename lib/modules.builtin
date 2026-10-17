@@ -3,6 +3,7 @@ kernel/lib/crc-ccitt.ko
 kernel/lib/crc16.ko
 kernel/lib/crc32.ko
 kernel/lib/libcrc32c.ko
+kernel/lib/xxhash.ko
 kernel/lib/ts_kmp.ko
 kernel/lib/ts_bm.ko
 kernel/lib/ts_fsm.ko
@@ -19,3 +20,5 @@ kernel/lib/reed_solomon/reed_solomon.ko
 kernel/lib/xz/xz_dec.ko
 kernel/lib/zlib_deflate/zlib_deflate.ko
 kernel/lib/zlib_inflate/zlib_inflate.ko
+kernel/lib/zstd/zstd_compress.ko
+kernel/lib/zstd/zstd_decompress.ko

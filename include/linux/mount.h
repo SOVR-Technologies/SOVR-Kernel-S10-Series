@@ -108,4 +108,9 @@ extern unsigned int sysctl_mount_max;
 
 extern bool path_is_mountpoint(const struct path *path);
 
+#ifdef CONFIG_RKP_NS_PROT
+extern void rkp_set_mnt_flags(struct vfsmount *mnt, int flags);
+extern void rkp_reset_mnt_flags(struct vfsmount *mnt, int flags);
+#endif
+
 #endif /* _LINUX_MOUNT_H */

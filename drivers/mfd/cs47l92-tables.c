@@ -261,7 +261,7 @@ static const struct reg_default cs47l92_reg_default[] = {
 	{ 0x0000032f, 0x0000 }, /* R815 (0x32f) - IN4R Rate Control */
 	{ 0x00000400, 0x0000 }, /* R1024 (0x400) - Output Enables 1 */
 	{ 0x00000408, 0x0040 }, /* R1032 (0x408) - Output Rate 1 */
-	{ 0x00000409, 0x0022 }, /* R1033 (0x409) - Output Volume Ramp */
+	{ 0x00000409, 0x0033 }, /* R1033 (0x409) - Output Volume Ramp: 2ms/6dB smooth fade */
 	{ 0x00000410, 0x0080 }, /* R1040 (0x410) - Output Path Config 1L */
 	{ 0x00000411, 0x0180 }, /* R1041 (0x411) - DAC Digital Volume 1L */
 	{ 0x00000412, 0x0005 }, /* R1042 (0x412) - Output Path Config 1 */
