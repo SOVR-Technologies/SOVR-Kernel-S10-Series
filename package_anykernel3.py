@@ -29,6 +29,7 @@ def generate_anykernel_sh(variant="oneui"):
     if variant == "lineageos":
         kernel_str = "SOVR Kernel v2.2 (LineageOS / AOSP) - Galaxy S10+"
         ksu_block = ""
+        cmdline_block = "# Preserving LineageOS native cmdline"
     else:
         kernel_str = "SOVR Kernel v2.2 (OneUI + KSU 3.4.2) - Galaxy S10+"
         ksu_block = """
@@ -39,6 +40,13 @@ if [ -d "/data/adb/modules" ]; then
     chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
 fi;
 """
+        cmdline_block = """# Hardware & fstab suffix fixes for One UI
+patch_cmdline "androidboot.fstab_suffix" "androidboot.fstab_suffix=exynos9820";
+patch_cmdline "androidboot.hardware" "androidboot.hardware=exynos9820";
+
+if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
+    cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
+fi;"""
 
     return f"""# AnyKernel3 Ramdisk Mod Script
 # SOVR Kernel for Samsung Galaxy S10+ (beyond2lte / exynos9820)
@@ -69,7 +77,7 @@ supported.patchlevels=
 # shell variables
 block=/dev/block/by-name/boot;
 is_slot_device=0;
-ramdisk_compression=none;
+ramdisk_compression=auto;
 
 ## AnyKernel methods (DO NOT CHANGE)
 . tools/ak3-core.sh;
@@ -82,13 +90,7 @@ $bin/busybox fstrim -v /data 2>/dev/null;
 ui_print "  • Desempaquetando boot.img existente...";
 split_boot;
 
-# Hardware & fstab suffix fixes for One UI and modern AOSP / LineageOS init
-patch_cmdline "androidboot.fstab_suffix" "androidboot.fstab_suffix=exynos9820";
-patch_cmdline "androidboot.hardware" "androidboot.hardware=exynos9820";
-
-if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
-    cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
-fi;
+{cmdline_block}
 
 ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;

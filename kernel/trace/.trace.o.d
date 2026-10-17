@@ -129,8 +129,7 @@ trace.o: kernel/trace/trace.c include/linux/kconfig.h \
   include/linux/static_key.h include/linux/memremap.h \
   include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/fs.h \
@@ -201,9 +200,13 @@ trace.o: kernel/trace/trace.c include/linux/kconfig.h \
   include/uapi/asm-generic/poll.h include/generated/utsrelease.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/kref.h \
-  include/linux/blk_types.h include/linux/bvec.h \
-  include/linux/kallsyms.h include/linux/debugfs.h \
-  include/linux/tracefs.h include/linux/pagemap.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/cgroup.h \
+  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
+  include/linux/kernfs.h include/linux/idr.h include/linux/ns_common.h \
+  include/linux/nsproxy.h include/linux/user_namespace.h \
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h include/linux/bio.h \
   include/linux/highmem.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
   include/linux/context_tracking_state.h \
@@ -211,15 +214,21 @@ trace.o: kernel/trace/trace.c include/linux/kconfig.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
-  include/linux/vmalloc.h include/linux/ftrace.h \
-  include/linux/trace_clock.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h include/linux/kallsyms.h \
+  include/linux/debugfs.h include/linux/tracefs.h \
+  include/linux/pagemap.h include/linux/hugetlb_inline.h \
+  include/linux/ftrace.h include/linux/trace_clock.h \
   arch/arm64/include/generated/asm/trace_clock.h \
   include/asm-generic/trace_clock.h include/linux/ptrace.h \
   include/linux/sched/signal.h include/linux/signal.h \
   include/linux/sched/jobctl.h include/linux/sched/task.h \
-  include/linux/pid_namespace.h include/linux/nsproxy.h \
-  include/linux/ns_common.h include/uapi/linux/ptrace.h \
+  include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
   arch/arm64/include/asm/ftrace.h include/linux/compat.h \
   include/linux/socket.h arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
@@ -233,26 +242,21 @@ trace.o: kernel/trace/trace.c include/linux/kconfig.h \
   arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
   include/asm-generic/user.h include/uapi/linux/elf.h \
   include/uapi/linux/elf-em.h include/linux/kobject.h \
-  include/linux/sysfs.h include/linux/kernfs.h include/linux/idr.h \
-  include/linux/kobject_ns.h include/linux/moduleparam.h \
-  include/linux/rbtree_latch.h include/linux/cfi.h \
-  arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/splice.h include/linux/pipe_fs_i.h \
-  include/linux/kdebug.h arch/arm64/include/generated/asm/kdebug.h \
-  include/asm-generic/kdebug.h include/linux/mount.h \
-  include/linux/slab.h include/linux/kmemleak.h include/linux/kasan.h \
-  include/linux/ctype.h include/linux/nmi.h include/linux/trace.h \
-  include/linux/sched/rt.h kernel/trace/trace.h \
+  include/linux/sysfs.h include/linux/kobject_ns.h \
+  include/linux/moduleparam.h include/linux/rbtree_latch.h \
+  include/linux/cfi.h arch/arm64/include/asm/module.h \
+  include/asm-generic/module.h include/linux/splice.h \
+  include/linux/pipe_fs_i.h include/linux/kdebug.h \
+  arch/arm64/include/generated/asm/kdebug.h include/asm-generic/kdebug.h \
+  include/linux/mount.h include/linux/slab.h include/linux/kmemleak.h \
+  include/linux/kasan.h include/linux/ctype.h include/linux/nmi.h \
+  include/linux/trace.h include/linux/sched/rt.h kernel/trace/trace.h \
   include/linux/clocksource.h include/linux/of.h \
   include/linux/mod_devicetable.h include/linux/property.h \
-  include/linux/fwnode.h arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  arch/arm64/include/asm/clocksource.h include/linux/mmiotrace.h \
-  include/linux/tracepoint.h include/linux/hw_breakpoint.h \
-  include/linux/perf_event.h include/uapi/linux/perf_event.h \
-  arch/arm64/include/asm/perf_event.h \
+  include/linux/fwnode.h arch/arm64/include/asm/clocksource.h \
+  include/linux/mmiotrace.h include/linux/tracepoint.h \
+  include/linux/hw_breakpoint.h include/linux/perf_event.h \
+  include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/generated/asm/local64.h \
   include/asm-generic/local64.h arch/arm64/include/generated/asm/local.h \
   include/asm-generic/local.h include/linux/cpu.h include/linux/node.h \
@@ -263,11 +267,7 @@ trace.o: kernel/trace/trace.c include/linux/kconfig.h \
   include/linux/pm_wakeup.h include/linux/cpuhotplug.h \
   include/linux/irq_work.h arch/arm64/include/asm/irq_work.h \
   include/linux/jump_label_ratelimit.h include/linux/perf_regs.h \
-  arch/arm64/include/uapi/asm/perf_regs.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  arch/arm64/include/uapi/asm/perf_regs.h \
   include/uapi/linux/hw_breakpoint.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/trace_events.h \
   include/linux/glob.h kernel/trace/trace_entries.h \

@@ -527,12 +527,6 @@ deps_net/ipv4/udp.o := \
     $(wildcard include/config/transparent/hugepage.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
     $(wildcard include/config/unmap/kernel/at/el0.h) \
@@ -857,6 +851,27 @@ deps_net/ipv4/udp.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h \
+    $(wildcard include/config/generic/early/ioremap.h) \
+  include/xen/xen.h \
+    $(wildcard include/config/xen.h) \
+    $(wildcard include/config/xen/pvh.h) \
+    $(wildcard include/config/xen/dom0.h) \
+  include/asm-generic/io.h \
+    $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
+    $(wildcard include/config/virt/to/bus.h) \
+  include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
+    $(wildcard include/config/no/generic/pci/ioport/map.h) \
+    $(wildcard include/config/generic/pci/iomap.h) \
+  include/linux/vmalloc.h \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/device.h \
@@ -891,11 +906,9 @@ deps_net/ipv4/udp.o := \
     $(wildcard include/config/slub.h) \
   include/linux/kmemleak.h \
     $(wildcard include/config/debug/kmemleak.h) \
-  include/linux/vmalloc.h \
   include/linux/kasan.h \
   arch/arm64/include/asm/device.h \
     $(wildcard include/config/iommu/api.h) \
-    $(wildcard include/config/xen.h) \
   include/linux/pm_wakeup.h \
     $(wildcard include/config/sec/pm/debug.h) \
   include/linux/module.h \
@@ -986,21 +999,6 @@ deps_net/ipv4/udp.o := \
     $(wildcard include/config/sgl/alloc.h) \
     $(wildcard include/config/arch/has/sg/chain.h) \
     $(wildcard include/config/sg/pool.h) \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h \
-    $(wildcard include/config/generic/early/ioremap.h) \
-  include/xen/xen.h \
-    $(wildcard include/config/xen/pvh.h) \
-    $(wildcard include/config/xen/dom0.h) \
-  include/asm-generic/io.h \
-    $(wildcard include/config/generic/iomap.h) \
-    $(wildcard include/config/has/ioport/map.h) \
-    $(wildcard include/config/virt/to/bus.h) \
-  include/asm-generic/pci_iomap.h \
-    $(wildcard include/config/pci.h) \
-    $(wildcard include/config/no/generic/pci/ioport/map.h) \
-    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/mem_encrypt.h \
     $(wildcard include/config/arch/has/mem/encrypt.h) \
     $(wildcard include/config/amd/mem/encrypt.h) \

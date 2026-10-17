@@ -714,12 +714,6 @@ deps_kernel/cred.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -1075,11 +1069,6 @@ deps_kernel/cred.o := \
   include/linux/cn_proc.h \
     $(wildcard include/config/proc/events.h) \
   include/uapi/linux/cn_proc.h \
-  include/linux/slub_def.h \
-    $(wildcard include/config/slub/cpu/partial.h) \
-    $(wildcard include/config/slub/stats.h) \
-    $(wildcard include/config/slab/freelist/hardened.h) \
-    $(wildcard include/config/slab/freelist/random.h) \
 
 kernel/cred.o: $(deps_kernel/cred.o)
 

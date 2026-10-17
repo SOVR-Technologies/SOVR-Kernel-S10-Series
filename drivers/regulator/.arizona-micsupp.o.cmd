@@ -901,12 +901,6 @@ deps_drivers/regulator/arizona-micsupp.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -931,6 +925,36 @@ deps_drivers/regulator/arizona-micsupp.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+    $(wildcard include/config/arm64/pan.h) \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h \
+    $(wildcard include/config/generic/early/ioremap.h) \
+  include/xen/xen.h \
+    $(wildcard include/config/xen/pvh.h) \
+    $(wildcard include/config/xen/dom0.h) \
+  include/asm-generic/io.h \
+    $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
+    $(wildcard include/config/virt/to/bus.h) \
+  include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
+    $(wildcard include/config/no/generic/pci/ioport/map.h) \
+    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/freezer.h \
@@ -958,21 +982,6 @@ deps_drivers/regulator/arizona-micsupp.o := \
   include/linux/irqnr.h \
   include/uapi/linux/irqnr.h \
   include/linux/io.h \
-    $(wildcard include/config/has/ioport/map.h) \
-    $(wildcard include/config/pci.h) \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h \
-    $(wildcard include/config/generic/early/ioremap.h) \
-  include/xen/xen.h \
-    $(wildcard include/config/xen/pvh.h) \
-    $(wildcard include/config/xen/dom0.h) \
-  include/asm-generic/io.h \
-    $(wildcard include/config/generic/iomap.h) \
-    $(wildcard include/config/virt/to/bus.h) \
-  include/asm-generic/pci_iomap.h \
-    $(wildcard include/config/no/generic/pci/ioport/map.h) \
-    $(wildcard include/config/generic/pci/iomap.h) \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h \
   include/linux/irqdesc.h \
@@ -1049,11 +1058,6 @@ deps_drivers/regulator/arizona-micsupp.o := \
     $(wildcard include/config/generic/allocator.h) \
   include/sound/minors.h \
   include/linux/poll.h \
-  include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
-    $(wildcard include/config/arm64/pan.h) \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h \
   include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h \

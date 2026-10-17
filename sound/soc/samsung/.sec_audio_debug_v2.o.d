@@ -190,8 +190,7 @@ sec_audio_debug_v2.o: sound/soc/samsung/sec_audio_debug_v2.c \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \

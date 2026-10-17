@@ -865,12 +865,6 @@ deps_drivers/pci/dwc/pci-host-v1-exynos9820_cal.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \

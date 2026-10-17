@@ -211,8 +211,7 @@ hwmon.o: drivers/hwmon/hwmon.c include/linux/kconfig.h \
   include/linux/page_ref.h include/linux/page-flags.h \
   include/linux/tracepoint-defs.h include/linux/memremap.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \

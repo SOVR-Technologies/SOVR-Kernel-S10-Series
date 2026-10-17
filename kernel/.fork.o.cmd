@@ -819,12 +819,6 @@ deps_kernel/fork.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -977,6 +971,24 @@ deps_kernel/fork.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h \
+    $(wildcard include/config/generic/early/ioremap.h) \
+  include/xen/xen.h \
+    $(wildcard include/config/xen/pvh.h) \
+    $(wildcard include/config/xen/dom0.h) \
+  include/asm-generic/io.h \
+    $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
+    $(wildcard include/config/virt/to/bus.h) \
+  include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
+    $(wildcard include/config/no/generic/pci/ioport/map.h) \
+    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/syscalls.h \
     $(wildcard include/config/ftrace/syscalls.h) \
     $(wildcard include/config/old/sigsuspend.h) \
@@ -1050,6 +1062,7 @@ deps_kernel/fork.o := \
   include/linux/kthread.h \
   include/linux/task_io_accounting_ops.h \
   include/linux/mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/audit.h \
     $(wildcard include/config/audit/compat/generic.h) \
   include/uapi/linux/audit.h \
@@ -1118,24 +1131,6 @@ deps_kernel/fork.o := \
     $(wildcard include/config/bsd/disklabel.h) \
     $(wildcard include/config/unixware/disklabel.h) \
     $(wildcard include/config/minix/subpartition.h) \
-  include/linux/mempool.h \
-  include/linux/bio.h \
-  include/linux/ioprio.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h \
-    $(wildcard include/config/generic/early/ioremap.h) \
-  include/xen/xen.h \
-    $(wildcard include/config/xen/pvh.h) \
-    $(wildcard include/config/xen/dom0.h) \
-  include/asm-generic/io.h \
-    $(wildcard include/config/generic/iomap.h) \
-    $(wildcard include/config/has/ioport/map.h) \
-    $(wildcard include/config/virt/to/bus.h) \
-  include/asm-generic/pci_iomap.h \
-    $(wildcard include/config/pci.h) \
-    $(wildcard include/config/no/generic/pci/ioport/map.h) \
-    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/bsg.h \
   include/uapi/linux/bsg.h \
   include/linux/scatterlist.h \

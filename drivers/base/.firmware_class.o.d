@@ -209,8 +209,7 @@ firmware_class.o: drivers/base/firmware_class.c include/linux/kconfig.h \
   include/linux/page-flags.h include/linux/tracepoint-defs.h \
   include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
@@ -230,9 +229,15 @@ firmware_class.o: drivers/base/firmware_class.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/node.h \
-  include/linux/freezer.h include/linux/syscore_ops.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/bio.h \
+  include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/node.h include/linux/freezer.h \
+  include/linux/syscore_ops.h include/linux/reboot.h \
+  include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/security.h \
   include/generated/utsrelease.h drivers/base/base.h

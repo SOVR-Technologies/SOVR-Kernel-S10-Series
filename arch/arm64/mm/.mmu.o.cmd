@@ -700,12 +700,6 @@ deps_arch/arm64/mm/mmu.o := \
   arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -920,6 +914,10 @@ deps_arch/arm64/mm/mmu.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/device.h \

@@ -650,12 +650,6 @@ deps_drivers/soc/samsung/exynos-hdcp/iia_link/exynos-hdcp2-iia.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
     $(wildcard include/config/unmap/kernel/at/el0.h) \

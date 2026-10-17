@@ -140,8 +140,7 @@ udp.o: net/ipv4/udp.c include/linux/kconfig.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/mm_types.h \
   include/linux/auxvec.h include/uapi/linux/auxvec.h \
@@ -219,13 +218,19 @@ udp.o: net/ipv4/udp.c include/linux/kconfig.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/node.h include/linux/device.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h include/linux/node.h include/linux/device.h \
   include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/linux/kmemleak.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
   include/linux/elf.h arch/arm64/include/asm/elf.h \
@@ -248,10 +253,6 @@ udp.o: net/ipv4/udp.c include/linux/kconfig.h \
   arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
   include/linux/dma-mapping.h include/linux/dma-debug.h \
   include/linux/dma-direction.h include/linux/scatterlist.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \

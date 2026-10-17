@@ -200,8 +200,7 @@ dm-target.o: drivers/md/dm-target.c include/linux/kconfig.h \
   include/linux/page-flags.h include/linux/tracepoint-defs.h \
   include/linux/static_key.h include/linux/memremap.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
@@ -244,12 +243,12 @@ dm-target.o: drivers/md/dm-target.c include/linux/kconfig.h \
   include/trace/define_trace.h drivers/md/dm.h \
   include/linux/device-mapper.h include/linux/moduleparam.h \
   include/linux/backing-dev.h include/linux/writeback.h \
-  include/linux/blk-cgroup.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/ns_common.h include/linux/nsproxy.h \
-  include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
+  include/uapi/linux/taskstats.h include/linux/ns_common.h \
+  include/linux/nsproxy.h include/linux/user_namespace.h \
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h include/linux/blk-cgroup.h \
   include/uapi/linux/hdreg.h drivers/md/dm-stats.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \
   include/linux/elf.h arch/arm64/include/asm/elf.h \

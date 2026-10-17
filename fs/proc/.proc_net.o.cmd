@@ -522,12 +522,6 @@ deps_fs/proc/proc_net.o := \
     $(wildcard include/config/transparent/hugepage.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
     $(wildcard include/config/unmap/kernel/at/el0.h) \
@@ -765,6 +759,7 @@ deps_fs/proc/proc_net.o := \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
   include/linux/mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/nsproxy.h \
   include/net/net_namespace.h \
     $(wildcard include/config/mptcp.h) \

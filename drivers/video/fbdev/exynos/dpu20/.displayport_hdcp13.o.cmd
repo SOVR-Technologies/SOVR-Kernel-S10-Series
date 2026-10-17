@@ -803,12 +803,6 @@ deps_drivers/video/fbdev/exynos/dpu20/displayport_hdcp13.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -1188,6 +1182,16 @@ deps_drivers/video/fbdev/exynos/dpu20/displayport_hdcp13.o := \
   include/linux/writeback.h \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/freezer.h \
   include/linux/rtc.h \
     $(wildcard include/config/rtc/intf/dev/uie/emul.h) \

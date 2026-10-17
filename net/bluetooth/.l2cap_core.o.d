@@ -212,8 +212,7 @@ l2cap_core.o: net/bluetooth/l2cap_core.c include/linux/kconfig.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h arch/arm64/include/asm/extable.h \
   arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
@@ -300,8 +299,13 @@ l2cap_core.o: net/bluetooth/l2cap_core.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/rculist_nulls.h \
-  include/net/dst.h include/net/neighbour.h include/net/tcp_states.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/rculist_nulls.h include/net/dst.h \
+  include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h \
   include/net/bluetooth/hci_core.h include/linux/leds.h \
   include/net/bluetooth/hci.h include/net/bluetooth/hci_sock.h \

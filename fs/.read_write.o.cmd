@@ -780,12 +780,6 @@ deps_fs/read_write.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -979,6 +973,7 @@ deps_fs/read_write.o := \
   include/linux/splice.h \
   include/linux/pipe_fs_i.h \
   include/linux/mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   fs/internal.h \
     $(wildcard include/config/proc/dlog.h) \
   include/linux/fscrypto_sdp_cache.h \

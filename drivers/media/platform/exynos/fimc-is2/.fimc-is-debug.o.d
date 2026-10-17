@@ -196,8 +196,7 @@ fimc-is-debug.o: drivers/media/platform/exynos/fimc-is2/fimc-is-debug.c \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h arch/arm64/include/asm/extable.h \
   include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \

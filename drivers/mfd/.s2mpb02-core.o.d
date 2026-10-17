@@ -213,8 +213,7 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
@@ -244,11 +243,17 @@ s2mpb02-core.o: drivers/mfd/s2mpb02-core.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/freezer.h include/linux/of_device.h \
-  include/linux/cpu.h include/linux/cpuhotplug.h \
-  include/linux/of_platform.h include/linux/of_gpio.h \
-  include/linux/gpio.h include/asm-generic/gpio.h \
-  include/linux/gpio/driver.h include/linux/irqchip/chained_irq.h \
-  include/linux/pinctrl/pinctrl.h \
+  include/linux/bio.h include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
+  include/linux/freezer.h include/linux/of_device.h include/linux/cpu.h \
+  include/linux/cpuhotplug.h include/linux/of_platform.h \
+  include/linux/of_gpio.h include/linux/gpio.h \
+  include/asm-generic/gpio.h include/linux/gpio/driver.h \
+  include/linux/irqchip/chained_irq.h include/linux/pinctrl/pinctrl.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h

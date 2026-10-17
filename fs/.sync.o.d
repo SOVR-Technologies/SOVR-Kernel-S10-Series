@@ -189,35 +189,47 @@ sync.o: fs/sync.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/syscalls.h \
-  include/uapi/linux/aio_abi.h include/linux/signal.h \
-  include/linux/key.h include/linux/sysctl.h include/uapi/linux/sysctl.h \
-  include/linux/assoc_array.h include/trace/syscall.h \
-  include/linux/tracepoint.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/seq_file.h \
-  include/linux/cred.h include/linux/selinux.h \
-  include/linux/sched/user.h include/linux/poll.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/linux/vm_event_item.h include/linux/cgroup.h \
+  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
+  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
+  include/linux/sysctl.h include/uapi/linux/sysctl.h \
+  include/linux/assoc_array.h include/linux/selinux.h \
+  include/linux/sched/user.h include/linux/kernfs.h include/linux/idr.h \
+  include/linux/ns_common.h include/linux/nsproxy.h \
+  include/linux/user_namespace.h include/linux/cgroup-defs.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/bio.h include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
-  include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
-  include/linux/seq_buf.h include/linux/hardirq.h \
+  arch/arm64/include/asm/extable.h include/linux/hardirq.h \
   include/linux/ftrace_irq.h include/linux/vtime.h \
   include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
-  include/linux/irq_cpustat.h include/linux/perf_event.h \
+  include/linux/irq_cpustat.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/syscalls.h include/uapi/linux/aio_abi.h \
+  include/linux/signal.h include/trace/syscall.h \
+  include/linux/tracepoint.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
+  include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
   arch/arm64/include/generated/asm/local64.h \
   include/asm-generic/local64.h arch/arm64/include/generated/asm/local.h \
   include/asm-generic/local.h include/linux/pid_namespace.h \
-  include/linux/nsproxy.h include/linux/ns_common.h \
   include/linux/ftrace.h include/linux/trace_clock.h \
   arch/arm64/include/generated/asm/trace_clock.h \
   include/asm-generic/trace_clock.h include/linux/kallsyms.h \
@@ -233,32 +245,19 @@ sync.o: fs/sync.c include/linux/kconfig.h include/generated/autoconf.h \
   include/uapi/linux/socket.h include/uapi/linux/if.h \
   include/uapi/linux/libc-compat.h include/uapi/linux/hdlc/ioctl.h \
   include/linux/cpu.h include/linux/node.h include/linux/device.h \
-  include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/idr.h include/linux/kobject_ns.h include/linux/klist.h \
+  include/linux/kobject.h include/linux/sysfs.h \
+  include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h arch/arm64/include/asm/device.h \
   include/linux/pm_wakeup.h include/linux/cpuhotplug.h \
   include/linux/irq_work.h arch/arm64/include/asm/irq_work.h \
   include/linux/jump_label_ratelimit.h include/linux/perf_regs.h \
-  arch/arm64/include/uapi/asm/perf_regs.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
-  include/linux/pagemap.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
-  include/linux/quotaops.h include/linux/backing-dev.h \
-  include/linux/blkdev.h include/linux/sched/clock.h \
-  include/uapi/linux/major.h include/linux/genhd.h \
-  include/linux/mempool.h include/linux/bio.h include/linux/ioprio.h \
-  include/linux/iocontext.h arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/bsg.h include/uapi/linux/bsg.h \
+  arch/arm64/include/uapi/asm/perf_regs.h include/linux/pagemap.h \
+  include/linux/hugetlb_inline.h include/linux/quotaops.h \
+  include/linux/backing-dev.h include/linux/blkdev.h \
+  include/linux/sched/clock.h include/uapi/linux/major.h \
+  include/linux/genhd.h include/linux/bsg.h include/uapi/linux/bsg.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/blk-cgroup.h fs/internal.h \

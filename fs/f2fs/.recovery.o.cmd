@@ -725,12 +725,6 @@ deps_fs/f2fs/recovery.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -917,6 +911,7 @@ deps_fs/f2fs/recovery.o := \
   include/linux/overflow.h \
   include/linux/ctype.h \
   fs/f2fs/../mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/mount.h \
   include/linux/poll.h \
   include/uapi/linux/poll.h \
@@ -937,7 +932,6 @@ deps_fs/f2fs/recovery.o := \
   fs/f2fs/segment.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -965,6 +959,7 @@ deps_fs/f2fs/recovery.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
 
 fs/f2fs/recovery.o: $(deps_fs/f2fs/recovery.o)
 

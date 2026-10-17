@@ -218,8 +218,7 @@ thermal_core.o: drivers/thermal/thermal_core.c include/linux/kconfig.h \
   include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h arch/arm64/include/asm/extable.h \
   arch/arm64/include/asm/checksum.h include/asm-generic/checksum.h \
@@ -283,7 +282,11 @@ thermal_core.o: drivers/thermal/thermal_core.c include/linux/kconfig.h \
   include/linux/irq_cpustat.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/node.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
   include/linux/freezer.h include/trace/events/thermal.h \
   include/linux/devfreq.h include/linux/pm_opp.h include/linux/kthread.h \
   include/linux/tracepoint.h include/trace/define_trace.h \

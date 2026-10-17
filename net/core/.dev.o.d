@@ -140,8 +140,7 @@ dev.o: net/core/dev.c include/linux/kconfig.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/mm_types.h \
   include/linux/auxvec.h include/uapi/linux/auxvec.h \
@@ -299,9 +298,13 @@ dev.o: net/core/dev.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/rculist_nulls.h \
-  include/linux/poll.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/rculist_nulls.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/net/dst.h \
   include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h \
@@ -341,13 +344,11 @@ dev.o: net/core/dev.c include/linux/kconfig.h \
   include/linux/audit.h include/linux/ptrace.h \
   include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
   include/uapi/linux/audit.h arch/arm64/include/asm/syscall.h \
-  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/netpoll.h \
-  include/net/iw_handler.h include/linux/wireless.h \
-  include/uapi/linux/wireless.h include/linux/dmaengine.h \
-  include/linux/ctype.h include/net/mpls.h include/trace/events/napi.h \
-  include/linux/ftrace.h include/linux/trace_clock.h \
+  include/linux/netpoll.h include/net/iw_handler.h \
+  include/linux/wireless.h include/uapi/linux/wireless.h \
+  include/linux/dmaengine.h include/linux/ctype.h include/net/mpls.h \
+  include/trace/events/napi.h include/linux/ftrace.h \
+  include/linux/trace_clock.h \
   arch/arm64/include/generated/asm/trace_clock.h \
   include/asm-generic/trace_clock.h include/linux/kallsyms.h \
   arch/arm64/include/asm/ftrace.h include/trace/events/net.h \

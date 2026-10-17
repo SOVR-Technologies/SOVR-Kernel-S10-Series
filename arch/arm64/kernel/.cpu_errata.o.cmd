@@ -821,12 +821,6 @@ deps_arch/arm64/kernel/cpu_errata.o := \
   arch/arm64/include/asm/pgtable.h \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   include/asm-generic/pgtable.h \
     $(wildcard include/config/have/arch/transparent/hugepage/pud.h) \
     $(wildcard include/config/have/arch/soft/dirty.h) \

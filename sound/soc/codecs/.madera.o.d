@@ -205,8 +205,7 @@ madera.o: sound/soc/codecs/madera.c include/linux/kconfig.h \
   include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h arch/arm64/include/asm/extable.h \
   include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
@@ -243,8 +242,17 @@ madera.o: sound/soc/codecs/madera.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/node.h \
-  include/linux/freezer.h include/sound/madera-pdata.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/node.h include/linux/freezer.h \
+  include/sound/madera-pdata.h \
   include/linux/extcon/extcon-madera-pdata.h \
   include/linux/mfd/madera/registers.h \
   include/dt-bindings/sound/madera.h sound/soc/codecs/madera.h \

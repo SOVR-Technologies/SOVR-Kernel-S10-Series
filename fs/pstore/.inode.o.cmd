@@ -802,12 +802,6 @@ deps_fs/pstore/inode.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -889,6 +883,7 @@ deps_fs/pstore/inode.o := \
   include/asm-generic/kmap_types.h \
   include/linux/hugetlb_inline.h \
   include/linux/mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/seq_file.h \
   include/linux/ramfs.h \
   include/linux/parser.h \

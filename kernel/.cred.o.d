@@ -174,8 +174,7 @@ cred.o: kernel/cred.c include/linux/kconfig.h \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h include/linux/ioport.h \
   arch/arm64/include/asm/pgtable.h arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
@@ -275,5 +274,4 @@ cred.o: kernel/cred.c include/linux/kconfig.h \
   include/asm-generic/module.h include/linux/task_integrity.h \
   include/linux/security.h include/linux/binfmts.h \
   arch/arm64/include/asm/exec.h include/uapi/linux/binfmts.h \
-  include/linux/cn_proc.h include/uapi/linux/cn_proc.h \
-  include/linux/slub_def.h
+  include/linux/cn_proc.h include/uapi/linux/cn_proc.h

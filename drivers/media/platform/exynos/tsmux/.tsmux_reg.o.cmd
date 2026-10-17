@@ -186,12 +186,6 @@ deps_drivers/media/platform/exynos/tsmux/tsmux_reg.o := \
   include/asm-generic/getorder.h \
   arch/arm64/include/asm/pgtable-hwdef.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/cmpxchg.h \
   arch/arm64/include/asm/atomic.h \
     $(wildcard include/config/arm64/lse/atomics.h) \

@@ -768,12 +768,6 @@ deps_fs/proc/fd.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -800,6 +794,7 @@ deps_fs/proc/fd.o := \
   include/linux/proc_fs.h \
     $(wildcard include/config/proc/uid.h) \
   fs/proc/../mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/mount.h \
   include/linux/poll.h \
   include/linux/uaccess.h \

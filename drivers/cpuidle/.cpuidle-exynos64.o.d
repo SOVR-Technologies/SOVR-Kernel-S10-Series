@@ -134,8 +134,7 @@ cpuidle-exynos64.o: drivers/cpuidle/cpuidle-exynos64.c \
   include/linux/static_key.h include/linux/memremap.h \
   include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/fs.h \
@@ -216,7 +215,14 @@ cpuidle-exynos64.o: drivers/cpuidle/cpuidle-exynos64.c \
   include/linux/irq_cpustat.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/node.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
   include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \

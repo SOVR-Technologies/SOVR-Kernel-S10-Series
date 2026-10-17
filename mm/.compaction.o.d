@@ -211,33 +211,32 @@ compaction.o: mm/compaction.c include/linux/kconfig.h \
   include/linux/page-flags.h include/linux/tracepoint-defs.h \
   include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/migrate.h include/linux/mempolicy.h \
-  include/linux/dax.h include/linux/pagemap.h include/linux/highmem.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
   include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/migrate.h include/linux/mempolicy.h include/linux/dax.h \
+  include/linux/pagemap.h include/linux/hugetlb_inline.h \
   include/uapi/linux/mempolicy.h include/linux/hugetlb.h \
   include/linux/compaction.h include/linux/mm_inline.h \
   include/linux/sched/signal.h include/linux/signal.h \
   include/linux/sched/jobctl.h include/linux/sched/task.h \
   include/linux/backing-dev.h include/linux/blkdev.h \
   include/linux/sched/clock.h include/uapi/linux/major.h \
-  include/linux/genhd.h include/linux/mempool.h include/linux/bio.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/bsg.h include/uapi/linux/bsg.h \
+  include/linux/genhd.h include/linux/bsg.h include/uapi/linux/bsg.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/blk-cgroup.h \

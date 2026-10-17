@@ -814,12 +814,6 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -845,6 +839,38 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+    $(wildcard include/config/arm64/pan.h) \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h \
+    $(wildcard include/config/generic/early/ioremap.h) \
+  include/xen/xen.h \
+    $(wildcard include/config/xen.h) \
+    $(wildcard include/config/xen/pvh.h) \
+    $(wildcard include/config/xen/dom0.h) \
+  include/asm-generic/io.h \
+    $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
+    $(wildcard include/config/virt/to/bus.h) \
+  include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
+    $(wildcard include/config/no/generic/pci/ioport/map.h) \
+    $(wildcard include/config/generic/pci/iomap.h) \
+  include/linux/vmalloc.h \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/device.h \
@@ -878,11 +904,9 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
     $(wildcard include/config/slub.h) \
   include/linux/kmemleak.h \
     $(wildcard include/config/debug/kmemleak.h) \
-  include/linux/vmalloc.h \
   include/linux/kasan.h \
   arch/arm64/include/asm/device.h \
     $(wildcard include/config/iommu/api.h) \
-    $(wildcard include/config/xen.h) \
   include/linux/pm_wakeup.h \
   include/linux/freezer.h \
   include/linux/pm_runtime.h \
@@ -899,17 +923,6 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
   include/generated/uapi/linux/version.h \
   drivers/gpu/arm/bv_r32p1/mali_kbase_debug.h \
     $(wildcard include/config/mali/debug.h) \
-  include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
-    $(wildcard include/config/debug/highmem.h) \
-  include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
-    $(wildcard include/config/arm64/pan.h) \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h \
   include/linux/sched/mm.h \
   include/linux/interrupt.h \
     $(wildcard include/config/irq/forced/threading.h) \
@@ -991,21 +1004,6 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
     $(wildcard include/config/sgl/alloc.h) \
     $(wildcard include/config/arch/has/sg/chain.h) \
     $(wildcard include/config/sg/pool.h) \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h \
-    $(wildcard include/config/generic/early/ioremap.h) \
-  include/xen/xen.h \
-    $(wildcard include/config/xen/pvh.h) \
-    $(wildcard include/config/xen/dom0.h) \
-  include/asm-generic/io.h \
-    $(wildcard include/config/generic/iomap.h) \
-    $(wildcard include/config/has/ioport/map.h) \
-    $(wildcard include/config/virt/to/bus.h) \
-  include/asm-generic/pci_iomap.h \
-    $(wildcard include/config/pci.h) \
-    $(wildcard include/config/no/generic/pci/ioport/map.h) \
-    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/mem_encrypt.h \
     $(wildcard include/config/arch/has/mem/encrypt.h) \
     $(wildcard include/config/amd/mem/encrypt.h) \
@@ -1058,7 +1056,6 @@ deps_drivers/gpu/arm/bv_r32p1/../exynos/frontend/gpex_pm.o := \
   drivers/gpu/arm/bv_r32p1/mali_kbase_hwcnt_backend_jm.h \
   drivers/gpu/arm/bv_r32p1/mali_kbase_hwcnt_backend.h \
   include/linux/protected_mode_switcher.h \
-  include/linux/mempool.h \
   include/linux/file.h \
   drivers/gpu/arm/bv_r32p1/mali_kbase_fence_defs.h \
   include/linux/dma-fence.h \

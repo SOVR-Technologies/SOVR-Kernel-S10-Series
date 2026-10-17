@@ -206,8 +206,7 @@ jack_madera_sysfs_cb.o: sound/soc/samsung/jack_madera_sysfs_cb.c \
   include/linux/tracepoint-defs.h include/linux/static_key.h \
   include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
   arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h include/linux/uh.h \
-  include/linux/rkp.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
   arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
   include/asm-generic/pgtable.h include/linux/huge_mm.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
@@ -244,17 +243,20 @@ jack_madera_sysfs_cb.o: sound/soc/samsung/jack_madera_sysfs_cb.c \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/freezer.h \
-  include/sound/madera-pdata.h \
+  include/linux/bio.h include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
+  include/linux/freezer.h include/sound/madera-pdata.h \
   include/linux/extcon/extcon-madera-pdata.h include/sound/soc.h \
   include/linux/of.h include/linux/property.h include/linux/fwnode.h \
   include/linux/platform_device.h include/sound/core.h \
   include/sound/pcm.h include/sound/asound.h include/uapi/sound/asound.h \
   include/sound/memalloc.h include/sound/minors.h include/linux/poll.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/pm_qos.h \
   include/sound/compress_driver.h include/uapi/sound/compress_offload.h \
   include/uapi/sound/compress_params.h include/sound/control.h \

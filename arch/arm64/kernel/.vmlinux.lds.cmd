@@ -103,13 +103,6 @@ deps_arch/arm64/kernel/vmlinux.lds := \
   include/linux/pfn.h \
   arch/arm64/include/asm/pgtable-hwdef.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/kdp.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/sparsemem.h \
   arch/arm64/include/asm/cache.h \
   arch/arm64/include/asm/cputype.h \

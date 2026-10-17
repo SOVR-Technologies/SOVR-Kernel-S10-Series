@@ -543,12 +543,6 @@ deps_drivers/dax/super.o := \
     $(wildcard include/config/uh.h) \
   arch/arm64/include/asm/proc-fns.h \
   arch/arm64/include/asm/pgtable-prot.h \
-  include/linux/uh.h \
-  include/linux/rkp.h \
-    $(wildcard include/config/rkp/test.h) \
-    $(wildcard include/config/rkp/ns/prot.h) \
-    $(wildcard include/config/knox/kap.h) \
-    $(wildcard include/config/rkp/dmap/prot.h) \
   arch/arm64/include/asm/fixmap.h \
     $(wildcard include/config/acpi/apei/ghes.h) \
   arch/arm64/include/asm/boot.h \
@@ -820,6 +814,7 @@ deps_drivers/dax/super.o := \
     $(wildcard include/config/modules/use/elf/rel.h) \
     $(wildcard include/config/modules/use/elf/rela.h) \
   include/linux/mount.h \
+    $(wildcard include/config/rkp/ns/prot.h) \
   include/linux/genhd.h \
     $(wildcard include/config/fail/make/request.h) \
     $(wildcard include/config/usb/storage/detect.h) \

@@ -62,6 +62,7 @@ deps_config := \
 	fs/nfsd/Kconfig \
 	fs/nfs/Kconfig \
 	fs/exofs/Kconfig.ore \
+	fs/erofs/Kconfig \
 	fs/exofs/Kconfig \
 	fs/ufs/Kconfig \
 	fs/sysv/Kconfig \
@@ -1317,6 +1318,7 @@ deps_config := \
 	drivers/pci/Kconfig \
 	arch/arm64/Kconfig.platforms \
 	kernel/Kconfig.freezer \
+	init/sar_ramdisk/Kconfig \
 	kernel/Kconfig.locks \
 	block/Kconfig.iosched \
 	block/partitions/Kconfig \
