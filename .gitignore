@@ -124,3 +124,10 @@ all.config
 
 # fetched Android config fragments
 kernel/configs/android-*.cfg
+
+# SOVR build artifacts
+*.dtbo
+*.reverse.dts
+toolchain/
+out/
+KernelSU-Next/
