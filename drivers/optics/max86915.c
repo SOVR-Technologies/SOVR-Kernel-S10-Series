@@ -6345,6 +6345,237 @@ static int max86915_trim_check(void)
 	return err;
 }
 
+/* ==================== SOVR HRM Notification LED Driver ==================== */
+static u8 hrm_noti_red_val = 0;
+static u8 hrm_noti_green_val = 0;
+static u8 hrm_noti_blue_val = 0;
+
+static int hrm_noti_led_update(void)
+{
+	struct max86915_device_data *data = max86915_data;
+	int err = 0;
+	u8 slot[4] = {0, 0, 0, 0};
+	int num_slots = 0;
+	u8 red_curr, green_curr, blue_curr;
+
+	if (!data)
+		return -ENODEV;
+
+	mutex_lock(&data->activelock);
+
+	/* Priority check: Do NOT disturb Samsung Health if measuring */
+	if (data->enabled_mode == MODE_HRM || data->enabled_mode == MODE_AMBIENT ||
+	    data->enabled_mode == MODE_PROX) {
+		mutex_unlock(&data->activelock);
+		return 0;
+	}
+
+	if (hrm_noti_red_val == 0 && hrm_noti_green_val == 0 && hrm_noti_blue_val == 0) {
+		/* All LEDs off -> return to low-power idle */
+		if (data->enabled_mode == MODE_SDK_IR) {
+			max86915_disable(data, MODE_NONE);
+			max86915_led_power_ctrl(data, PWR_OFF);
+			if (!data->always_on)
+				max86915_power_ctrl(data, PWR_OFF);
+			data->enabled_mode = MODE_NONE;
+		}
+		mutex_unlock(&data->activelock);
+		return 0;
+	}
+
+	/* Turn on power if in idle */
+	if (data->enabled_mode == MODE_NONE) {
+		if (!data->always_on) {
+			err = max86915_power_ctrl(data, PWR_ON);
+			if (err < 0) {
+				mutex_unlock(&data->activelock);
+				return err;
+			}
+		}
+		err = max86915_led_power_ctrl(data, PWR_ON);
+		if (err < 0) {
+			mutex_unlock(&data->activelock);
+			return err;
+		}
+		data->enabled_mode = MODE_SDK_IR;
+	}
+
+	/* Safe analog current scaling for balanced RGB output */
+	red_curr = (u8)((hrm_noti_red_val * 0x55) / 255);
+	green_curr = (u8)((hrm_noti_green_val * 0x40) / 255);
+	blue_curr = (u8)((hrm_noti_blue_val * 0x50) / 255);
+
+	/* Assign active channels to slots for multi-LED mixing */
+	if (red_curr > 0)
+		slot[num_slots++] = RED_LED_CH;   /* 2 */
+	if (green_curr > 0)
+		slot[num_slots++] = GREEN_LED_CH; /* 3 */
+	if (blue_curr > 0)
+		slot[num_slots++] = BLUE_LED_CH;  /* 4 */
+
+	/* Mode config 2: 400Hz sample rate, 400us pulse width */
+	max86915_write_reg(data, MAX86915_MODE_CONFIGURATION_2, 0x44);
+	max86915_write_reg(data, MAX86915_LED_RANGE, 0x00);
+
+	/* Disable interrupts for LED notification mode */
+	max86915_write_reg(data, MAX86915_INTERRUPT_ENABLE, 0);
+
+	/* Set analog LED currents */
+	max86915_write_reg(data, MAX86915_LED2_PA, red_curr);
+	max86915_write_reg(data, MAX86915_LED3_PA, green_curr);
+	max86915_write_reg(data, MAX86915_LED4_PA, blue_curr);
+
+	/* Set slot sequence in registers 0x13 and 0x14 */
+	max86915_write_reg(data, MAX86915_LED_SEQ_REG_1, (slot[1] << 4) | (slot[0] & 0x0F));
+	max86915_write_reg(data, MAX86915_LED_SEQ_REG_2, (slot[3] << 4) | (slot[2] & 0x0F));
+
+	/* Multi-LED Mode (0x07) */
+	max86915_write_reg(data, MAX86915_MODE_CONFIGURATION, 0x07);
+
+	mutex_unlock(&data->activelock);
+	return 0;
+}
+
+static int hrm_red_brightness_set_blocking(struct led_classdev *led_cdev,
+					   enum led_brightness value)
+{
+	hrm_noti_red_val = (u8)value;
+	return hrm_noti_led_update();
+}
+
+static int hrm_green_brightness_set_blocking(struct led_classdev *led_cdev,
+					     enum led_brightness value)
+{
+	hrm_noti_green_val = (u8)value;
+	return hrm_noti_led_update();
+}
+
+static int hrm_blue_brightness_set_blocking(struct led_classdev *led_cdev,
+					    enum led_brightness value)
+{
+	hrm_noti_blue_val = (u8)value;
+	return hrm_noti_led_update();
+}
+
+static struct led_classdev hrm_led_red = {
+	.name = "hrm_red",
+	.max_brightness = 255,
+	.brightness_set_blocking = hrm_red_brightness_set_blocking,
+};
+
+static struct led_classdev hrm_led_green = {
+	.name = "hrm_green",
+	.max_brightness = 255,
+	.brightness_set_blocking = hrm_green_brightness_set_blocking,
+};
+
+static struct led_classdev hrm_led_blue = {
+	.name = "hrm_blue",
+	.max_brightness = 255,
+	.brightness_set_blocking = hrm_blue_brightness_set_blocking,
+};
+
+/* ========================================================================= */
+/* SOVR Kernel - Boot POST LED Signature Animation                          */
+/* Pattern:                                                                 */
+/*  1. Fade-in Red   (0 -> 25% in 62.5ms)                                   */
+/*  2. Fade-in Green (0 -> 25% in 62.5ms) -> Amber                          */
+/*  3. Fade-in Blue  (0 -> 25% in 62.5ms) -> White                          */
+/*  4. Fade-out Red  (25% -> 0 in 62.5ms) -> Cyan                           */
+/*  5. Fade-out Green(25% -> 0 in 62.5ms) -> Blue                           */
+/*  6. Fade-out Blue (25% -> 0 in 62.5ms) -> Dark                           */
+/*  7. 250ms silence pause                                                  */
+/*  8. Double flash at 50% (31.25ms ON, 62.5ms OFF, 31.25ms ON)            */
+/* ========================================================================= */
+static void max86915_boot_anim_work_func(struct work_struct *work)
+{
+	int val;
+
+	/* 1. Fade-in Red (0 -> 64 in 62.5ms) */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_red_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_red_val = 64;
+	hrm_noti_led_update();
+
+	/* 2. Fade-in Green (0 -> 64 in 62.5ms) -> Amber */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_green_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_green_val = 64;
+	hrm_noti_led_update();
+
+	/* 3. Fade-in Blue (0 -> 64 in 62.5ms) -> White */
+	for (val = 16; val <= 64; val += 16) {
+		hrm_noti_blue_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_blue_val = 64;
+	hrm_noti_led_update();
+
+	/* 4. Fade-out Red (64 -> 0 in 62.5ms) -> Cyan */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_red_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_red_val = 0;
+	hrm_noti_led_update();
+
+	/* 5. Fade-out Green (64 -> 0 in 62.5ms) -> Blue */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_green_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_green_val = 0;
+	hrm_noti_led_update();
+
+	/* 6. Fade-out Blue (64 -> 0 in 62.5ms) -> Darkness */
+	for (val = 64; val >= 0; val -= 16) {
+		hrm_noti_blue_val = (u8)val;
+		hrm_noti_led_update();
+		usleep_range(15000, 16000);
+	}
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+
+	/* 7. 250ms silence pause */
+	msleep(250);
+
+	/* 8. Double flash at 50% (128) of 31.25ms */
+	hrm_noti_red_val = 128;
+	hrm_noti_green_val = 128;
+	hrm_noti_blue_val = 128;
+	hrm_noti_led_update();
+	usleep_range(31000, 32000);
+
+	hrm_noti_red_val = 0;
+	hrm_noti_green_val = 0;
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+	usleep_range(62000, 63000);
+
+	hrm_noti_red_val = 128;
+	hrm_noti_green_val = 128;
+	hrm_noti_blue_val = 128;
+	hrm_noti_led_update();
+	usleep_range(31000, 32000);
+
+	hrm_noti_red_val = 0;
+	hrm_noti_green_val = 0;
+	hrm_noti_blue_val = 0;
+	hrm_noti_led_update();
+
+	pr_info("[SOVR] Rear LED boot POST sequence complete\n");
+}
+
+
 int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 {
 	int err = -ENODEV;
@@ -6517,6 +6748,11 @@ int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 		}
 	}
 	HRM_dbg("%s - success\n", __func__);
+	led_classdev_register(data->dev, &hrm_led_red);
+	led_classdev_register(data->dev, &hrm_led_green);
+	led_classdev_register(data->dev, &hrm_led_blue);
+	INIT_DELAYED_WORK(&data->boot_anim_work, max86915_boot_anim_work_func);
+	schedule_delayed_work(&data->boot_anim_work, msecs_to_jiffies(1500));
 	goto done;
 
 dev_set_drvdata_failed:
@@ -6577,6 +6813,10 @@ int max86915_remove(struct i2c_client *client)
 	struct max86915_device_data *data = i2c_get_clientdata(client);
 
 	HRM_dbg("%s - start\n", __func__);
+	cancel_delayed_work_sync(&data->boot_anim_work);
+	led_classdev_unregister(&hrm_led_red);
+	led_classdev_unregister(&hrm_led_green);
+	led_classdev_unregister(&hrm_led_blue);
 	max86915_power_ctrl(data, PWR_OFF);
 
 	sensors_unregister(data->dev, max86915_sensor_attrs);
