@@ -13,12 +13,11 @@
 
 ## 📱 Supported Devices
 
-| Codename | Model | Commercial Name | Display | Rear LEDs (HRM) | Fingerprint |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **`beyond0lte`** | SM-G970F / DS / N | Samsung Galaxy S10e | Flat 1080x2280 | ❌ | Side Capacitive |
-| **`beyond1lte`** | SM-G973F / DS / N | Samsung Galaxy S10 | Edge 1440x3040 | ✔️ | Ultrasonic In-Display |
-| **`beyond2lte`** | SM-G975F / DS / N | Samsung Galaxy S10+ | Edge 1440x3040 | ✔️ | Ultrasonic In-Display |
-| **`beyondx`** | SM-G977B / N | Samsung Galaxy S10 5G | Edge 1440x3040 | ✔️ | Ultrasonic In-Display |
+**SOVR Kernel** features unified packaging and is fully compatible with:
+- **Samsung Galaxy S10e** (`beyond0lte`)
+- **Samsung Galaxy S10** (`beyond1lte`)
+- **Samsung Galaxy S10+** (`beyond2lte`)
+- **Samsung Galaxy S10 5G** (`beyondx`)
 
 > **Universal AnyKernel3 Delivery:** A single flashable ZIP automatically detects the device model and dynamically patches the corresponding Device Tree Overlay (`dtbo.img`).
 
