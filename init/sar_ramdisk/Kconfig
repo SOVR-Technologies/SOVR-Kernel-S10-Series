@@ -2,7 +2,7 @@ menu "Android ramdisk loader"
 
 config ANDROID_SAR_RAMDISK
 	bool "Load ramdisk from boot.img"
-	default y if ANDROID_SYSTEM_AS_ROOT
+	default n
 	help
 	  Support for loading a ramdisk from a
 	  partition containing an Android boot.img.

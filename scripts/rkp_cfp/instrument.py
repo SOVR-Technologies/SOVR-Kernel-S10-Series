@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python2
 
 # Copyright (c) 2016 Samsung Electronics Co., Ltd.
 # Authors:	James Gleeson <jagleeso@gmail.com>
@@ -230,9 +230,10 @@ def instrument(objdump, func=None, skip=set([]), skip_stp=set([]), skip_asm=set(
 
             if objdump.JOPP and insn['type'] == 'blr' and curfunc not in skip_blr :
                 springboard_blr = 'jopp_springboard_blr_x{register}'.format(register=insn['args']['dst_reg'])
-                insn = bl_insn(insn,
-                        offset=objdump.func_offset(springboard_blr) - objdump.insn_offset(i))
-                objdump.write(i, objdump.encode_insn(insn))
+                if springboard_blr in objdump.func_idx:
+                    insn = bl_insn(insn,
+                            offset=objdump.func_offset(springboard_blr) - objdump.insn_offset(i))
+                    objdump.write(i, objdump.encode_insn(insn))
                 continue
             elif objdump.ROPP and curfunc not in skip_stp \
                     and insn['type'] == 'ldp' and \
