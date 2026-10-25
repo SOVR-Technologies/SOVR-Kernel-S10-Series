@@ -1128,7 +1128,11 @@ static ssize_t epen_keyboard_mode_store(struct device *dev,
 void epen_disable_mode(int mode)
 {
 	struct wacom_i2c *wac_i2c = wacom_get_drv_data(NULL);
-	struct i2c_client *client = wac_i2c->client;
+	struct i2c_client *client;
+
+	if (!wac_i2c || !wac_i2c->client)
+		return;
+	client = wac_i2c->client;
 
 	if (wac_i2c->epen_blocked == mode){
 		input_info(true, &client->dev, "%s: duplicate call %d!\n", __func__, mode);
@@ -1169,8 +1173,12 @@ void epen_disable_mode(int mode)
 void epen_disable_mode(int mode)
 {
 	struct wacom_i2c *wac_i2c = wacom_get_drv_data(NULL);
-	struct i2c_client *client = wac_i2c->client;
+	struct i2c_client *client;
 	static int depth;
+
+	if (!wac_i2c || !wac_i2c->client)
+		return;
+	client = wac_i2c->client;
 
 	if (mode) {
 		if (!depth++)
@@ -2562,6 +2570,9 @@ int get_wacom_scan_info(bool mode)
 	struct timeval current_time;
 	u32 diff_time;
 
+	if (!wac_i2c || !wac_i2c->client)
+		return EPEN_CHARGE_OFF;
+
 	do_gettimeofday(&current_time);
 	diff_time = (u32)(current_time.tv_sec) - wac_i2c->chg_time_stamp;
 	input_info(true, &wac_i2c->client->dev, "%s: mode[%d] & ble[%x] & diff time[%d]\n",
@@ -2624,6 +2635,9 @@ int set_wacom_ble_charge_mode(bool mode)
 {
 	struct wacom_i2c *wac_i2c = wacom_get_drv_data(NULL);
 	int ret = 0;
+
+	if (!wac_i2c || !wac_i2c->client)
+		return -ENODEV;
 
 	input_info(true, &wac_i2c->client->dev, "%s start(%d)\n", __func__, mode);
 
