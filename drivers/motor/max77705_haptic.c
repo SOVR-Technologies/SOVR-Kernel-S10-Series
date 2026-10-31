@@ -128,6 +128,8 @@ static struct max77705_haptic_pdata *of_max77705_haptic_dt(struct device *dev)
 
 	np = of_find_node_by_name(np_root,
 			"haptic");
+	if (np == NULL)
+		np = of_find_node_by_name(NULL, "haptic");
 	if (np == NULL) {
 		pr_err("%s : error to get dt node\n", __func__);
 		goto err_parsing_dt;
@@ -216,6 +218,8 @@ static struct max77705_haptic_pdata *of_max77705_haptic_dt(struct device *dev)
 
 	ret = of_property_read_string(np,
 			"haptic,type", &type);
+	if (ret)
+		ret = of_property_read_string(np, "haptic,motor_type", &type);
 	if (ret) {
 		pr_err("%s : error to get dt node type\n", __func__);
 		goto err_parsing_dt;

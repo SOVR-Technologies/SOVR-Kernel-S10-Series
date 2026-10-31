@@ -564,8 +564,8 @@ int sec_haptic_register(struct sec_haptic_drvdata *ddata)
 	}
 	ddata->to_dev = device_create(ddata->to_class, NULL,
 		MKDEV(0, 0), ddata, "vibrator");
-	if (IS_ERR(ddata->dev)) {
-		ret = PTR_ERR(ddata->dev);
+	if (IS_ERR(ddata->to_dev)) {
+		ret = PTR_ERR(ddata->to_dev);
 		goto err_device_create;
 	}
 	ret = sysfs_create_group(&ddata->to_dev->kobj, &timed_output_attr_group);
