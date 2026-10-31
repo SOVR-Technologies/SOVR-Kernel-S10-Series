@@ -246,7 +246,8 @@ core.o: drivers/mmc/core/core.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/freezer.h \
+  include/linux/bio.h include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/node.h include/linux/freezer.h \
   include/linux/fault-inject.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h \
   include/linux/prandom.h include/linux/siphash.h include/linux/of.h \
@@ -258,15 +259,13 @@ core.o: drivers/mmc/core/core.c include/linux/kconfig.h \
   include/linux/mmc/sd.h include/linux/mmc/slot-gpio.h \
   include/trace/events/mmc.h include/linux/blkdev.h \
   include/linux/sched/clock.h include/uapi/linux/major.h \
-  include/linux/genhd.h include/linux/mempool.h include/linux/bio.h \
-  include/linux/ioprio.h include/linux/iocontext.h include/linux/bsg.h \
-  include/uapi/linux/bsg.h include/uapi/linux/blkzoned.h \
-  include/linux/blk-crypt.h include/linux/elevator.h \
-  include/linux/hashtable.h include/linux/tracepoint.h \
-  include/trace/define_trace.h include/trace/trace_events.h \
-  include/linux/trace_events.h include/linux/ring_buffer.h \
-  include/linux/poll.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/genhd.h include/linux/bsg.h include/uapi/linux/bsg.h \
+  include/uapi/linux/blkzoned.h include/linux/blk-crypt.h \
+  include/linux/elevator.h include/linux/hashtable.h \
+  include/linux/tracepoint.h include/trace/define_trace.h \
+  include/trace/trace_events.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \

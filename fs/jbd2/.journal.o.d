@@ -243,12 +243,12 @@ journal.o: fs/jbd2/journal.c include/linux/kconfig.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/writeback.h \
-  include/linux/blk-cgroup.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/ns_common.h include/linux/nsproxy.h \
-  include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
+  include/uapi/linux/taskstats.h include/linux/ns_common.h \
+  include/linux/nsproxy.h include/linux/user_namespace.h \
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h include/linux/blk-cgroup.h \
   include/linux/sched/mm.h include/trace/events/jbd2.h \
   include/linux/tracepoint.h include/trace/define_trace.h \
   include/trace/trace_events.h include/linux/trace_events.h \

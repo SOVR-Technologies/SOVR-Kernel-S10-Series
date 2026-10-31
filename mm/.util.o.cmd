@@ -853,6 +853,37 @@ deps_mm/util.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+    $(wildcard include/config/arm64/pan.h) \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h \
+    $(wildcard include/config/generic/early/ioremap.h) \
+  include/xen/xen.h \
+    $(wildcard include/config/xen.h) \
+    $(wildcard include/config/xen/pvh.h) \
+    $(wildcard include/config/xen/dom0.h) \
+  include/asm-generic/io.h \
+    $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
+    $(wildcard include/config/virt/to/bus.h) \
+  include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
+    $(wildcard include/config/no/generic/pci/ioport/map.h) \
+    $(wildcard include/config/generic/pci/iomap.h) \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/device.h \
@@ -881,7 +912,6 @@ deps_mm/util.o := \
   include/linux/ratelimit.h \
   arch/arm64/include/asm/device.h \
     $(wildcard include/config/iommu/api.h) \
-    $(wildcard include/config/xen.h) \
   include/linux/pm_wakeup.h \
     $(wildcard include/config/sec/pm/debug.h) \
   include/linux/swapops.h \
@@ -905,20 +935,9 @@ deps_mm/util.o := \
   include/linux/prandom.h \
   include/linux/siphash.h \
     $(wildcard include/config/have/efficient/unaligned/access.h) \
-  include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
-    $(wildcard include/config/arm64/pan.h) \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h \
   mm/internal.h \
     $(wildcard include/config/debug/memory/init.h) \
   include/linux/pagemap.h \
-  include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
-    $(wildcard include/config/debug/highmem.h) \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h \
 
 mm/util.o: $(deps_mm/util.o)
 

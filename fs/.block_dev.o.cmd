@@ -905,7 +905,6 @@ deps_fs/block_dev.o := \
   include/linux/hashtable.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -933,6 +932,7 @@ deps_fs/block_dev.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/module.h \
     $(wildcard include/config/modules/tree/lookup.h) \
     $(wildcard include/config/cfi/clang.h) \

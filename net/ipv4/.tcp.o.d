@@ -265,7 +265,9 @@ tcp.o: net/ipv4/tcp.c include/linux/kconfig.h \
   include/linux/cgroup_subsys.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/node.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/node.h \
   include/linux/errqueue.h include/net/ip.h include/linux/ip.h \
   include/uapi/linux/ip.h include/linux/in.h include/uapi/linux/in.h \
   include/net/inet_sock.h include/linux/netdevice.h \

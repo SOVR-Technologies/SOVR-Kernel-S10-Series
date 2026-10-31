@@ -309,7 +309,8 @@ decon_core.o: drivers/video/fbdev/exynos/dpu20/decon_core.c \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/freezer.h include/linux/rtc.h \
+  include/linux/bio.h include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/freezer.h include/linux/rtc.h \
   include/linux/nvmem-provider.h include/uapi/linux/rtc.h \
   include/linux/sched/clock.h \
   drivers/video/fbdev/exynos/dpu20/../panel/panel_drv.h \

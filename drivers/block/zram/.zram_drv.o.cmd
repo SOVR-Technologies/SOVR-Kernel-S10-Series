@@ -937,7 +937,6 @@ deps_drivers/block/zram/zram_drv.o := \
   include/linux/buffer_head.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -966,6 +965,7 @@ deps_drivers/block/zram/zram_drv.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/debugfs.h \
   include/linux/cpuhotplug.h \
   include/linux/kthread.h \

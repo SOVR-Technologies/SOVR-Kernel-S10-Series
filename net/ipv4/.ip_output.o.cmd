@@ -1152,6 +1152,10 @@ deps_net/ipv4/ip_output.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/filter.h \
     $(wildcard include/config/arch/has/set/memory.h) \
     $(wildcard include/config/bpf/jit.h) \

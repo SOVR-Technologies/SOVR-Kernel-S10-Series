@@ -231,11 +231,16 @@ bts-exynos9820.o: drivers/bts/bts-exynos9820.c include/linux/kconfig.h \
   include/linux/irq_cpustat.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/node.h \
-  include/linux/freezer.h include/linux/syscore_ops.h \
-  include/linux/debugfs.h arch/arm64/include/asm/uaccess.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/soc/samsung/bts.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
+  include/linux/freezer.h include/linux/syscore_ops.h \
+  include/linux/debugfs.h include/soc/samsung/bts.h \
   include/soc/samsung/exynos-pd.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
   include/linux/of_address.h include/linux/of.h \

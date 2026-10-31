@@ -901,7 +901,6 @@ deps_mm/backing-dev.o := \
   include/linux/elevator.h \
   include/linux/hashtable.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -930,6 +929,7 @@ deps_mm/backing-dev.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/kthread.h \
   include/linux/freezer.h \
   include/linux/module.h \
@@ -968,6 +968,12 @@ deps_mm/backing-dev.o := \
     $(wildcard include/config/tracepoint.h) \
   include/trace/define_trace.h \
   include/linux/debugfs.h \
+  include/linux/memcontrol.h \
+    $(wildcard include/config/memcg/swap.h) \
+  include/linux/page_counter.h \
+  include/linux/vmpressure.h \
+  include/linux/eventfd.h \
+    $(wildcard include/config/eventfd.h) \
 
 mm/backing-dev.o: $(deps_mm/backing-dev.o)
 

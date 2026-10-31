@@ -242,7 +242,9 @@ exynos-pcie-iommu.o: drivers/iommu/exynos-pcie-iommu.c \
   include/linux/cgroup_subsys.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/swapops.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/swapops.h \
   include/linux/genalloc.h include/linux/memblock.h \
   include/dt-bindings/sysmmu/sysmmu.h drivers/iommu/exynos-pcie-iommu.h \
   include/linux/irq.h include/linux/irqhandler.h \

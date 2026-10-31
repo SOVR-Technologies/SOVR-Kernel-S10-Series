@@ -1,11 +1,19 @@
 !<thin>
-//                                              58        `
+//                                              168       `
 led-core.o/
 led-class.o/
 led-triggers.o/
 leds-s2mpb02.o/
+trigger/ledtrig-timer.o/
+trigger/ledtrig-oneshot.o/
+trigger/ledtrig-heartbeat.o/
+trigger/ledtrig-transient.o/
 
 /0              0           0     0     644     14424     `
 /12             0           0     0     644     15464     `
 /25             0           0     0     644     20432     `
 /41             0           0     0     644     28544     `
+/57             0           0     0     644     5264      `
+/82             0           0     0     644     7000      `
+/109            0           0     0     644     6864      `
+/138            0           0     0     644     7432      `

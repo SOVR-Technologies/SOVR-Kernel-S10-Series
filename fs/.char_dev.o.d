@@ -238,12 +238,12 @@ char_dev.o: fs/char_dev.c include/linux/kconfig.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/writeback.h \
-  include/linux/blk-cgroup.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/ns_common.h include/linux/nsproxy.h \
-  include/linux/user_namespace.h include/linux/cgroup-defs.h \
-  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
-  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
+  include/uapi/linux/taskstats.h include/linux/ns_common.h \
+  include/linux/nsproxy.h include/linux/user_namespace.h \
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h include/linux/blk-cgroup.h \
   include/linux/tty.h include/uapi/linux/termios.h \
   arch/arm64/include/generated/uapi/asm/termios.h \
   include/asm-generic/termios.h include/uapi/asm-generic/termios.h \

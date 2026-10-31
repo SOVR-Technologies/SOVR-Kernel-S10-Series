@@ -901,15 +901,6 @@ deps_mm/mempool.o := \
   include/linux/elevator.h \
   include/linux/hashtable.h \
   include/linux/writeback.h \
-  mm/slab.h \
-    $(wildcard include/config/slub/debug.h) \
-    $(wildcard include/config/slab/freelist/random.h) \
-  include/linux/slub_def.h \
-    $(wildcard include/config/slub/cpu/partial.h) \
-    $(wildcard include/config/slub/stats.h) \
-    $(wildcard include/config/slab/freelist/hardened.h) \
-  include/linux/memcontrol.h \
-    $(wildcard include/config/memcg/swap.h) \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -938,6 +929,15 @@ deps_mm/mempool.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  mm/slab.h \
+    $(wildcard include/config/slub/debug.h) \
+    $(wildcard include/config/slab/freelist/random.h) \
+  include/linux/slub_def.h \
+    $(wildcard include/config/slub/cpu/partial.h) \
+    $(wildcard include/config/slub/stats.h) \
+    $(wildcard include/config/slab/freelist/hardened.h) \
+  include/linux/memcontrol.h \
+    $(wildcard include/config/memcg/swap.h) \
   include/linux/page_counter.h \
   include/linux/vmpressure.h \
   include/linux/eventfd.h \

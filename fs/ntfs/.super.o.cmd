@@ -901,7 +901,6 @@ deps_fs/ntfs/super.o := \
   include/linux/hashtable.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -930,6 +929,7 @@ deps_fs/ntfs/super.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/buffer_head.h \
   include/linux/vfs.h \
   include/linux/statfs.h \

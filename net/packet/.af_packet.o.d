@@ -285,8 +285,13 @@ af_packet.o: net/packet/af_packet.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/filter.h \
-  include/linux/cryptohash.h include/linux/set_memory.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/filter.h include/linux/cryptohash.h \
+  include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/net/gen_stats.h include/uapi/linux/gen_stats.h \
@@ -318,9 +323,8 @@ af_packet.o: net/packet/af_packet.c include/linux/kconfig.h \
   include/net/ip_fib.h include/uapi/linux/in_route.h \
   include/uapi/linux/route.h include/net/protocol.h \
   arch/arm64/include/generated/uapi/asm/ioctls.h \
-  include/uapi/asm-generic/ioctls.h arch/arm64/include/asm/cacheflush.h \
-  include/linux/proc_fs.h include/linux/if_vlan.h \
-  include/linux/etherdevice.h \
+  include/uapi/asm-generic/ioctls.h include/linux/proc_fs.h \
+  include/linux/if_vlan.h include/linux/etherdevice.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/uapi/linux/if_vlan.h \

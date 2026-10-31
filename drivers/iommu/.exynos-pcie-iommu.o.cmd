@@ -975,6 +975,10 @@ deps_drivers/iommu/exynos-pcie-iommu.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/swapops.h \
   include/linux/genalloc.h \
   include/linux/memblock.h \

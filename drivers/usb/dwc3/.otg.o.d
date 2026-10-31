@@ -228,15 +228,23 @@ otg.o: drivers/usb/dwc3/otg.c include/linux/kconfig.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/node.h include/linux/freezer.h \
-  include/soc/samsung/exynos-pm.h include/linux/usb/typec.h \
-  drivers/usb/dwc3/core.h include/linux/dma-mapping.h \
-  include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/scatterlist.h arch/arm64/include/asm/io.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
+  include/linux/node.h include/linux/freezer.h \
+  include/soc/samsung/exynos-pm.h include/linux/usb/typec.h \
+  drivers/usb/dwc3/core.h include/linux/dma-mapping.h \
+  include/linux/dma-debug.h include/linux/dma-direction.h \
+  include/linux/scatterlist.h include/linux/mem_encrypt.h \
+  arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/debugfs.h include/linux/usb/ch9.h \
   include/uapi/linux/usb/ch9.h include/linux/usb/gadget.h \
@@ -270,10 +278,7 @@ otg.o: drivers/usb/dwc3/otg.c include/linux/kconfig.h \
   include/sound/soc.h include/linux/regmap.h include/sound/core.h \
   include/sound/pcm.h include/sound/asound.h include/uapi/sound/asound.h \
   include/sound/memalloc.h include/sound/minors.h include/linux/poll.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/sound/compress_driver.h \
   include/uapi/sound/compress_offload.h \
   include/uapi/sound/compress_params.h include/sound/control.h \

@@ -251,12 +251,16 @@ bcm_gps_spi.o: drivers/sensorhub/brcm/bbdpl/bcm_gps_spi.c \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/freezer.h \
-  include/linux/ssp_platformdata.h include/linux/gpio.h \
-  include/asm-generic/gpio.h include/linux/of.h include/linux/property.h \
-  include/linux/fwnode.h include/linux/gpio/driver.h \
-  include/linux/irqchip/chained_irq.h include/linux/irqdomain.h \
-  include/linux/pinctrl/pinctrl.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
+  include/linux/freezer.h include/linux/ssp_platformdata.h \
+  include/linux/gpio.h include/asm-generic/gpio.h include/linux/of.h \
+  include/linux/property.h include/linux/fwnode.h \
+  include/linux/gpio/driver.h include/linux/irqchip/chained_irq.h \
+  include/linux/irqdomain.h include/linux/pinctrl/pinctrl.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/of_gpio.h include/linux/miscdevice.h \

@@ -309,6 +309,11 @@ dsim_drv.o: drivers/video/fbdev/exynos/dpu20/dsim_drv.c \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/freezer.h include/linux/rtc.h \
   include/linux/nvmem-provider.h include/uapi/linux/rtc.h \
   include/linux/sched/clock.h \

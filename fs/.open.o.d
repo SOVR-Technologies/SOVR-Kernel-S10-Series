@@ -262,11 +262,11 @@ open.o: fs/open.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/writeback.h \
-  include/linux/blk-cgroup.h include/linux/cgroup.h \
-  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
-  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
-  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/securebits.h \
+  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
+  include/uapi/linux/taskstats.h include/linux/cgroup-defs.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/blk-cgroup.h include/linux/securebits.h \
   include/uapi/linux/securebits.h include/linux/security.h \
   include/linux/mount.h include/linux/syscalls.h include/trace/syscall.h \
   include/linux/tracepoint.h include/linux/trace_events.h \

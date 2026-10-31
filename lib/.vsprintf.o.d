@@ -298,8 +298,13 @@ vsprintf.o: lib/vsprintf.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/filter.h \
-  include/linux/cryptohash.h include/linux/set_memory.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/filter.h include/linux/cryptohash.h \
+  include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/net/gen_stats.h include/uapi/linux/gen_stats.h \
@@ -320,12 +325,8 @@ vsprintf.o: lib/vsprintf.c include/linux/kconfig.h \
   include/net/ipv6.h include/net/ndisc.h include/linux/icmpv6.h \
   include/linux/if_arp.h include/uapi/linux/if_arp.h \
   include/linux/blkdev.h include/uapi/linux/major.h \
-  include/linux/genhd.h include/linux/pagemap.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
-  include/linux/mempool.h include/linux/bio.h include/linux/ioprio.h \
-  include/linux/iocontext.h include/linux/bsg.h include/uapi/linux/bsg.h \
-  include/uapi/linux/blkzoned.h include/linux/blk-crypt.h \
-  include/linux/elevator.h lib/../mm/internal.h \
-  include/linux/string_helpers.h lib/kstrtox.h
+  include/linux/genhd.h include/linux/pagemap.h \
+  include/linux/hugetlb_inline.h include/linux/bsg.h \
+  include/uapi/linux/bsg.h include/uapi/linux/blkzoned.h \
+  include/linux/blk-crypt.h include/linux/elevator.h \
+  lib/../mm/internal.h include/linux/string_helpers.h lib/kstrtox.h

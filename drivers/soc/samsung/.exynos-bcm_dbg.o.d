@@ -235,13 +235,20 @@ exynos-bcm_dbg.o: drivers/soc/samsung/exynos-bcm_dbg.c \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/freezer.h \
-  include/linux/of_reserved_mem.h include/linux/sched/clock.h \
-  arch/arm64/include/asm/map.h arch/arm64/include/asm/io.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  arch/arm64/include/asm/tlbflush.h arch/arm64/include/asm/cacheflush.h \
+  include/linux/freezer.h include/linux/of_reserved_mem.h \
+  include/linux/sched/clock.h arch/arm64/include/asm/map.h \
+  arch/arm64/include/asm/tlbflush.h \
   include/soc/samsung/exynos-adv-tracer-ipc.h \
   include/soc/samsung/exynos-bcm_dbg.h \
   include/dt-bindings/soc/samsung/exynos-bcm_dbg.h \

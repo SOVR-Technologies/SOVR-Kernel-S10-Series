@@ -943,7 +943,6 @@ deps_fs/f2fs/namei.o := \
   fs/f2fs/segment.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -971,6 +970,7 @@ deps_fs/f2fs/namei.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   fs/f2fs/xattr.h \
     $(wildcard include/config/f2fs/fs/security.h) \
   include/linux/xattr.h \

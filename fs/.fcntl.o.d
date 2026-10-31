@@ -260,11 +260,16 @@ fcntl.o: fs/fcntl.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/mempolicy.h include/linux/dax.h \
-  include/linux/pagemap.h include/linux/highmem.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
   arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
-  include/uapi/linux/mempolicy.h include/linux/xattr.h \
-  include/uapi/linux/xattr.h include/linux/task_integrity.h \
-  include/linux/proca.h
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/mempolicy.h include/linux/dax.h include/linux/pagemap.h \
+  include/linux/hugetlb_inline.h include/uapi/linux/mempolicy.h \
+  include/linux/xattr.h include/uapi/linux/xattr.h \
+  include/linux/task_integrity.h include/linux/proca.h

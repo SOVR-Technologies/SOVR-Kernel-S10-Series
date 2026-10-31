@@ -1264,6 +1264,10 @@ deps_drivers/video/fbdev/exynos/panel/panel_poc.o := \
   include/linux/writeback.h \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/freezer.h \
   include/linux/rtc.h \
     $(wildcard include/config/rtc/intf/dev/uie/emul.h) \

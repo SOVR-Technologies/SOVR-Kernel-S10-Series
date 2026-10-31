@@ -21,7 +21,13 @@ sec_ts.o: drivers/input/touchscreen/sec_ts/y771/sec_ts.c \
   include/uapi/linux/swab.h arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   include/linux/unaligned/access_ok.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -227,22 +233,19 @@ sec_ts.o: drivers/input/touchscreen/sec_ts/y771/sec_ts.c \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/i2c.h include/linux/rtmutex.h include/uapi/linux/i2c.h \
   include/linux/input.h include/uapi/linux/input.h \
-  include/uapi/linux/input-event-codes.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
-  include/linux/input/mt.h include/linux/input/sec_cmd.h \
-  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
-  include/linux/elf.h arch/arm64/include/asm/elf.h \
-  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
-  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
-  include/linux/moduleparam.h include/linux/rbtree_latch.h \
-  include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/sched/clock.h \
-  include/linux/sec_class.h include/linux/kfifo.h \
-  include/linux/scatterlist.h include/linux/interrupt.h \
-  include/linux/hardirq.h include/linux/ftrace_irq.h \
-  include/linux/vtime.h include/linux/context_tracking_state.h \
+  include/uapi/linux/input-event-codes.h include/linux/input/mt.h \
+  include/linux/input/sec_cmd.h include/linux/module.h \
+  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/sched/clock.h include/linux/sec_class.h \
+  include/linux/kfifo.h include/linux/scatterlist.h \
+  include/linux/interrupt.h include/linux/hardirq.h \
+  include/linux/ftrace_irq.h include/linux/vtime.h \
+  include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/of_gpio.h \
   include/linux/platform_device.h include/linux/regulator/consumer.h \
@@ -250,4 +253,8 @@ sec_ts.o: drivers/input/touchscreen/sec_ts/y771/sec_ts.c \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h include/linux/wakelock.h \
   include/linux/power_supply.h include/linux/leds.h \
-  drivers/misc/tui/stui_inf.h include/linux/input/sec_tclm_v2.h
+  drivers/misc/tui/stui_inf.h include/linux/input/sec_tclm_v2.h \
+  include/linux/sec_debug.h include/linux/reboot.h \
+  include/uapi/linux/reboot.h \
+  arch/arm64/include/generated/asm/emergency-restart.h \
+  include/asm-generic/emergency-restart.h include/linux/sec_ext.h

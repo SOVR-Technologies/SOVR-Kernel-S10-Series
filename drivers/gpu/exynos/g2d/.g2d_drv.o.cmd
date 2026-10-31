@@ -934,14 +934,24 @@ deps_drivers/gpu/exynos/g2d/g2d_drv.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
-  include/linux/node.h \
-    $(wildcard include/config/memory/hotplug/sparse.h) \
-  include/linux/freezer.h \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
   include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
     $(wildcard include/config/arm64/pan.h) \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
+  include/linux/node.h \
+    $(wildcard include/config/memory/hotplug/sparse.h) \
+  include/linux/freezer.h \
   include/linux/module.h \
     $(wildcard include/config/modules/tree/lookup.h) \
     $(wildcard include/config/cfi/clang.h) \

@@ -229,14 +229,14 @@ mempool.o: mm/mempool.c include/linux/kconfig.h \
   include/linux/bsg.h include/uapi/linux/bsg.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
-  include/linux/hashtable.h include/linux/writeback.h mm/slab.h \
-  include/linux/slub_def.h include/linux/memcontrol.h \
+  include/linux/hashtable.h include/linux/writeback.h \
   include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
   include/uapi/linux/taskstats.h include/linux/ns_common.h \
   include/linux/nsproxy.h include/linux/user_namespace.h \
   include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
   include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/page_counter.h \
+  include/linux/cgroup_subsys.h mm/slab.h include/linux/slub_def.h \
+  include/linux/memcontrol.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/fault-inject.h include/linux/random.h \
   include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \

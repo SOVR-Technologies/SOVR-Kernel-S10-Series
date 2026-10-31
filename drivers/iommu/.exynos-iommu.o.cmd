@@ -971,6 +971,10 @@ deps_drivers/iommu/exynos-iommu.o := \
   include/linux/writeback.h \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/swapops.h \
   include/dt-bindings/sysmmu/sysmmu.h \
   drivers/iommu/exynos-iommu.h \

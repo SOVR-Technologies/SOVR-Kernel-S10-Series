@@ -948,6 +948,21 @@ deps_drivers/misc/modem_v1/link_device_shmem.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+    $(wildcard include/config/arm64/pan.h) \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/freezer.h \
@@ -1089,11 +1104,6 @@ deps_drivers/misc/modem_v1/link_device_shmem.o := \
   include/uapi/linux/net.h \
   include/linux/textsearch.h \
   include/net/checksum.h \
-  include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
-    $(wildcard include/config/arm64/pan.h) \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h \
   arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h \
   include/linux/dma-mapping.h \
@@ -1332,7 +1342,6 @@ deps_drivers/misc/modem_v1/link_device_shmem.o := \
   drivers/misc/modem_v1/include/sbd.h \
   include/linux/kfifo.h \
   drivers/misc/modem_v1/link_rx_dit.h \
-  arch/arm64/include/asm/cacheflush.h \
   drivers/misc/modem_v1/link_rx_pktproc.h \
   drivers/misc/modem_v1/link_ctrlmsg_iosm.h \
   drivers/misc/modem_v1/modem_dump.h \

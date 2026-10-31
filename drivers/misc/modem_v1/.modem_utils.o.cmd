@@ -1149,6 +1149,16 @@ deps_drivers/misc/modem_v1/modem_utils.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/filter.h \
     $(wildcard include/config/arch/has/set/memory.h) \
     $(wildcard include/config/bpf/jit.h) \
@@ -1349,7 +1359,6 @@ deps_drivers/misc/modem_v1/modem_utils.o := \
   include/linux/kfifo.h \
   drivers/misc/modem_v1/link_rx_dit.h \
     $(wildcard include/config/cp/dit.h) \
-  arch/arm64/include/asm/cacheflush.h \
   drivers/misc/modem_v1/link_rx_pktproc.h \
 
 drivers/misc/modem_v1/modem_utils.o: $(deps_drivers/misc/modem_v1/modem_utils.o)

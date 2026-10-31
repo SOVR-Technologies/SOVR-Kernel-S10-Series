@@ -293,6 +293,11 @@ esp4.o: net/ipv4/esp4.c include/linux/kconfig.h \
   include/linux/memcontrol.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/filter.h include/linux/cryptohash.h \
   include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
@@ -329,7 +334,4 @@ esp4.o: net/ipv4/esp4.c include/linux/kconfig.h \
   include/uapi/linux/ipv6_route.h include/net/gro_cells.h \
   include/linux/interrupt.h include/linux/irqreturn.h include/net/esp.h \
   include/net/icmp.h include/linux/icmp.h include/uapi/linux/icmp.h \
-  include/net/protocol.h include/net/udp.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h
+  include/net/protocol.h include/net/udp.h

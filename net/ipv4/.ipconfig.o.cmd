@@ -1131,6 +1131,16 @@ deps_net/ipv4/ipconfig.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/filter.h \
     $(wildcard include/config/arch/has/set/memory.h) \
     $(wildcard include/config/bpf/jit.h) \
@@ -1202,12 +1212,6 @@ deps_net/ipv4/ipconfig.o := \
     $(wildcard include/config/nfs/fscache.h) \
   include/uapi/linux/nfs_fs.h \
   include/linux/pagemap.h \
-  include/linux/highmem.h \
-    $(wildcard include/config/x86/32.h) \
-    $(wildcard include/config/debug/highmem.h) \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h \
   include/linux/hugetlb_inline.h \
   include/linux/sunrpc/debug.h \
     $(wildcard include/config/sunrpc/debug.h) \
@@ -1294,10 +1298,6 @@ deps_net/ipv4/ipconfig.o := \
     $(wildcard include/config/bsd/disklabel.h) \
     $(wildcard include/config/unixware/disklabel.h) \
     $(wildcard include/config/minix/subpartition.h) \
-  include/linux/mempool.h \
-  include/linux/bio.h \
-  include/linux/ioprio.h \
-  include/linux/iocontext.h \
   include/linux/bsg.h \
   include/uapi/linux/bsg.h \
   include/uapi/linux/blkzoned.h \

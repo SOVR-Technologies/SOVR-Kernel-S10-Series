@@ -903,7 +903,6 @@ deps_fs/sdfat/blkdev.o := \
   include/linux/hashtable.h \
   include/linux/backing-dev.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -932,6 +931,7 @@ deps_fs/sdfat/blkdev.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   fs/sdfat/sdfat.h \
     $(wildcard include/config/sdfat/dfr.h) \
     $(wildcard include/config/sdfat/dfr/debug.h) \

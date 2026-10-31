@@ -905,7 +905,6 @@ deps_fs/f2fs/inode.o := \
   include/linux/elevator.h \
   include/linux/hashtable.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -934,6 +933,7 @@ deps_fs/f2fs/inode.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   fs/f2fs/f2fs.h \
     $(wildcard include/config/f2fs/fs/encryption.h) \
     $(wildcard include/config/f2fs/fault/injection.h) \

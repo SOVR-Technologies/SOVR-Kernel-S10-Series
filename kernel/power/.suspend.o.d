@@ -260,12 +260,16 @@ suspend.o: kernel/power/suspend.c include/linux/kconfig.h \
   include/linux/memcontrol.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/freezer.h \
-  include/linux/syscore_ops.h include/trace/events/power.h \
-  include/linux/pm_qos.h include/trace/define_trace.h \
-  include/linux/moduleparam.h include/linux/wakeup_reason.h \
-  include/linux/sec_debug.h include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/freezer.h include/linux/syscore_ops.h \
+  include/trace/events/power.h include/linux/pm_qos.h \
+  include/trace/define_trace.h include/linux/moduleparam.h \
+  include/linux/wakeup_reason.h include/linux/sec_debug.h \
+  include/linux/reboot.h include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/irq.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \

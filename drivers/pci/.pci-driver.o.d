@@ -254,11 +254,12 @@ pci-driver.o: drivers/pci/pci-driver.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/freezer.h include/linux/kexec.h \
-  include/linux/crash_core.h include/linux/elfcore.h \
-  include/linux/user.h include/uapi/linux/elfcore.h \
-  include/linux/signal.h include/linux/ptrace.h \
-  include/linux/sched/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h include/linux/pid_namespace.h \
-  include/uapi/linux/ptrace.h include/uapi/linux/kexec.h \
-  drivers/pci/pci.h
+  include/linux/bio.h include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/freezer.h \
+  include/linux/kexec.h include/linux/crash_core.h \
+  include/linux/elfcore.h include/linux/user.h \
+  include/uapi/linux/elfcore.h include/linux/signal.h \
+  include/linux/ptrace.h include/linux/sched/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
+  include/uapi/linux/kexec.h drivers/pci/pci.h

@@ -235,4 +235,10 @@ libfs.o: fs/libfs.c include/linux/kconfig.h include/generated/autoconf.h \
   include/asm-generic/statfs.h include/uapi/asm-generic/statfs.h \
   include/linux/quotaops.h include/linux/namei.h \
   include/linux/exportfs.h include/linux/writeback.h \
-  include/linux/buffer_head.h fs/internal.h
+  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
+  include/uapi/linux/taskstats.h include/linux/ns_common.h \
+  include/linux/nsproxy.h include/linux/user_namespace.h \
+  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
+  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
+  include/linux/cgroup_subsys.h include/linux/buffer_head.h \
+  fs/internal.h

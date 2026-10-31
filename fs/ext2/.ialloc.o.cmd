@@ -902,7 +902,6 @@ deps_fs/ext2/ialloc.o := \
   include/linux/elevator.h \
   include/linux/hashtable.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -931,6 +930,7 @@ deps_fs/ext2/ialloc.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/buffer_head.h \
   include/linux/random.h \
     $(wildcard include/config/arch/random.h) \

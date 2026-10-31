@@ -257,11 +257,16 @@ samsung.o: drivers/tty/serial/samsung.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/freezer.h include/linux/of.h \
-  include/linux/property.h include/linux/fwnode.h \
-  include/linux/sched/clock.h include/linux/sched/signal.h \
-  include/linux/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h drivers/tty/serial/samsung.h \
-  include/linux/pm_qos.h drivers/tty/serial/../../pinctrl/core.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
+  include/linux/freezer.h include/linux/of.h include/linux/property.h \
+  include/linux/fwnode.h include/linux/sched/clock.h \
+  include/linux/sched/signal.h include/linux/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  drivers/tty/serial/samsung.h include/linux/pm_qos.h \
+  drivers/tty/serial/../../pinctrl/core.h \
   include/linux/pinctrl/pinconf.h include/linux/pinctrl/machine.h \
   include/soc/samsung/exynos-pm.h include/linux/proc_fs.h

@@ -971,6 +971,10 @@ deps_drivers/mmc/core/core.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/node.h \
     $(wildcard include/config/memory/hotplug/sparse.h) \
   include/linux/freezer.h \
@@ -1033,10 +1037,6 @@ deps_drivers/mmc/core/core.o := \
     $(wildcard include/config/bsd/disklabel.h) \
     $(wildcard include/config/unixware/disklabel.h) \
     $(wildcard include/config/minix/subpartition.h) \
-  include/linux/mempool.h \
-  include/linux/bio.h \
-  include/linux/ioprio.h \
-  include/linux/iocontext.h \
   include/linux/bsg.h \
   include/uapi/linux/bsg.h \
   include/uapi/linux/blkzoned.h \

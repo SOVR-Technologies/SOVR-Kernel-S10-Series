@@ -1,5 +1,5 @@
 !<thin>
-//                                              714       `
+//                                              706       `
 input.o/
 input-compat.o/
 input-mt.o/
@@ -22,10 +22,10 @@ tablet/gtco.o/
 tablet/hanwang.o/
 tablet/kbtab.o/
 touchscreen/of_touchscreen.o/
-touchscreen/sec_ts/y771_d/sec_ts.o/
-touchscreen/sec_ts/y771_d/sec_ts_fw.o/
-touchscreen/sec_ts/y771_d/sec_ts_fn.o/
-touchscreen/sec_ts/y771_d/sec_ts_ioctl.o/
+touchscreen/sec_ts/y771/sec_ts.o/
+touchscreen/sec_ts/y771/sec_ts_fw.o/
+touchscreen/sec_ts/y771/sec_ts_fn.o/
+touchscreen/sec_ts/y771/sec_ts_ioctl.o/
 misc/gpio_event.o/
 misc/gpio_matrix.o/
 misc/gpio_input.o/
@@ -60,19 +60,19 @@ certify_hall.o/
 /299            0           0     0     644     10064     `
 /317            0           0     0     644     7184      `
 /333            0           0     0     644     6336      `
-/363            0           0     0     644     156800    `
-/399            0           0     0     644     48832     `
-/438            0           0     0     644     310416    `
-/477            0           0     0     644     13048     `
-/519            0           0     0     644     5936      `
-/538            0           0     0     644     10216     `
-/558            0           0     0     644     9320      `
-/577            0           0     0     644     2816      `
-/597            0           0     0     644     4912      `
-/615            0           0     0     644     10704     `
-/632            0           0     0     644     23592     `
-/647            0           0     0     644     4824      `
-/659            0           0     0     644     7600      `
-/671            0           0     0     644     4712      `
-/690            0           0     0     644     14248     `
-/698            0           0     0     644     13480     `
+/363            0           0     0     644     135936    `
+/397            0           0     0     644     45648     `
+/434            0           0     0     644     282072    `
+/471            0           0     0     644     13048     `
+/511            0           0     0     644     5936      `
+/530            0           0     0     644     10216     `
+/550            0           0     0     644     9320      `
+/569            0           0     0     644     2816      `
+/589            0           0     0     644     4912      `
+/607            0           0     0     644     10704     `
+/624            0           0     0     644     23592     `
+/639            0           0     0     644     4824      `
+/651            0           0     0     644     7600      `
+/663            0           0     0     644     4712      `
+/682            0           0     0     644     14248     `
+/690            0           0     0     644     13480     `

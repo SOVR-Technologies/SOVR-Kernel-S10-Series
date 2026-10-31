@@ -1013,6 +1013,10 @@ deps_drivers/pci/pci-driver.o := \
   include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h \
     $(wildcard include/config/debug/fs.h) \
+  include/linux/bio.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   include/linux/freezer.h \
   include/linux/kexec.h \
     $(wildcard include/config/kexec/core.h) \

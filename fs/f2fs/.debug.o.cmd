@@ -901,7 +901,6 @@ deps_fs/f2fs/debug.o := \
   include/linux/elevator.h \
   include/linux/hashtable.h \
   include/linux/writeback.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -930,6 +929,7 @@ deps_fs/f2fs/debug.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/blk-cgroup.h \
   include/linux/f2fs_fs.h \
   include/linux/debugfs.h \
   fs/f2fs/f2fs.h \

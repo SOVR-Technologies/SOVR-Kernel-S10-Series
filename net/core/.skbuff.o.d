@@ -296,6 +296,11 @@ skbuff.o: net/core/skbuff.c include/linux/kconfig.h \
   include/linux/memcontrol.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/filter.h include/linux/cryptohash.h \
   include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
@@ -338,8 +343,4 @@ skbuff.o: net/core/skbuff.c include/linux/kconfig.h \
   include/net/ip6_fib.h include/linux/ipv6_route.h \
   include/uapi/linux/ipv6_route.h include/net/gro_cells.h \
   include/trace/events/skb.h include/linux/tracepoint.h \
-  include/trace/define_trace.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h \
-  include/soc/samsung/exynos-modem-ctrl.h
+  include/trace/define_trace.h include/soc/samsung/exynos-modem-ctrl.h

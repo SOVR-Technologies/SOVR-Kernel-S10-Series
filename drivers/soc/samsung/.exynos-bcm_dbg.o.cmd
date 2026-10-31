@@ -944,13 +944,21 @@ deps_drivers/soc/samsung/exynos-bcm_dbg.o := \
     $(wildcard include/config/blk/dev/integrity.h) \
   include/linux/bvec.h \
     $(wildcard include/config/blk/dev/crypt/dun.h) \
-  include/linux/freezer.h \
-  include/linux/of_reserved_mem.h \
-    $(wildcard include/config/of/reserved/mem.h) \
-  include/linux/sched/clock.h \
-    $(wildcard include/config/have/unstable/sched/clock.h) \
-  arch/arm64/include/asm/map.h \
-    $(wildcard include/config/debug/ll.h) \
+  include/linux/bio.h \
+  include/linux/highmem.h \
+    $(wildcard include/config/x86/32.h) \
+    $(wildcard include/config/debug/highmem.h) \
+  include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+    $(wildcard include/config/arm64/pan.h) \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h \
+  include/linux/mempool.h \
+  include/linux/ioprio.h \
+  include/linux/iocontext.h \
   arch/arm64/include/asm/io.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h \
@@ -966,10 +974,16 @@ deps_drivers/soc/samsung/exynos-bcm_dbg.o := \
     $(wildcard include/config/pci.h) \
     $(wildcard include/config/no/generic/pci/ioport/map.h) \
     $(wildcard include/config/generic/pci/iomap.h) \
+  include/linux/freezer.h \
+  include/linux/of_reserved_mem.h \
+    $(wildcard include/config/of/reserved/mem.h) \
+  include/linux/sched/clock.h \
+    $(wildcard include/config/have/unstable/sched/clock.h) \
+  arch/arm64/include/asm/map.h \
+    $(wildcard include/config/debug/ll.h) \
   arch/arm64/include/asm/tlbflush.h \
     $(wildcard include/config/qcom/falkor/erratum/1009.h) \
     $(wildcard include/config/soc/exynos9820.h) \
-  arch/arm64/include/asm/cacheflush.h \
   include/soc/samsung/exynos-adv-tracer-ipc.h \
   include/soc/samsung/exynos-bcm_dbg.h \
     $(wildcard include/config/exynos/bcm/dbg.h) \

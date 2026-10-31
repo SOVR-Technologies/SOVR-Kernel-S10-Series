@@ -243,8 +243,10 @@ mmu.o: arch/arm64/mm/mmu.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/node.h include/linux/device.h include/linux/kobject.h \
-  include/linux/sysfs.h include/linux/kobject_ns.h include/linux/klist.h \
+  include/linux/bio.h include/linux/mempool.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/node.h include/linux/device.h \
+  include/linux/kobject.h include/linux/sysfs.h \
+  include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h include/linux/slab.h \

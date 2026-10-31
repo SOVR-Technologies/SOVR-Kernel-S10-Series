@@ -909,8 +909,6 @@ deps_fs/super.o := \
     $(wildcard include/config/audit.h) \
     $(wildcard include/config/securityfs.h) \
   include/linux/writeback.h \
-  include/linux/backing-dev.h \
-  include/linux/blk-cgroup.h \
   include/linux/cgroup.h \
     $(wildcard include/config/sock/cgroup/data.h) \
     $(wildcard include/config/cgroup/net/prio.h) \
@@ -939,6 +937,8 @@ deps_fs/super.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/backing-dev.h \
+  include/linux/blk-cgroup.h \
   include/linux/cleancache.h \
     $(wildcard include/config/cleancache.h) \
   include/linux/exportfs.h \
