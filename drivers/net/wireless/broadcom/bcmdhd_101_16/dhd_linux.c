@@ -19308,7 +19308,7 @@ dhd_nla_put_sssr_dump_len(void *ndev, uint32 *arr_len)
 #endif /* DHD_SSSR_DUMP */
 
 uint32
-dhd_get_time_str_len()
+dhd_get_time_str_len(void)
 {
 	char *ts = NULL, time_str[128];
 
@@ -22301,6 +22301,12 @@ dhd_smmu_fault_handler(uint32 axid, ulong fault_addr)
 	dhd_axi_error(dhdp);
 #endif /* DHD_USE_WQ_FOR_DNGL_AXI_ERROR */
 #endif /* DNGL_AXI_ERROR_LOGGING */
+}
+EXPORT_SYMBOL(dhd_smmu_fault_handler);
+#else
+void dhd_smmu_fault_handler(uint32 axid, ulong fault_addr)
+{
+	DHD_ERROR(("%s: axid:0x%x, fault_addr:0x%lx\n", __FUNCTION__, axid, fault_addr));
 }
 EXPORT_SYMBOL(dhd_smmu_fault_handler);
 #endif /* DHD_MAP_LOGGING */

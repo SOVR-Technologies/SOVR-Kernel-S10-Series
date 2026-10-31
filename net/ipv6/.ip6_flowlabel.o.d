@@ -20,7 +20,13 @@ ip6_flowlabel.o: net/ipv6/ip6_flowlabel.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \
   include/uapi/asm-generic/sockios.h include/uapi/linux/sockios.h \
   include/linux/uio.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -278,11 +284,6 @@ ip6_flowlabel.o: net/ipv6/ip6_flowlabel.c include/linux/kconfig.h \
   include/linux/memcontrol.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/bio.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/filter.h include/linux/cryptohash.h \
   include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \

@@ -1,4 +1,4 @@
-cmd_fs/ext4/balloc.o := ccache clang -Wp,-MD,fs/ext4/.balloc.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-enum-compare-conditional -Wno-enum-enum-conversion    -DKBUILD_BASENAME='"balloc"'  -DKBUILD_MODNAME='"ext4"' -c -o fs/ext4/.tmp_balloc.o fs/ext4/balloc.c
+cmd_fs/ext4/balloc.o := clang -Wp,-MD,fs/ext4/.balloc.o.d -nostdinc -isystem /home/rui/toolchains/neutron-clang/lib/clang/24/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-attribute-alias -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-default-const-init-unsafe -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-cast-function-type-strict -Wno-unused-but-set-variable -Wno-deprecated-non-prototype -Wno-strict-prototypes -mno-global-merge -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-unaligned-access -Wno-cast-function-type-strict -Wno-enum-compare-conditional -Wno-enum-enum-conversion    -DKBUILD_BASENAME='"balloc"'  -DKBUILD_MODNAME='"ext4"' -c -o fs/ext4/.tmp_balloc.o fs/ext4/balloc.c
 
 source_fs/ext4/balloc.o := fs/ext4/balloc.c
 
@@ -128,7 +128,13 @@ deps_fs/ext4/balloc.o := \
     $(wildcard include/config/arch/has/refcount.h) \
     $(wildcard include/config/panic/timeout.h) \
     $(wildcard include/config/tracing.h) \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/log2.h \
     $(wildcard include/config/arch/has/ilog2/u32.h) \
     $(wildcard include/config/arch/has/ilog2/u64.h) \
@@ -254,6 +260,7 @@ deps_fs/ext4/balloc.o := \
     $(wildcard include/config/arch/has/uaccess/flushcache.h) \
   arch/arm64/include/asm/cpufeature.h \
     $(wildcard include/config/arm64/ssbd.h) \
+    $(wildcard include/config/arm64/hw/afdbm.h) \
   include/linux/jump_label.h \
     $(wildcard include/config/jump/label.h) \
   include/linux/atomic.h \
@@ -388,6 +395,7 @@ deps_fs/ext4/balloc.o := \
     $(wildcard include/config/blk/dev/io/trace.h) \
     $(wildcard include/config/memcg.h) \
     $(wildcard include/config/slob.h) \
+    $(wildcard include/config/lru/gen.h) \
     $(wildcard include/config/compat/brk.h) \
     $(wildcard include/config/cgroups.h) \
     $(wildcard include/config/cc/stackprotector.h) \
@@ -633,6 +641,7 @@ deps_fs/ext4/balloc.o := \
   include/linux/mmzone.h \
     $(wildcard include/config/force/max/zoneorder.h) \
     $(wildcard include/config/zsmalloc.h) \
+    $(wildcard include/config/lru/gen/stats.h) \
     $(wildcard include/config/memory/hotplug.h) \
     $(wildcard include/config/flat/node/mem/map.h) \
     $(wildcard include/config/page/extension.h) \

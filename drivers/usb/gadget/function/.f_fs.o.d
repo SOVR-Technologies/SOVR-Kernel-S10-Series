@@ -18,7 +18,13 @@ f_fs.o: drivers/usb/gadget/function/f_fs.c include/linux/kconfig.h \
   include/linux/rculist.h include/linux/list.h include/linux/types.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -227,27 +233,17 @@ f_fs.o: drivers/usb/gadget/function/f_fs.c include/linux/kconfig.h \
   include/linux/hashtable.h include/linux/hid.h \
   include/linux/mod_devicetable.h include/linux/input.h \
   include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
-  include/linux/sec_debug.h include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/power_supply.h \
-  include/linux/leds.h include/uapi/linux/hid.h include/linux/module.h \
-  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
-  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
-  include/asm-generic/user.h include/uapi/linux/elf.h \
-  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
-  include/linux/rbtree_latch.h include/linux/cfi.h \
-  arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/sched/signal.h include/linux/signal.h \
-  include/linux/sched/jobctl.h include/linux/sched/task.h \
-  include/linux/uio.h include/uapi/linux/uio.h \
-  arch/arm64/include/generated/asm/unaligned.h \
+  include/linux/power_supply.h include/linux/leds.h \
+  include/uapi/linux/hid.h include/linux/module.h include/linux/kmod.h \
+  include/linux/umh.h include/linux/elf.h arch/arm64/include/asm/elf.h \
+  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
+  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
+  include/linux/moduleparam.h include/linux/rbtree_latch.h \
+  include/linux/cfi.h arch/arm64/include/asm/module.h \
+  include/asm-generic/module.h include/linux/sched/signal.h \
+  include/linux/signal.h include/linux/sched/jobctl.h \
+  include/linux/sched/task.h include/linux/uio.h \
+  include/uapi/linux/uio.h arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/linux/usb/composite.h \
   include/linux/bcd.h include/generated/uapi/linux/version.h \
@@ -257,11 +253,17 @@ f_fs.o: drivers/usb/gadget/function/f_fs.c include/linux/kconfig.h \
   include/linux/external_notify.h include/linux/usblog_proc_notify.h \
   include/linux/usb_hw_param.h include/linux/usb.h include/linux/delay.h \
   arch/arm64/include/generated/asm/delay.h include/asm-generic/delay.h \
-  include/linux/interrupt.h include/linux/pm_runtime.h \
-  include/linux/gpio.h include/asm-generic/gpio.h include/linux/of.h \
-  include/linux/property.h include/linux/fwnode.h \
-  include/linux/gpio/driver.h include/linux/irqchip/chained_irq.h \
-  include/linux/irqdomain.h include/linux/pinctrl/pinctrl.h \
+  include/linux/interrupt.h include/linux/irqreturn.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/pm_runtime.h include/linux/gpio.h \
+  include/asm-generic/gpio.h include/linux/of.h include/linux/property.h \
+  include/linux/fwnode.h include/linux/gpio/driver.h include/linux/irq.h \
+  include/linux/irqhandler.h include/linux/io.h \
+  arch/arm64/include/generated/asm/irq_regs.h \
+  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
+  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
+  include/linux/irqchip/chained_irq.h include/linux/irqdomain.h \
+  include/linux/pinctrl/pinctrl.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/usb/functionfs.h include/uapi/linux/usb/functionfs.h \

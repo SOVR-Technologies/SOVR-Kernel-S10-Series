@@ -7,7 +7,10 @@ kernel/drivers/battery_v2/sec_battery_sysfs.ko
 kernel/drivers/battery_v2/sec_battery_dt.ko
 kernel/drivers/battery_v2/max77705_fuelgauge.ko
 kernel/drivers/battery_v2/max77705_charger.ko
+kernel/drivers/battery_v2/mfc_hal_charger.ko
 kernel/drivers/battery_v2/mfc_charger.ko
+kernel/drivers/battery_v2/mfc_s2miw04_charger.ko
+kernel/drivers/battery_v2/pca9468_charger.ko
 kernel/drivers/block/brd.ko
 kernel/drivers/block/loop.ko
 kernel/drivers/block/zram/zram.ko
@@ -94,7 +97,6 @@ kernel/drivers/hid/hid-twinhan.ko
 kernel/drivers/hid/hid-uclogic.ko
 kernel/drivers/hid/hid-zpff.ko
 kernel/drivers/hid/hid-zydacron.ko
-kernel/drivers/hid/wacom.ko
 kernel/drivers/hid/hid-waltop.ko
 kernel/drivers/hid/hid-wiimote.ko
 kernel/drivers/hid/usbhid/usbhid.ko
@@ -132,18 +134,15 @@ kernel/drivers/input/tablet/gtco.ko
 kernel/drivers/input/tablet/hanwang.ko
 kernel/drivers/input/tablet/kbtab.ko
 kernel/drivers/input/touchscreen/of_touchscreen.ko
-kernel/drivers/input/touchscreen/sec_ts/y771/sec_ts.ko
-kernel/drivers/input/touchscreen/sec_ts/y771/sec_ts_fw.ko
-kernel/drivers/input/touchscreen/sec_ts/y771/sec_ts_fn.ko
-kernel/drivers/input/touchscreen/sec_ts/y771/sec_ts_ioctl.ko
+kernel/drivers/input/touchscreen/sec_ts/y771_d/sec_ts.ko
+kernel/drivers/input/touchscreen/sec_ts/y771_d/sec_ts_fw.ko
+kernel/drivers/input/touchscreen/sec_ts/y771_d/sec_ts_fn.ko
+kernel/drivers/input/touchscreen/sec_ts/y771_d/sec_ts_ioctl.ko
 kernel/drivers/input/serio/serio.ko
 kernel/drivers/input/serio/libps2.ko
 kernel/drivers/iommu/iova.ko
+kernel/drivers/kernelsu/kernelsu.ko
 kernel/drivers/leds/led-class.ko
-kernel/drivers/leds/trigger/ledtrig-timer.ko
-kernel/drivers/leds/trigger/ledtrig-oneshot.ko
-kernel/drivers/leds/trigger/ledtrig-heartbeat.ko
-kernel/drivers/leds/trigger/ledtrig-transient.ko
 kernel/drivers/md/dm-mod.ko
 kernel/drivers/md/dm-bufio.ko
 kernel/drivers/md/dm-crypt.ko
@@ -314,8 +313,6 @@ kernel/drivers/mmc/core/mmc_block.ko
 kernel/drivers/mmc/host/dw_mmc.ko
 kernel/drivers/mmc/host/dw_mmc-pltfm.ko
 kernel/drivers/mmc/host/dw_mmc-exynos.ko
-kernel/drivers/motor/cs40l2x.ko
-kernel/drivers/motor/cs40l2x-tables.ko
 kernel/drivers/motor/max77705_haptic.ko
 kernel/drivers/motor/sec_haptic.ko
 kernel/drivers/net/mii.ko
@@ -349,6 +346,7 @@ kernel/drivers/net/usb/cdc_subset.ko
 kernel/drivers/net/usb/zaurus.ko
 kernel/drivers/net/usb/usbnet.ko
 kernel/drivers/net/usb/cdc_ncm.ko
+kernel/drivers/net/usb/cdc_mbim.ko
 kernel/drivers/nvmem/nvmem_core.ko
 kernel/drivers/of/of_mdio.ko
 kernel/drivers/of/of_pci.ko
@@ -405,6 +403,7 @@ kernel/drivers/sensorhub/brcm/factory/barcode_emul_tmg3992.ko
 kernel/drivers/sensorhub/brcm/ssp_sensorhub.ko
 kernel/drivers/sensorhub/brcm/ssp_misc.ko
 kernel/drivers/sensorhub/brcm/sx9330.ko
+kernel/drivers/sensorhub/brcm/sx9360.ko
 kernel/drivers/sensorhub/brcm/ssp_bbd.ko
 kernel/drivers/sensorhub/brcm/factory/mcu_bcm4774.ko
 kernel/drivers/sensorhub/brcm/ssp_motorcallback.ko
@@ -420,6 +419,7 @@ kernel/drivers/tty/serial/serial_core.ko
 kernel/drivers/tty/serial/samsung.ko
 kernel/drivers/usb/class/cdc-acm.ko
 kernel/drivers/usb/class/usblp.ko
+kernel/drivers/usb/class/cdc-wdm.ko
 kernel/drivers/usb/common/usb-common.ko
 kernel/drivers/usb/core/usbcore.ko
 kernel/drivers/usb/dwc3/dwc3.ko
@@ -468,5 +468,7 @@ kernel/drivers/video/fbdev/exynos/panel/dpui.ko
 kernel/drivers/video/fbdev/exynos/panel/panel_notify.ko
 kernel/drivers/video/fbdev/exynos/panel/panel_poc.ko
 kernel/drivers/video/fbdev/exynos/panel/aod/aod_drv.ko
+kernel/drivers/video/fbdev/exynos/panel/panel_spi.ko
+kernel/drivers/video/fbdev/exynos/panel/dynamic_freq.ko
 kernel/drivers/watchdog/s3c2410_wdt.ko
 kernel/drivers/watchdog/softdog.ko

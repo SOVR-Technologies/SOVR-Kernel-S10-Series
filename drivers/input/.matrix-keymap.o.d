@@ -17,7 +17,13 @@ matrix-keymap.o: drivers/input/matrix-keymap.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -191,33 +197,7 @@ matrix-keymap.o: drivers/input/matrix-keymap.c include/linux/kconfig.h \
   include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/input.h include/uapi/linux/input.h \
-  include/uapi/linux/input-event-codes.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
-  arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/static_key.h \
-  include/linux/memremap.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/mod_devicetable.h \
+  include/uapi/linux/input-event-codes.h include/linux/mod_devicetable.h \
   include/linux/input/matrix_keypad.h include/linux/of.h \
   include/linux/property.h include/linux/fwnode.h include/linux/module.h \
   include/linux/kmod.h include/linux/umh.h include/linux/elf.h \

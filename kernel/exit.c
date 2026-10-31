@@ -491,6 +491,7 @@ retry:
 	 * Search in the siblings
 	 */
 	list_for_each_entry(c, &p->real_parent->children, sibling) {
+	lru_gen_migrate_mm(mm);
 		if (c->mm == mm)
 			goto assign_new_owner;
 	}

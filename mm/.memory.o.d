@@ -17,7 +17,13 @@ memory.o: mm/memory.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/list.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -198,49 +204,42 @@ memory.o: mm/memory.c include/linux/kconfig.h \
   include/linux/dqblk_v2.h include/linux/dqblk_qtree.h \
   include/linux/projid.h include/uapi/linux/quota.h \
   include/linux/nfs_fs_i.h include/linux/vmstat.h \
-  include/linux/vm_event_item.h include/linux/sched/mm.h \
-  include/linux/sched/numa_balancing.h include/linux/sched/task.h \
-  include/linux/hugetlb.h include/linux/hugetlb_inline.h \
-  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
-  include/uapi/linux/taskstats.h include/linux/seq_file.h \
-  include/linux/cred.h include/linux/key.h include/linux/sysctl.h \
-  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
-  include/linux/selinux.h include/linux/sched/user.h \
-  include/linux/kernfs.h include/linux/idr.h include/linux/ns_common.h \
-  include/linux/nsproxy.h include/linux/user_namespace.h \
-  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
-  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/mman.h \
-  include/uapi/linux/mman.h arch/arm64/include/generated/uapi/asm/mman.h \
-  include/uapi/asm-generic/mman.h include/uapi/asm-generic/mman-common.h \
-  include/linux/swap.h include/linux/memcontrol.h \
+  include/linux/vm_event_item.h include/linux/mm_inline.h \
+  include/linux/swap.h include/linux/memcontrol.h include/linux/cgroup.h \
+  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
+  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
+  include/linux/sysctl.h include/uapi/linux/sysctl.h \
+  include/linux/assoc_array.h include/linux/selinux.h \
+  include/linux/sched/user.h include/linux/kernfs.h include/linux/idr.h \
+  include/linux/ns_common.h include/linux/nsproxy.h \
+  include/linux/user_namespace.h include/linux/cgroup-defs.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/bio.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/node.h \
+  include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
+  include/linux/kobject_ns.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
+  include/linux/ratelimit.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/sched/mm.h include/linux/sched/numa_balancing.h \
+  include/linux/sched/task.h include/linux/hugetlb.h \
+  include/linux/hugetlb_inline.h include/linux/mman.h \
+  include/uapi/linux/mman.h arch/arm64/include/generated/uapi/asm/mman.h \
+  include/uapi/asm-generic/mman.h include/uapi/asm-generic/mman-common.h \
   include/linux/highmem.h include/linux/uaccess.h \
   arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/node.h include/linux/device.h \
-  include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kobject_ns.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/kasan.h \
-  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
-  include/linux/pagemap.h include/linux/ksm.h include/linux/rmap.h \
-  include/linux/delayacct.h include/linux/pfn_t.h \
-  include/linux/mmu_notifier.h include/linux/kallsyms.h \
-  include/linux/swapops.h include/linux/elf.h \
+  include/asm-generic/kmap_types.h include/linux/pagemap.h \
+  include/linux/ksm.h include/linux/rmap.h include/linux/delayacct.h \
+  include/linux/pfn_t.h include/linux/mmu_notifier.h \
+  include/linux/kallsyms.h include/linux/swapops.h include/linux/elf.h \
   arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
   include/asm-generic/user.h include/uapi/linux/elf.h \
   include/uapi/linux/elf-em.h include/linux/migrate.h \
@@ -249,7 +248,11 @@ memory.o: mm/memory.c include/linux/kconfig.h \
   include/linux/debugfs.h include/linux/userfaultfd_k.h \
   include/linux/oom.h include/linux/sched/signal.h \
   include/linux/signal.h include/linux/sched/jobctl.h \
-  include/uapi/linux/oom.h arch/arm64/include/asm/mmu_context.h \
-  include/linux/sched/hotplug.h include/asm-generic/mm_hooks.h \
-  arch/arm64/include/asm/tlbflush.h arch/arm64/include/asm/pgalloc.h \
-  arch/arm64/include/asm/tlb.h include/asm-generic/tlb.h mm/internal.h
+  include/uapi/linux/oom.h arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  arch/arm64/include/asm/mmu_context.h include/linux/sched/hotplug.h \
+  include/asm-generic/mm_hooks.h arch/arm64/include/asm/tlbflush.h \
+  arch/arm64/include/asm/pgalloc.h arch/arm64/include/asm/tlb.h \
+  include/asm-generic/tlb.h mm/internal.h

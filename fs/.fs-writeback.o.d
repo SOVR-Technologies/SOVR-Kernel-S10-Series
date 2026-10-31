@@ -2,7 +2,13 @@ fs-writeback.o: fs/fs-writeback.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -205,39 +211,40 @@ fs-writeback.o: fs/fs-writeback.c include/linux/kconfig.h \
   include/linux/kthread.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
   include/linux/kref.h include/linux/blk_types.h include/linux/bvec.h \
-  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
-  include/uapi/linux/taskstats.h include/linux/seq_file.h \
-  include/linux/cred.h include/linux/key.h include/linux/sysctl.h \
-  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
-  include/linux/selinux.h include/linux/sched/user.h \
-  include/linux/kernfs.h include/linux/idr.h include/linux/ns_common.h \
-  include/linux/nsproxy.h include/linux/user_namespace.h \
-  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
-  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/bio.h \
-  include/linux/mempool.h include/linux/ioprio.h \
-  include/linux/iocontext.h arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/blkdev.h include/linux/sched/clock.h \
   include/uapi/linux/major.h include/linux/genhd.h \
   include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kobject_ns.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/kernfs.h include/linux/idr.h include/linux/kobject_ns.h \
+  include/linux/klist.h include/linux/pinctrl/devinfo.h \
+  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
+  include/linux/cred.h include/linux/key.h include/linux/sysctl.h \
+  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
+  include/linux/selinux.h include/linux/sched/user.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/bsg.h include/uapi/linux/bsg.h \
+  include/linux/pm_wakeup.h include/linux/mempool.h include/linux/bio.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/bsg.h include/uapi/linux/bsg.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/backing-dev.h \
-  include/linux/blk-cgroup.h include/linux/tracepoint.h \
-  include/linux/memcontrol.h include/linux/page_counter.h \
-  include/linux/vmpressure.h include/linux/eventfd.h fs/internal.h \
-  include/trace/events/writeback.h include/trace/define_trace.h \
-  include/trace/trace_events.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/blk-cgroup.h include/linux/cgroup.h \
+  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
+  include/linux/ns_common.h include/linux/nsproxy.h \
+  include/linux/user_namespace.h include/linux/cgroup-defs.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/tracepoint.h include/linux/memcontrol.h \
+  include/linux/page_counter.h include/linux/vmpressure.h \
+  include/linux/eventfd.h fs/internal.h include/trace/events/writeback.h \
+  include/trace/define_trace.h include/trace/trace_events.h \
+  include/linux/trace_events.h include/linux/ring_buffer.h \
+  include/linux/poll.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \

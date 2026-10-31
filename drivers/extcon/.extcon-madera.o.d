@@ -2,7 +2,13 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -230,13 +236,9 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   include/linux/pinctrl/pinconf-generic.h \
   include/linux/pinctrl/machine.h include/linux/gpio/consumer.h \
   include/linux/input.h include/uapi/linux/input.h \
-  include/uapi/linux/input-event-codes.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
-  include/linux/interrupt.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h \
+  include/uapi/linux/input-event-codes.h include/linux/interrupt.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/platform_device.h \
   include/linux/pm_runtime.h include/linux/regmap.h \
@@ -273,9 +275,5 @@ extcon-madera.o: drivers/extcon/extcon-madera.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/bio.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h include/linux/node.h \
-  include/linux/freezer.h include/sound/madera-pdata.h
+  include/linux/node.h include/linux/freezer.h \
+  include/sound/madera-pdata.h

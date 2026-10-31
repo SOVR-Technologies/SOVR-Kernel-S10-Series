@@ -44,7 +44,13 @@ hiddev.o: drivers/hid/usbhid/hiddev.c include/linux/kconfig.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/list.h \
   include/linux/poison.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/log2.h include/linux/printk.h include/linux/init.h \
   include/linux/kern_levels.h arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
@@ -204,29 +210,7 @@ hiddev.o: drivers/hid/usbhid/hiddev.c include/linux/kconfig.h \
   include/linux/cfi.h arch/arm64/include/asm/module.h \
   include/asm-generic/module.h include/linux/input.h \
   include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
-  include/linux/sec_debug.h include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
-  arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/static_key.h \
-  include/linux/memremap.h include/linux/ioport.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/device.h include/linux/klist.h \
+  include/linux/device.h include/linux/ioport.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/pinctrl/pinctrl-state.h \
   include/linux/pm.h include/linux/ratelimit.h \
@@ -235,9 +219,12 @@ hiddev.o: drivers/hid/usbhid/hiddev.c include/linux/kconfig.h \
   include/linux/usb/ch9.h include/uapi/linux/usb/ch9.h \
   include/linux/delay.h arch/arm64/include/generated/asm/delay.h \
   include/asm-generic/delay.h include/linux/interrupt.h \
-  include/linux/hardirq.h include/linux/ftrace_irq.h \
-  include/linux/vtime.h include/linux/context_tracking_state.h \
-  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/kvm_arm.h \
+  include/linux/irqreturn.h include/linux/irqnr.h \
+  include/uapi/linux/irqnr.h include/linux/hardirq.h \
+  include/linux/ftrace_irq.h include/linux/vtime.h \
+  include/linux/context_tracking_state.h include/linux/static_key.h \
+  arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
+  include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/pm_runtime.h \
   include/linux/hid.h include/linux/power_supply.h include/linux/leds.h \
   include/uapi/linux/hid.h include/linux/hiddev.h \

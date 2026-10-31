@@ -1,4 +1,4 @@
-cmd_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := ccache clang -Wp,-MD,drivers/media/platform/exynos/fimc-is2/hardware/.fimc-is-hw-isp.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor -Idrivers/media/platform/exynos/fimc-is2/sensor/csi -Idrivers/media/platform/exynos/fimc-is2/sensor/module_framework -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd/preprocessor -Idrivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0 -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd -Idrivers/media/platform/exynos/fimc-is2/ -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor    -DKBUILD_BASENAME='"fimc_is_hw_isp"'  -DKBUILD_MODNAME='"fimc_is_hw_isp"' -c -o drivers/media/platform/exynos/fimc-is2/hardware/.tmp_fimc-is-hw-isp.o drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.c
+cmd_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := clang -Wp,-MD,drivers/media/platform/exynos/fimc-is2/hardware/.fimc-is-hw-isp.o.d -nostdinc -isystem /home/rui/toolchains/neutron-clang/lib/clang/24/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-attribute-alias -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-default-const-init-unsafe -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-cast-function-type-strict -Wno-unused-but-set-variable -Wno-deprecated-non-prototype -Wno-strict-prototypes -mno-global-merge -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-unaligned-access -Wno-cast-function-type-strict -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor -Idrivers/media/platform/exynos/fimc-is2/sensor/csi -Idrivers/media/platform/exynos/fimc-is2/sensor/module_framework -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd/preprocessor -Idrivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0 -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd -Idrivers/media/platform/exynos/fimc-is2/ -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor    -DKBUILD_BASENAME='"fimc_is_hw_isp"'  -DKBUILD_MODNAME='"fimc_is_hw_isp"' -c -o drivers/media/platform/exynos/fimc-is2/hardware/.tmp_fimc-is-hw-isp.o drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.c
 
 source_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.c
 
@@ -131,7 +131,13 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
     $(wildcard include/config/arch/has/refcount.h) \
     $(wildcard include/config/panic/timeout.h) \
     $(wildcard include/config/tracing.h) \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/log2.h \
     $(wildcard include/config/arch/has/ilog2/u32.h) \
     $(wildcard include/config/arch/has/ilog2/u64.h) \
@@ -257,6 +263,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
     $(wildcard include/config/arch/has/uaccess/flushcache.h) \
   arch/arm64/include/asm/cpufeature.h \
     $(wildcard include/config/arm64/ssbd.h) \
+    $(wildcard include/config/arm64/hw/afdbm.h) \
   include/linux/jump_label.h \
     $(wildcard include/config/jump/label.h) \
   include/linux/atomic.h \
@@ -378,6 +385,8 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   include/linux/mmzone.h \
     $(wildcard include/config/force/max/zoneorder.h) \
     $(wildcard include/config/zsmalloc.h) \
+    $(wildcard include/config/lru/gen.h) \
+    $(wildcard include/config/lru/gen/stats.h) \
     $(wildcard include/config/flat/node/mem/map.h) \
     $(wildcard include/config/page/extension.h) \
     $(wildcard include/config/no/bootmem.h) \
@@ -520,99 +529,6 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   include/linux/mm_types_task.h \
     $(wildcard include/config/split/ptlock/cpus.h) \
     $(wildcard include/config/arch/enable/split/pmd/ptlock.h) \
-  include/linux/auxvec.h \
-  include/uapi/linux/auxvec.h \
-  arch/arm64/include/uapi/asm/auxvec.h \
-  include/linux/uprobes.h \
-    $(wildcard include/config/uprobes.h) \
-  arch/arm64/include/asm/uprobes.h \
-  arch/arm64/include/asm/debug-monitors.h \
-  arch/arm64/include/asm/esr.h \
-  arch/arm64/include/asm/probes.h \
-    $(wildcard include/config/kprobes.h) \
-  arch/arm64/include/asm/mmu.h \
-    $(wildcard include/config/unmap/kernel/at/el0.h) \
-    $(wildcard include/config/harden/branch/predictor.h) \
-  include/linux/range.h \
-  include/linux/percpu-refcount.h \
-  include/linux/bit_spinlock.h \
-  include/linux/shrinker.h \
-  include/linux/resource.h \
-  include/uapi/linux/resource.h \
-  arch/arm64/include/generated/uapi/asm/resource.h \
-  include/asm-generic/resource.h \
-  include/uapi/asm-generic/resource.h \
-  include/linux/page_ext.h \
-    $(wildcard include/config/idle/page/tracking.h) \
-  include/linux/stacktrace.h \
-    $(wildcard include/config/stacktrace.h) \
-    $(wildcard include/config/user/stacktrace/support.h) \
-  include/linux/stackdepot.h \
-  include/linux/page_ref.h \
-    $(wildcard include/config/debug/page/ref.h) \
-  include/linux/page-flags.h \
-    $(wildcard include/config/arch/uses/pg/uncached.h) \
-    $(wildcard include/config/memory/failure.h) \
-    $(wildcard include/config/swap.h) \
-    $(wildcard include/config/thp/swap.h) \
-    $(wildcard include/config/ksm.h) \
-  include/linux/tracepoint-defs.h \
-  include/linux/static_key.h \
-  include/linux/memremap.h \
-  include/linux/ioport.h \
-  arch/arm64/include/asm/pgtable.h \
-    $(wildcard include/config/uh.h) \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h \
-  arch/arm64/include/asm/fixmap.h \
-    $(wildcard include/config/acpi/apei/ghes.h) \
-  arch/arm64/include/asm/boot.h \
-  include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h \
-    $(wildcard include/config/have/arch/transparent/hugepage/pud.h) \
-    $(wildcard include/config/have/arch/soft/dirty.h) \
-    $(wildcard include/config/arch/enable/thp/migration.h) \
-    $(wildcard include/config/x86/espfix64.h) \
-  include/linux/huge_mm.h \
-  include/linux/sched/coredump.h \
-    $(wildcard include/config/core/dump/default/elf/headers.h) \
-  include/linux/fs.h \
-    $(wildcard include/config/sdp.h) \
-    $(wildcard include/config/fscrypt/sdp.h) \
-    $(wildcard include/config/fs/posix/acl.h) \
-    $(wildcard include/config/security.h) \
-    $(wildcard include/config/cgroup/writeback.h) \
-    $(wildcard include/config/ima.h) \
-    $(wildcard include/config/fsnotify.h) \
-    $(wildcard include/config/fs/encryption.h) \
-    $(wildcard include/config/epoll.h) \
-    $(wildcard include/config/five/pa/feature.h) \
-    $(wildcard include/config/proca.h) \
-    $(wildcard include/config/file/locking.h) \
-    $(wildcard include/config/quota.h) \
-    $(wildcard include/config/proc/parse/option/on/mount.h) \
-    $(wildcard include/config/mandatory/file/locking.h) \
-    $(wildcard include/config/block.h) \
-    $(wildcard include/config/migration.h) \
-  include/linux/wait_bit.h \
-  include/linux/kdev_t.h \
-  include/uapi/linux/kdev_t.h \
-  include/linux/dcache.h \
-  include/linux/rculist.h \
-  include/linux/rculist_bl.h \
-  include/linux/list_bl.h \
-  include/linux/lockref.h \
-    $(wildcard include/config/arch/use/cmpxchg/lockref.h) \
-  include/linux/stringhash.h \
-    $(wildcard include/config/dcache/word/access.h) \
-  include/linux/hash.h \
-    $(wildcard include/config/have/arch/hash.h) \
-  include/linux/path.h \
-  include/linux/stat.h \
-  arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h \
   include/linux/sched.h \
     $(wildcard include/config/virt/cpu/accounting/native.h) \
     $(wildcard include/config/sched/info.h) \
@@ -638,6 +554,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
     $(wildcard include/config/auditsyscall.h) \
     $(wildcard include/config/rt/mutexes.h) \
     $(wildcard include/config/ubsan.h) \
+    $(wildcard include/config/block.h) \
     $(wildcard include/config/task/xacct.h) \
     $(wildcard include/config/cpusets.h) \
     $(wildcard include/config/intel/rdt.h) \
@@ -648,11 +565,15 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
     $(wildcard include/config/latencytop.h) \
     $(wildcard include/config/function/graph/tracer.h) \
     $(wildcard include/config/kcov.h) \
+    $(wildcard include/config/uprobes.h) \
     $(wildcard include/config/bcache.h) \
+    $(wildcard include/config/sdp.h) \
     $(wildcard include/config/livepatch.h) \
+    $(wildcard include/config/security.h) \
     $(wildcard include/config/sec/debug/dtask.h) \
   include/uapi/linux/sched.h \
   include/linux/pid.h \
+  include/linux/rculist.h \
   include/linux/sem.h \
   include/uapi/linux/sem.h \
   include/linux/ipc.h \
@@ -700,6 +621,11 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   include/uapi/asm-generic/unistd.h \
   include/asm-generic/seccomp.h \
   include/uapi/linux/unistd.h \
+  include/linux/resource.h \
+  include/uapi/linux/resource.h \
+  arch/arm64/include/generated/uapi/asm/resource.h \
+  include/asm-generic/resource.h \
+  include/uapi/asm-generic/resource.h \
   include/linux/latencytop.h \
   include/linux/sched/prio.h \
   include/linux/signal_types.h \
@@ -716,6 +642,89 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
     $(wildcard include/config/task/io/accounting.h) \
     $(wildcard include/config/submit/bh/io/accounting.h) \
   include/linux/sec_debug_types.h \
+  include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h \
+  arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h \
+  arch/arm64/include/asm/uprobes.h \
+  arch/arm64/include/asm/debug-monitors.h \
+  arch/arm64/include/asm/esr.h \
+  arch/arm64/include/asm/probes.h \
+    $(wildcard include/config/kprobes.h) \
+  arch/arm64/include/asm/mmu.h \
+    $(wildcard include/config/unmap/kernel/at/el0.h) \
+    $(wildcard include/config/harden/branch/predictor.h) \
+  include/linux/range.h \
+  include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h \
+  include/linux/shrinker.h \
+  include/linux/page_ext.h \
+    $(wildcard include/config/idle/page/tracking.h) \
+  include/linux/stacktrace.h \
+    $(wildcard include/config/stacktrace.h) \
+    $(wildcard include/config/user/stacktrace/support.h) \
+  include/linux/stackdepot.h \
+  include/linux/page_ref.h \
+    $(wildcard include/config/debug/page/ref.h) \
+  include/linux/page-flags.h \
+    $(wildcard include/config/arch/uses/pg/uncached.h) \
+    $(wildcard include/config/memory/failure.h) \
+    $(wildcard include/config/swap.h) \
+    $(wildcard include/config/thp/swap.h) \
+    $(wildcard include/config/ksm.h) \
+  include/linux/tracepoint-defs.h \
+  include/linux/static_key.h \
+  include/linux/memremap.h \
+  include/linux/ioport.h \
+  arch/arm64/include/asm/pgtable.h \
+    $(wildcard include/config/uh.h) \
+  arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h \
+  arch/arm64/include/asm/fixmap.h \
+    $(wildcard include/config/acpi/apei/ghes.h) \
+  arch/arm64/include/asm/boot.h \
+  include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h \
+    $(wildcard include/config/have/arch/transparent/hugepage/pud.h) \
+    $(wildcard include/config/have/arch/soft/dirty.h) \
+    $(wildcard include/config/arch/enable/thp/migration.h) \
+    $(wildcard include/config/x86/espfix64.h) \
+  include/linux/huge_mm.h \
+  include/linux/sched/coredump.h \
+    $(wildcard include/config/core/dump/default/elf/headers.h) \
+  include/linux/fs.h \
+    $(wildcard include/config/fscrypt/sdp.h) \
+    $(wildcard include/config/fs/posix/acl.h) \
+    $(wildcard include/config/cgroup/writeback.h) \
+    $(wildcard include/config/ima.h) \
+    $(wildcard include/config/fsnotify.h) \
+    $(wildcard include/config/fs/encryption.h) \
+    $(wildcard include/config/epoll.h) \
+    $(wildcard include/config/five/pa/feature.h) \
+    $(wildcard include/config/proca.h) \
+    $(wildcard include/config/file/locking.h) \
+    $(wildcard include/config/quota.h) \
+    $(wildcard include/config/proc/parse/option/on/mount.h) \
+    $(wildcard include/config/mandatory/file/locking.h) \
+    $(wildcard include/config/migration.h) \
+  include/linux/wait_bit.h \
+  include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h \
+  include/linux/dcache.h \
+  include/linux/rculist_bl.h \
+  include/linux/list_bl.h \
+  include/linux/lockref.h \
+    $(wildcard include/config/arch/use/cmpxchg/lockref.h) \
+  include/linux/stringhash.h \
+    $(wildcard include/config/dcache/word/access.h) \
+  include/linux/hash.h \
+    $(wildcard include/config/have/arch/hash.h) \
+  include/linux/path.h \
+  include/linux/stat.h \
+  arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h \
   include/linux/sched/task_stack.h \
     $(wildcard include/config/debug/stack/usage.h) \
   include/uapi/linux/magic.h \
@@ -978,7 +987,10 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-common-enum.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-cmd.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-interface.h \
-  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-framemgr.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-video.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-time.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-hw.h \
     $(wildcard include/config/use/csi/dmaout/feature.h) \
     $(wildcard include/config/exynos/fimc/bns.h) \
@@ -1004,6 +1016,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   include/linux/regulator/consumer.h \
     $(wildcard include/config/regulator.h) \
     $(wildcard include/config/sec/pm.h) \
+  drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-type.h \
   drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0/fimc-is-hw-chain.h \
     $(wildcard include/config/soc/exynos9820/evt0.h) \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-hw-api-common.h \
@@ -1080,6 +1093,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-isp.o := \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-flite.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-csi.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-hw.h \
+  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-helper-i2c.h \
   include/linux/i2c.h \
     $(wildcard include/config/i2c.h) \

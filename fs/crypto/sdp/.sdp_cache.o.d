@@ -21,7 +21,13 @@ sdp_cache.o: fs/crypto/sdp/sdp_cache.c include/linux/kconfig.h \
   include/linux/rculist.h include/linux/list.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -229,8 +235,9 @@ sdp_cache.o: fs/crypto/sdp/sdp_cache.c include/linux/kconfig.h \
   include/linux/pm.h include/linux/ratelimit.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/sdp/../../fs/crypto/sdp/sdp_crypto.h include/crypto/aead.h \
+  fs/crypto/sdp/../sdp/../fscrypt_knox_private.h \
   include/linux/fscrypto_sdp_cache.h include/linux/fscrypto_sdp_ioctl.h \
   include/linux/fscrypto_sdp_name.h \
-  fs/crypto/sdp/fscrypto_sdp_dek_private.h \
-  fs/crypto/sdp/fscrypto_sdp_xattr_private.h fs/crypto/sdp/sdp_crypto.h \
-  include/sdp/fs_request.h
+  fs/crypto/sdp/../sdp/fscrypto_sdp_dek_private.h \
+  fs/crypto/sdp/../sdp/fscrypto_sdp_xattr_private.h \
+  fs/crypto/sdp/../sdp/sdp_crypto.h include/sdp/fs_request.h

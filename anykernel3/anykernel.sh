@@ -4,7 +4,7 @@
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=SOVR Kernel v2.2 (OneUI 6 / Android 14) - Galaxy S10+
+kernel.string=SOVR Kernel v3.0 (OneUI 6 / Android 14) - Galaxy S10+
 do.devicecheck=0
 do.modules=0
 do.systemless=1

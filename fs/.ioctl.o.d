@@ -16,7 +16,13 @@ ioctl.o: fs/ioctl.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -243,17 +249,11 @@ ioctl.o: fs/ioctl.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/cgroup_subsys.h include/linux/file.h \
   include/linux/security.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/bio.h \
+  include/linux/blk_types.h include/linux/bvec.h \
+  include/linux/buffer_head.h include/linux/pagemap.h \
   include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/buffer_head.h include/linux/pagemap.h \
-  include/linux/hugetlb_inline.h include/linux/falloc.h \
-  include/uapi/linux/falloc.h fs/internal.h \
+  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
+  include/linux/falloc.h include/uapi/linux/falloc.h fs/internal.h \
   arch/arm64/include/generated/uapi/asm/ioctls.h \
   include/uapi/asm-generic/ioctls.h

@@ -21,7 +21,13 @@ rc-ir-raw.o: drivers/media/rc/rc-ir-raw.c include/linux/kconfig.h \
   include/linux/rculist.h include/linux/list.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
   include/linux/bits.h arch/arm64/include/asm/bitops.h \
@@ -202,19 +208,9 @@ rc-ir-raw.o: drivers/media/rc/rc-ir-raw.c include/linux/kconfig.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/media/rc-map.h include/linux/input.h \
   include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
-  include/linux/sec_debug.h include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
-  arch/arm64/include/asm/irq.h include/asm-generic/irq.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/idr.h include/linux/kobject_ns.h include/linux/kref.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/device.h include/linux/klist.h \
+  include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
+  include/linux/kernfs.h include/linux/idr.h include/linux/kobject_ns.h \
+  include/linux/kref.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/assoc_array.h include/linux/selinux.h \

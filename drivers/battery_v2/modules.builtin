@@ -3,4 +3,7 @@ kernel/drivers/battery_v2/sec_battery_sysfs.ko
 kernel/drivers/battery_v2/sec_battery_dt.ko
 kernel/drivers/battery_v2/max77705_fuelgauge.ko
 kernel/drivers/battery_v2/max77705_charger.ko
+kernel/drivers/battery_v2/mfc_hal_charger.ko
 kernel/drivers/battery_v2/mfc_charger.ko
+kernel/drivers/battery_v2/mfc_s2miw04_charger.ko
+kernel/drivers/battery_v2/pca9468_charger.ko

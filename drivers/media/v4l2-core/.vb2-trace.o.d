@@ -23,7 +23,13 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
   include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
@@ -62,45 +68,41 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/sizes.h include/asm-generic/sizes.h \
   include/linux/sizes.h include/linux/mmdebug.h \
   include/asm-generic/memory_model.h include/linux/pfn.h \
-  include/asm-generic/getorder.h include/linux/auxvec.h \
-  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
-  include/linux/list.h include/linux/poison.h include/linux/spinlock.h \
-  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
+  include/asm-generic/getorder.h include/linux/sched.h \
+  include/uapi/linux/sched.h arch/arm64/include/asm/current.h \
+  include/linux/pid.h include/linux/rculist.h include/linux/list.h \
+  include/linux/poison.h include/linux/rcupdate.h \
+  include/linux/irqflags.h arch/arm64/include/asm/irqflags.h \
+  arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
+  arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
+  include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
+  include/linux/debug-snapshot-binder.h include/linux/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
-  arch/arm64/include/asm/current.h arch/arm64/include/asm/thread_info.h \
-  arch/arm64/include/asm/stack_pointer.h include/linux/irqflags.h \
-  arch/arm64/include/asm/irqflags.h arch/arm64/include/asm/ptrace.h \
-  arch/arm64/include/uapi/asm/ptrace.h arch/arm64/include/asm/hwcap.h \
-  arch/arm64/include/uapi/asm/hwcap.h include/asm-generic/ptrace.h \
-  include/linux/debug-snapshot.h include/linux/debug-snapshot-binder.h \
-  include/linux/bottom_half.h include/linux/spinlock_types.h \
-  arch/arm64/include/asm/spinlock_types.h include/linux/lockdep.h \
-  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
-  arch/arm64/include/asm/processor.h arch/arm64/include/asm/cpufeature.h \
-  include/linux/jump_label.h arch/arm64/include/asm/fpsimd.h \
-  arch/arm64/include/asm/hw_breakpoint.h arch/arm64/include/asm/virt.h \
-  arch/arm64/include/asm/sections.h include/asm-generic/sections.h \
-  arch/arm64/include/asm/pgtable-hwdef.h include/linux/rwlock.h \
-  include/linux/spinlock_api_smp.h include/linux/rwlock_api_smp.h \
-  include/linux/rbtree.h include/linux/rcupdate.h \
-  include/linux/rcutree.h include/linux/rwsem.h include/linux/err.h \
-  include/linux/osq_lock.h arch/arm64/include/generated/asm/rwsem.h \
-  include/asm-generic/rwsem.h include/linux/completion.h \
-  include/linux/wait.h include/uapi/linux/wait.h include/linux/uprobes.h \
-  arch/arm64/include/asm/uprobes.h \
-  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
-  arch/arm64/include/asm/probes.h include/linux/page-flags-layout.h \
-  include/linux/numa.h include/generated/bounds.h \
-  arch/arm64/include/asm/sparsemem.h include/linux/workqueue.h \
-  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
-  include/linux/seqlock.h include/linux/math64.h \
+  arch/arm64/include/asm/thread_info.h \
+  arch/arm64/include/asm/stack_pointer.h include/linux/bottom_half.h \
+  include/linux/lockdep.h arch/arm64/include/asm/processor.h \
+  arch/arm64/include/asm/cpufeature.h include/linux/jump_label.h \
+  arch/arm64/include/asm/fpsimd.h arch/arm64/include/asm/hw_breakpoint.h \
+  arch/arm64/include/asm/virt.h arch/arm64/include/asm/sections.h \
+  include/asm-generic/sections.h arch/arm64/include/asm/pgtable-hwdef.h \
+  include/linux/rcutree.h include/linux/sem.h include/linux/time64.h \
+  include/uapi/linux/time.h include/linux/math64.h \
   arch/arm64/include/generated/asm/div64.h include/asm-generic/div64.h \
-  include/linux/time64.h include/uapi/linux/time.h \
-  include/linux/jiffies.h include/linux/timex.h \
+  include/uapi/linux/sem.h include/linux/ipc.h include/linux/spinlock.h \
+  include/linux/spinlock_types.h arch/arm64/include/asm/spinlock_types.h \
+  include/linux/rwlock_types.h arch/arm64/include/asm/spinlock.h \
+  include/linux/rwlock.h include/linux/spinlock_api_smp.h \
+  include/linux/rwlock_api_smp.h include/linux/uidgid.h \
+  include/linux/highuid.h include/linux/rhashtable.h include/linux/err.h \
+  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
+  include/linux/list_nulls.h include/linux/workqueue.h \
+  include/linux/timer.h include/linux/ktime.h include/linux/time.h \
+  include/linux/seqlock.h include/linux/jiffies.h include/linux/timex.h \
   include/uapi/linux/timex.h include/uapi/linux/param.h \
   arch/arm64/include/uapi/asm/param.h include/asm-generic/param.h \
   include/uapi/asm-generic/param.h arch/arm64/include/asm/timex.h \
@@ -110,21 +112,8 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/linux/percpu-defs.h include/clocksource/arm_arch_timer.h \
   include/linux/timecounter.h include/asm-generic/timex.h \
   include/generated/timeconst.h include/linux/timekeeping.h \
-  include/linux/debugobjects.h arch/arm64/include/asm/mmu.h \
-  include/linux/mutex.h include/linux/debug_locks.h include/linux/poll.h \
-  include/linux/fs.h include/linux/wait_bit.h include/linux/kdev_t.h \
-  include/uapi/linux/kdev_t.h include/linux/dcache.h \
-  include/linux/rculist.h include/linux/rculist_bl.h \
-  include/linux/list_bl.h include/linux/bit_spinlock.h \
-  include/linux/lockref.h include/linux/stringhash.h \
-  include/linux/hash.h include/linux/path.h include/linux/stat.h \
-  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
-  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
-  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
-  include/linux/sem.h include/uapi/linux/sem.h include/linux/ipc.h \
-  include/linux/uidgid.h include/linux/highuid.h \
-  include/linux/rhashtable.h include/linux/jhash.h \
-  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
+  include/linux/debugobjects.h include/linux/mutex.h \
+  include/linux/osq_lock.h include/linux/debug_locks.h \
   include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h include/linux/refcount.h \
@@ -135,13 +124,13 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
   include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
   include/uapi/linux/kcov.h include/linux/plist.h \
-  include/linux/hrtimer.h include/linux/percpu.h \
+  include/linux/hrtimer.h include/linux/rbtree.h include/linux/percpu.h \
   include/linux/timerqueue.h include/linux/seccomp.h \
   include/uapi/linux/seccomp.h arch/arm64/include/asm/seccomp.h \
   arch/arm64/include/asm/unistd.h arch/arm64/include/uapi/asm/unistd.h \
   include/asm-generic/unistd.h include/uapi/asm-generic/unistd.h \
   include/asm-generic/seccomp.h include/uapi/linux/unistd.h \
-  include/linux/nodemask.h include/linux/resource.h \
+  include/linux/nodemask.h include/linux/numa.h include/linux/resource.h \
   include/uapi/linux/resource.h \
   arch/arm64/include/generated/uapi/asm/resource.h \
   include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
@@ -153,7 +142,24 @@ vb2-trace.o: drivers/media/v4l2-core/vb2-trace.c include/linux/kconfig.h \
   arch/arm64/include/uapi/asm/sigcontext.h \
   arch/arm64/include/uapi/asm/siginfo.h \
   include/uapi/asm-generic/siginfo.h include/linux/task_io_accounting.h \
-  include/linux/sec_debug_types.h include/linux/sched/task_stack.h \
+  include/linux/sec_debug_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
+  include/asm-generic/rwsem.h include/linux/completion.h \
+  include/linux/wait.h include/uapi/linux/wait.h include/linux/uprobes.h \
+  arch/arm64/include/asm/uprobes.h \
+  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
+  arch/arm64/include/asm/probes.h include/linux/page-flags-layout.h \
+  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
+  arch/arm64/include/asm/mmu.h include/linux/poll.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
+  include/linux/bit_spinlock.h include/linux/lockref.h \
+  include/linux/stringhash.h include/linux/hash.h include/linux/path.h \
+  include/linux/stat.h arch/arm64/include/asm/stat.h \
+  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
+  arch/arm64/include/asm/compat.h include/linux/sched/task_stack.h \
   include/uapi/linux/magic.h include/uapi/linux/stat.h \
   include/linux/list_lru.h include/linux/shrinker.h \
   include/linux/radix-tree.h include/linux/capability.h \

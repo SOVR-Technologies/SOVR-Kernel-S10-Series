@@ -18,7 +18,13 @@ input-compat.o: drivers/input/input-compat.c include/linux/kconfig.h \
   include/linux/rculist.h include/linux/list.h include/linux/types.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
   include/linux/bits.h arch/arm64/include/asm/bitops.h \
@@ -195,37 +201,15 @@ input-compat.o: drivers/input/input-compat.c include/linux/kconfig.h \
   include/uapi/linux/quota.h include/linux/nfs_fs_i.h \
   include/uapi/linux/aio_abi.h include/linux/input.h \
   include/uapi/linux/input.h include/uapi/linux/input-event-codes.h \
-  include/linux/sec_debug.h include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/irqreturn.h \
-  include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
-  arch/arm64/include/asm/io.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/mm.h include/linux/range.h \
-  include/linux/percpu-refcount.h include/linux/page_ext.h \
-  include/linux/stacktrace.h include/linux/stackdepot.h \
-  include/linux/page_ref.h include/linux/page-flags.h \
-  include/linux/tracepoint-defs.h include/linux/static_key.h \
-  include/linux/memremap.h include/linux/ioport.h \
-  include/linux/huge_mm.h include/linux/sched/coredump.h \
-  include/linux/vmstat.h include/linux/vm_event_item.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/slab.h include/linux/kmemleak.h \
-  include/linux/kasan.h arch/arm64/include/asm/irq.h \
-  include/asm-generic/irq.h arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
-  include/linux/idr.h include/linux/kobject_ns.h include/linux/kref.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/device.h include/linux/klist.h \
+  include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
+  include/linux/sysfs.h include/linux/kernfs.h include/linux/idr.h \
+  include/linux/kobject_ns.h include/linux/kref.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
   include/linux/sysctl.h include/uapi/linux/sysctl.h \
   include/linux/assoc_array.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
-  include/linux/pm.h include/linux/ratelimit.h \
+  include/linux/pm.h include/linux/ratelimit.h include/linux/slab.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/mod_devicetable.h

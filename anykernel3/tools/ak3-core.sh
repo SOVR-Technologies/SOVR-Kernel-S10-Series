@@ -348,7 +348,7 @@ flash_boot() {
             [ -f $fdt ] && $bin/magiskboot dtb $fdt patch;
           done;
         else
-          ui_print "  • Magisk has been preserved.";
+          ui_print "  • KernelSU-Next & Ramdisk preserved.";
           case $kernel in
             *-dtb) rm -f kernel_dtb;;
           esac;

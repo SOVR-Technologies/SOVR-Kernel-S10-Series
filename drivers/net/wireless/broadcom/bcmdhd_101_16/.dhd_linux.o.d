@@ -1,8 +1,8 @@
 dhd_linux.o: drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_linux.c \
-  /home/rui/kernel_s10/./include/linux/kconfig.h \
-  include/generated/autoconf.h include/linux/compiler_types.h \
-  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  /home/rui/kernel_s10/drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_sec_feature.h \
+  include/linux/kconfig.h include/generated/autoconf.h \
+  include/linux/compiler_types.h include/linux/compiler-gcc.h \
+  include/linux/compiler-clang.h \
+  drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_sec_feature.h \
   drivers/net/wireless/broadcom/bcmdhd_101_16/include/linuxver.h \
   drivers/net/wireless/broadcom/bcmdhd_101_16/include/typedefs.h \
   include/generated/uapi/linux/version.h include/linux/types.h \
@@ -17,10 +17,16 @@ dhd_linux.o: drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_linux.c \
   include/uapi/linux/stddef.h arch/arm64/include/uapi/asm/posix_types.h \
   include/uapi/asm-generic/posix_types.h \
   drivers/net/wireless/broadcom/bcmdhd_101_16/include/bcmdefs.h \
-  include/linux/kconfig.h include/linux/module.h include/linux/list.h \
-  include/linux/poison.h include/linux/const.h \
-  include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  include/linux/module.h include/linux/list.h include/linux/poison.h \
+  include/linux/const.h include/uapi/linux/const.h \
+  include/linux/kernel.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -66,8 +72,8 @@ dhd_linux.o: drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_linux.c \
   arch/arm64/include/asm/ptrace.h arch/arm64/include/uapi/asm/ptrace.h \
   arch/arm64/include/asm/hwcap.h arch/arm64/include/uapi/asm/hwcap.h \
   include/asm-generic/ptrace.h include/linux/debug-snapshot.h \
-  /home/rui/kernel_s10/./include/linux/debug-snapshot-binder.h \
-  include/linux/preempt.h arch/arm64/include/generated/asm/preempt.h \
+  include/linux/debug-snapshot-binder.h include/linux/preempt.h \
+  arch/arm64/include/generated/asm/preempt.h \
   include/asm-generic/preempt.h include/linux/thread_info.h \
   include/linux/restart_block.h include/linux/errno.h \
   include/uapi/linux/errno.h \
@@ -377,13 +383,8 @@ dhd_linux.o: drivers/net/wireless/broadcom/bcmdhd_101_16/dhd_linux.c \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/bio.h \
-  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  include/linux/filter.h include/linux/cryptohash.h \
-  include/linux/set_memory.h \
+  include/linux/backing-dev-defs.h include/linux/filter.h \
+  include/linux/cryptohash.h include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/net/gen_stats.h include/uapi/linux/gen_stats.h \

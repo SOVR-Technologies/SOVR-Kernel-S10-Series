@@ -20,7 +20,13 @@ sys.o: kernel/sys.c include/linux/kconfig.h include/generated/autoconf.h \
   include/uapi/asm-generic/posix_types.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h arch/arm64/include/asm/linkage.h \
   include/linux/types.h include/linux/bitops.h include/linux/bits.h \
   include/linux/const.h include/uapi/linux/const.h \
@@ -112,39 +118,13 @@ sys.o: kernel/sys.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/percpu.h arch/arm64/include/asm/topology.h \
   include/linux/arch_topology.h include/asm-generic/topology.h \
   include/linux/rbtree.h include/linux/mm_types.h \
-  include/linux/mm_types_task.h include/linux/auxvec.h \
-  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
-  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
-  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
-  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
-  include/linux/range.h include/linux/percpu-refcount.h \
-  include/linux/bit_spinlock.h include/linux/shrinker.h \
-  include/linux/resource.h include/uapi/linux/resource.h \
-  arch/arm64/include/generated/uapi/asm/resource.h \
-  include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
-  include/linux/page_ext.h include/linux/stacktrace.h \
-  include/linux/stackdepot.h include/linux/page_ref.h \
-  include/linux/page-flags.h include/linux/tracepoint-defs.h \
-  include/linux/static_key.h include/linux/memremap.h \
-  include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
-  arch/arm64/include/asm/proc-fns.h \
-  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
-  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
-  include/asm-generic/pgtable.h include/linux/huge_mm.h \
-  include/linux/sched/coredump.h include/linux/fs.h \
-  include/linux/wait_bit.h include/linux/kdev_t.h \
-  include/uapi/linux/kdev_t.h include/linux/dcache.h \
-  include/linux/rculist.h include/linux/rculist_bl.h \
-  include/linux/list_bl.h include/linux/lockref.h \
-  include/linux/stringhash.h include/linux/hash.h include/linux/path.h \
-  include/linux/stat.h arch/arm64/include/asm/stat.h \
-  arch/arm64/include/uapi/asm/stat.h include/uapi/asm-generic/stat.h \
-  arch/arm64/include/asm/compat.h include/linux/sched.h \
-  include/uapi/linux/sched.h include/linux/pid.h include/linux/sem.h \
-  include/uapi/linux/sem.h include/linux/ipc.h include/linux/uidgid.h \
-  include/linux/highuid.h include/linux/rhashtable.h \
-  include/linux/jhash.h include/linux/unaligned/packed_struct.h \
-  include/linux/list_nulls.h include/uapi/linux/ipc.h \
+  include/linux/mm_types_task.h include/linux/sched.h \
+  include/uapi/linux/sched.h include/linux/pid.h include/linux/rculist.h \
+  include/linux/sem.h include/uapi/linux/sem.h include/linux/ipc.h \
+  include/linux/uidgid.h include/linux/highuid.h \
+  include/linux/rhashtable.h include/linux/jhash.h \
+  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
+  include/uapi/linux/ipc.h \
   arch/arm64/include/generated/uapi/asm/ipcbuf.h \
   include/uapi/asm-generic/ipcbuf.h include/linux/refcount.h \
   arch/arm64/include/generated/uapi/asm/sembuf.h \
@@ -159,25 +139,52 @@ sys.o: kernel/sys.c include/linux/kconfig.h include/generated/autoconf.h \
   arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
   arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
   include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
-  include/uapi/linux/unistd.h include/linux/latencytop.h \
-  include/linux/sched/prio.h include/linux/signal_types.h \
-  include/uapi/linux/signal.h arch/arm64/include/uapi/asm/signal.h \
-  include/asm-generic/signal.h include/uapi/asm-generic/signal.h \
+  include/uapi/linux/unistd.h include/linux/resource.h \
+  include/uapi/linux/resource.h \
+  arch/arm64/include/generated/uapi/asm/resource.h \
+  include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
+  include/linux/latencytop.h include/linux/sched/prio.h \
+  include/linux/signal_types.h include/uapi/linux/signal.h \
+  arch/arm64/include/uapi/asm/signal.h include/asm-generic/signal.h \
+  include/uapi/asm-generic/signal.h \
   include/uapi/asm-generic/signal-defs.h \
   arch/arm64/include/uapi/asm/sigcontext.h \
   arch/arm64/include/uapi/asm/siginfo.h \
   include/uapi/asm-generic/siginfo.h include/linux/task_io_accounting.h \
-  include/linux/sec_debug_types.h include/linux/sched/task_stack.h \
-  include/uapi/linux/magic.h include/uapi/linux/stat.h \
-  include/linux/list_lru.h include/linux/radix-tree.h \
-  include/linux/capability.h include/uapi/linux/capability.h \
-  include/linux/semaphore.h include/linux/fcntl.h \
-  include/uapi/linux/fcntl.h arch/arm64/include/uapi/asm/fcntl.h \
-  include/uapi/asm-generic/fcntl.h include/uapi/linux/fiemap.h \
-  include/linux/migrate_mode.h include/linux/percpu-rwsem.h \
-  include/linux/rcuwait.h include/linux/rcu_sync.h \
-  include/linux/delayed_call.h include/linux/uuid.h \
-  include/uapi/linux/uuid.h include/linux/errseq.h \
+  include/linux/sec_debug_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
+  arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
+  arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
+  include/linux/range.h include/linux/percpu-refcount.h \
+  include/linux/bit_spinlock.h include/linux/shrinker.h \
+  include/linux/page_ext.h include/linux/stacktrace.h \
+  include/linux/stackdepot.h include/linux/page_ref.h \
+  include/linux/page-flags.h include/linux/tracepoint-defs.h \
+  include/linux/static_key.h include/linux/memremap.h \
+  include/linux/ioport.h arch/arm64/include/asm/pgtable.h \
+  arch/arm64/include/asm/proc-fns.h \
+  arch/arm64/include/asm/pgtable-prot.h arch/arm64/include/asm/fixmap.h \
+  arch/arm64/include/asm/boot.h include/asm-generic/fixmap.h \
+  include/asm-generic/pgtable.h include/linux/huge_mm.h \
+  include/linux/sched/coredump.h include/linux/fs.h \
+  include/linux/wait_bit.h include/linux/kdev_t.h \
+  include/uapi/linux/kdev_t.h include/linux/dcache.h \
+  include/linux/rculist_bl.h include/linux/list_bl.h \
+  include/linux/lockref.h include/linux/stringhash.h \
+  include/linux/hash.h include/linux/path.h include/linux/stat.h \
+  arch/arm64/include/asm/stat.h arch/arm64/include/uapi/asm/stat.h \
+  include/uapi/asm-generic/stat.h arch/arm64/include/asm/compat.h \
+  include/linux/sched/task_stack.h include/uapi/linux/magic.h \
+  include/uapi/linux/stat.h include/linux/list_lru.h \
+  include/linux/radix-tree.h include/linux/capability.h \
+  include/uapi/linux/capability.h include/linux/semaphore.h \
+  include/linux/fcntl.h include/uapi/linux/fcntl.h \
+  arch/arm64/include/uapi/asm/fcntl.h include/uapi/asm-generic/fcntl.h \
+  include/uapi/linux/fiemap.h include/linux/migrate_mode.h \
+  include/linux/percpu-rwsem.h include/linux/rcuwait.h \
+  include/linux/rcu_sync.h include/linux/delayed_call.h \
+  include/linux/uuid.h include/uapi/linux/uuid.h include/linux/errseq.h \
   include/uapi/linux/fs.h include/uapi/linux/limits.h \
   include/uapi/linux/ioctl.h \
   arch/arm64/include/generated/uapi/asm/ioctl.h \
@@ -254,17 +261,8 @@ sys.o: kernel/sys.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/freezer.h include/linux/tty.h include/uapi/linux/major.h \
-  include/uapi/linux/termios.h \
+  include/linux/bvec.h include/linux/freezer.h include/linux/tty.h \
+  include/uapi/linux/major.h include/uapi/linux/termios.h \
   arch/arm64/include/generated/uapi/asm/termios.h \
   include/asm-generic/termios.h include/uapi/asm-generic/termios.h \
   arch/arm64/include/generated/uapi/asm/termbits.h \
@@ -278,16 +276,22 @@ sys.o: kernel/sys.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/file.h include/linux/mount.h include/linux/syscore_ops.h \
   include/generated/uapi/linux/version.h include/linux/ctype.h \
   include/linux/mempolicy.h include/linux/dax.h include/linux/pagemap.h \
-  include/linux/hugetlb_inline.h include/uapi/linux/mempolicy.h \
-  include/linux/syscalls.h include/trace/syscall.h \
-  include/linux/tracepoint.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/trace_seq.h \
-  include/linux/seq_buf.h include/linux/kprobes.h \
-  arch/arm64/include/asm/kprobes.h include/asm-generic/kprobes.h \
-  include/linux/binfmts.h arch/arm64/include/asm/exec.h \
-  include/uapi/linux/binfmts.h include/linux/sched/autogroup.h \
-  include/linux/sched/loadavg.h include/linux/sched/stat.h \
-  include/linux/sched/mm.h include/linux/sched/cputime.h \
-  include/linux/nospec.h include/linux/kmsg_dump.h \
-  include/generated/utsrelease.h include/linux/linux_on_dex.h \
-  include/linux/android_aid.h
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
+  include/uapi/linux/mempolicy.h include/linux/syscalls.h \
+  include/trace/syscall.h include/linux/tracepoint.h \
+  include/linux/trace_events.h include/linux/ring_buffer.h \
+  include/linux/trace_seq.h include/linux/seq_buf.h \
+  include/linux/kprobes.h arch/arm64/include/asm/kprobes.h \
+  include/asm-generic/kprobes.h include/linux/binfmts.h \
+  arch/arm64/include/asm/exec.h include/uapi/linux/binfmts.h \
+  include/linux/sched/autogroup.h include/linux/sched/loadavg.h \
+  include/linux/sched/stat.h include/linux/sched/mm.h \
+  include/linux/sched/cputime.h include/linux/nospec.h \
+  include/linux/kmsg_dump.h include/generated/utsrelease.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/linux_on_dex.h include/linux/android_aid.h

@@ -15,3 +15,5 @@ kernel/drivers/video/fbdev/exynos/panel/dpui.ko
 kernel/drivers/video/fbdev/exynos/panel/panel_notify.ko
 kernel/drivers/video/fbdev/exynos/panel/panel_poc.ko
 kernel/drivers/video/fbdev/exynos/panel/aod/aod_drv.ko
+kernel/drivers/video/fbdev/exynos/panel/panel_spi.ko
+kernel/drivers/video/fbdev/exynos/panel/dynamic_freq.ko

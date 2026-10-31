@@ -166,7 +166,7 @@ static const char pkt_cnt_msg[][20] = {
 };
 #endif /* DHD_PKTDUMP_ROAM */
 
-static const char tx_pktfate[][30] = {
+static const char __maybe_unused tx_pktfate[][30] = {
 	"TX_PKT_FATE_ACKED",			/* 0: WLFC_CTL_PKTFLAG_DISCARD */
 	"TX_PKT_FATE_FW_D11SUPPRESS",		/* 1: WLFC_CTL_PKTFLAG_D11SUPPRESS */
 	"TX_PKT_FATE_FW_WLSUPPRESS",		/* 2: WLFC_CTL_PKTFLAG_WLSUPPRESS */

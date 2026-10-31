@@ -1,4 +1,4 @@
-cmd_drivers/usb/gadget/function/f_accessory.o := ccache clang -Wp,-MD,drivers/usb/gadget/function/.f_accessory.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -g -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-enum-compare-conditional -Wno-enum-enum-conversion -I./drivers/usb/gadget/ -I./drivers/usb/gadget/udc/    -DKBUILD_BASENAME='"f_accessory"'  -DKBUILD_MODNAME='"usb_f_accessory"' -c -o drivers/usb/gadget/function/.tmp_f_accessory.o drivers/usb/gadget/function/f_accessory.c
+cmd_drivers/usb/gadget/function/f_accessory.o := clang -Wp,-MD,drivers/usb/gadget/function/.f_accessory.o.d -nostdinc -isystem /home/rui/toolchains/neutron-clang/lib/clang/24/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-attribute-alias -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-default-const-init-unsafe -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-cast-function-type-strict -Wno-unused-but-set-variable -Wno-deprecated-non-prototype -Wno-strict-prototypes -mno-global-merge -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-unaligned-access -Wno-cast-function-type-strict -Wno-enum-compare-conditional -Wno-enum-enum-conversion -I./drivers/usb/gadget/ -I./drivers/usb/gadget/udc/    -DKBUILD_BASENAME='"f_accessory"'  -DKBUILD_MODNAME='"usb_f_accessory"' -c -o drivers/usb/gadget/function/.tmp_f_accessory.o drivers/usb/gadget/function/f_accessory.c
 
 source_drivers/usb/gadget/function/f_accessory.o := drivers/usb/gadget/function/f_accessory.c
 
@@ -71,7 +71,13 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/prove/locking.h) \
     $(wildcard include/config/arch/has/refcount.h) \
     $(wildcard include/config/panic/timeout.h) \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h \
     $(wildcard include/config/uh/rkp.h) \
     $(wildcard include/config/rkp/kdp.h) \
@@ -170,6 +176,7 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/tasks/rcu.h) \
     $(wildcard include/config/memcg.h) \
     $(wildcard include/config/slob.h) \
+    $(wildcard include/config/lru/gen.h) \
     $(wildcard include/config/compat/brk.h) \
     $(wildcard include/config/cgroups.h) \
     $(wildcard include/config/cc/stackprotector.h) \
@@ -328,6 +335,7 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/arch/has/uaccess/flushcache.h) \
   arch/arm64/include/asm/cpufeature.h \
     $(wildcard include/config/arm64/ssbd.h) \
+    $(wildcard include/config/arm64/hw/afdbm.h) \
   include/linux/jump_label.h \
     $(wildcard include/config/jump/label.h) \
   arch/arm64/include/asm/fpsimd.h \
@@ -548,6 +556,7 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
   include/linux/mmzone.h \
     $(wildcard include/config/force/max/zoneorder.h) \
     $(wildcard include/config/zsmalloc.h) \
+    $(wildcard include/config/lru/gen/stats.h) \
     $(wildcard include/config/memory/hotplug.h) \
     $(wildcard include/config/flat/node/mem/map.h) \
     $(wildcard include/config/page/extension.h) \
@@ -835,40 +844,50 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
   include/uapi/linux/input.h \
     $(wildcard include/config/sec/debug/tsp/log.h) \
   include/uapi/linux/input-event-codes.h \
-  include/linux/sec_debug.h \
-    $(wildcard include/config/sec/debug/ppmpu.h) \
-    $(wildcard include/config/sec/debug/last/kmsg.h) \
-    $(wildcard include/config/samsung/vst/cal.h) \
-    $(wildcard include/config/sec/debug/extra/info.h) \
-    $(wildcard include/config/sec/debug/init/log.h) \
-    $(wildcard include/config/touchscreen/dump/mode.h) \
-    $(wildcard include/config/sec/debug/limit/backtrace.h) \
-    $(wildcard include/config/sec/debug/sysrq/kmsg.h) \
-  include/linux/reboot.h \
-  include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h \
-  include/linux/irq.h \
-    $(wildcard include/config/generic/irq/effective/aff/mask.h) \
-    $(wildcard include/config/generic/irq/ipi.h) \
-    $(wildcard include/config/irq/domain/hierarchy.h) \
-    $(wildcard include/config/generic/irq/migration.h) \
-    $(wildcard include/config/generic/pending/irq.h) \
-    $(wildcard include/config/hardirqs/sw/resend.h) \
-    $(wildcard include/config/generic/irq/legacy/alloc/hwirq.h) \
-    $(wildcard include/config/generic/irq/legacy.h) \
-  include/linux/irqhandler.h \
-  include/linux/io.h \
-    $(wildcard include/config/has/ioport/map.h) \
-    $(wildcard include/config/pci.h) \
-  arch/arm64/include/asm/io.h \
-  include/linux/blk_types.h \
-    $(wildcard include/config/blk/dev/crypt.h) \
-    $(wildcard include/config/blk/cgroup.h) \
-    $(wildcard include/config/blk/dev/throttling/low.h) \
-    $(wildcard include/config/blk/dev/integrity.h) \
-  include/linux/bvec.h \
-    $(wildcard include/config/blk/dev/crypt/dun.h) \
+  include/linux/power_supply.h \
+    $(wildcard include/config/thermal.h) \
+    $(wildcard include/config/leds/triggers.h) \
+    $(wildcard include/config/power/supply.h) \
+  include/linux/leds.h \
+    $(wildcard include/config/leds/brightness/hw/changed.h) \
+    $(wildcard include/config/leds/trigger/disk.h) \
+    $(wildcard include/config/leds/trigger/mtd.h) \
+    $(wildcard include/config/leds/trigger/camera.h) \
+    $(wildcard include/config/new/leds.h) \
+    $(wildcard include/config/leds/trigger/cpu.h) \
+  include/uapi/linux/hid.h \
+  include/linux/hiddev.h \
+    $(wildcard include/config/usb/hiddev.h) \
+  include/uapi/linux/hiddev.h \
+  include/linux/usb.h \
+    $(wildcard include/config/usb/mon.h) \
+    $(wildcard include/config/acpi.h) \
+    $(wildcard include/config/usb/led/trig.h) \
+  include/linux/usb/ch9.h \
+  include/uapi/linux/usb/ch9.h \
+    $(wildcard include/config/size.h) \
+    $(wildcard include/config/att/one.h) \
+    $(wildcard include/config/att/selfpower.h) \
+    $(wildcard include/config/att/wakeup.h) \
+    $(wildcard include/config/att/battery.h) \
+  include/linux/pm_runtime.h \
+  include/linux/usb/f_accessory.h \
+  include/uapi/linux/usb/f_accessory.h \
+  include/linux/configfs.h \
+  include/linux/usb/composite.h \
+    $(wildcard include/config/usb/configfs/uevent.h) \
+    $(wildcard include/config/interfaces.h) \
+  include/linux/bcd.h \
+  include/generated/uapi/linux/version.h \
+  include/linux/usb/gadget.h \
+    $(wildcard include/config/usb/gadget.h) \
+    $(wildcard include/config/usb/otg.h) \
+  include/linux/scatterlist.h \
+    $(wildcard include/config/debug/sg.h) \
+    $(wildcard include/config/need/sg/dma/length.h) \
+    $(wildcard include/config/sgl/alloc.h) \
+    $(wildcard include/config/arch/has/sg/chain.h) \
+    $(wildcard include/config/sg/pool.h) \
   include/linux/mm.h \
     $(wildcard include/config/have/arch/mmap/rnd/bits.h) \
     $(wildcard include/config/have/arch/mmap/rnd/compat/bits.h) \
@@ -917,6 +936,14 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/memory/balloon.h) \
     $(wildcard include/config/balloon/compaction.h) \
     $(wildcard include/config/zram/lru/writeback.h) \
+  arch/arm64/include/asm/io.h \
+  include/linux/blk_types.h \
+    $(wildcard include/config/blk/dev/crypt.h) \
+    $(wildcard include/config/blk/cgroup.h) \
+    $(wildcard include/config/blk/dev/throttling/low.h) \
+    $(wildcard include/config/blk/dev/integrity.h) \
+  include/linux/bvec.h \
+    $(wildcard include/config/blk/dev/crypt/dun.h) \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h \
     $(wildcard include/config/generic/early/ioremap.h) \
@@ -925,71 +952,12 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/xen/dom0.h) \
   include/asm-generic/io.h \
     $(wildcard include/config/generic/iomap.h) \
+    $(wildcard include/config/has/ioport/map.h) \
     $(wildcard include/config/virt/to/bus.h) \
   include/asm-generic/pci_iomap.h \
+    $(wildcard include/config/pci.h) \
     $(wildcard include/config/no/generic/pci/ioport/map.h) \
     $(wildcard include/config/generic/pci/iomap.h) \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h \
-  include/linux/irqdesc.h \
-    $(wildcard include/config/irq/preflow/fasteoi.h) \
-    $(wildcard include/config/generic/irq/debugfs.h) \
-    $(wildcard include/config/sparse/irq.h) \
-    $(wildcard include/config/handle/domain/irq.h) \
-  arch/arm64/include/generated/asm/hw_irq.h \
-  include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h \
-    $(wildcard include/config/sec/bootstat.h) \
-    $(wildcard include/config/sec/boot/stat.h) \
-    $(wildcard include/config/sec/initcall/debug.h) \
-    $(wildcard include/config/sec/param.h) \
-    $(wildcard include/config/cm/offset.h) \
-    $(wildcard include/config/wc/offset.h) \
-    $(wildcard include/config/sec/ext.h) \
-  include/linux/power_supply.h \
-    $(wildcard include/config/thermal.h) \
-    $(wildcard include/config/leds/triggers.h) \
-    $(wildcard include/config/power/supply.h) \
-  include/linux/leds.h \
-    $(wildcard include/config/leds/brightness/hw/changed.h) \
-    $(wildcard include/config/leds/trigger/disk.h) \
-    $(wildcard include/config/leds/trigger/mtd.h) \
-    $(wildcard include/config/leds/trigger/camera.h) \
-    $(wildcard include/config/new/leds.h) \
-    $(wildcard include/config/leds/trigger/cpu.h) \
-  include/uapi/linux/hid.h \
-  include/linux/hiddev.h \
-    $(wildcard include/config/usb/hiddev.h) \
-  include/uapi/linux/hiddev.h \
-  include/linux/usb.h \
-    $(wildcard include/config/usb/mon.h) \
-    $(wildcard include/config/acpi.h) \
-    $(wildcard include/config/usb/led/trig.h) \
-  include/linux/usb/ch9.h \
-  include/uapi/linux/usb/ch9.h \
-    $(wildcard include/config/size.h) \
-    $(wildcard include/config/att/one.h) \
-    $(wildcard include/config/att/selfpower.h) \
-    $(wildcard include/config/att/wakeup.h) \
-    $(wildcard include/config/att/battery.h) \
-  include/linux/pm_runtime.h \
-  include/linux/usb/f_accessory.h \
-  include/uapi/linux/usb/f_accessory.h \
-  include/linux/configfs.h \
-  include/linux/usb/composite.h \
-    $(wildcard include/config/usb/configfs/uevent.h) \
-    $(wildcard include/config/interfaces.h) \
-  include/linux/bcd.h \
-  include/generated/uapi/linux/version.h \
-  include/linux/usb/gadget.h \
-    $(wildcard include/config/usb/gadget.h) \
-    $(wildcard include/config/usb/otg.h) \
-  include/linux/scatterlist.h \
-    $(wildcard include/config/debug/sg.h) \
-    $(wildcard include/config/need/sg/dma/length.h) \
-    $(wildcard include/config/sgl/alloc.h) \
-    $(wildcard include/config/arch/has/sg/chain.h) \
-    $(wildcard include/config/sg/pool.h) \
   include/linux/usb_notify.h \
     $(wildcard include/config/usb/hw/param.h) \
     $(wildcard include/config/usb/notify/layer.h) \
@@ -1025,6 +993,26 @@ deps_drivers/usb/gadget/function/f_accessory.o := \
     $(wildcard include/config/gpio/generic.h) \
     $(wildcard include/config/gpiolib/irqchip.h) \
     $(wildcard include/config/of/gpio.h) \
+  include/linux/irq.h \
+    $(wildcard include/config/generic/irq/effective/aff/mask.h) \
+    $(wildcard include/config/generic/irq/ipi.h) \
+    $(wildcard include/config/irq/domain/hierarchy.h) \
+    $(wildcard include/config/generic/irq/migration.h) \
+    $(wildcard include/config/generic/pending/irq.h) \
+    $(wildcard include/config/hardirqs/sw/resend.h) \
+    $(wildcard include/config/generic/irq/legacy/alloc/hwirq.h) \
+    $(wildcard include/config/generic/irq/legacy.h) \
+  include/linux/irqhandler.h \
+  include/linux/io.h \
+  arch/arm64/include/generated/asm/irq_regs.h \
+  include/asm-generic/irq_regs.h \
+  include/linux/irqdesc.h \
+    $(wildcard include/config/irq/preflow/fasteoi.h) \
+    $(wildcard include/config/generic/irq/debugfs.h) \
+    $(wildcard include/config/sparse/irq.h) \
+    $(wildcard include/config/handle/domain/irq.h) \
+  arch/arm64/include/generated/asm/hw_irq.h \
+  include/asm-generic/hw_irq.h \
   include/linux/irqchip/chained_irq.h \
   include/linux/irqdomain.h \
     $(wildcard include/config/irq/domain.h) \

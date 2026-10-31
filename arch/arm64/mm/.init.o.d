@@ -2,7 +2,13 @@ init.o: arch/arm64/mm/init.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -209,24 +215,13 @@ init.o: arch/arm64/mm/init.c include/linux/kconfig.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/node.h include/linux/device.h \
+  include/linux/bvec.h include/linux/node.h include/linux/device.h \
   include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/kasan.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/bootmem.h arch/arm64/include/generated/asm/dma.h \
   include/asm-generic/dma.h include/linux/mman.h \
@@ -237,6 +232,10 @@ init.o: arch/arm64/mm/init.c include/linux/kconfig.h \
   include/linux/property.h include/linux/fwnode.h include/linux/of_fdt.h \
   include/linux/dma-mapping.h include/linux/dma-debug.h \
   include/linux/dma-direction.h include/linux/scatterlist.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/dma-contiguous.h include/linux/efi.h \
@@ -244,7 +243,10 @@ init.o: arch/arm64/mm/init.c include/linux/kconfig.h \
   include/linux/irqreturn.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/nvmem-provider.h \
   include/uapi/linux/rtc.h include/linux/cdev.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/pstore.h \
   include/linux/kmsg_dump.h include/linux/reboot.h \
   include/uapi/linux/reboot.h \
@@ -263,6 +265,9 @@ init.o: arch/arm64/mm/init.c include/linux/kconfig.h \
   include/uapi/linux/kexec.h include/linux/crash_dump.h \
   arch/arm64/include/asm/kasan.h arch/arm64/include/asm/numa.h \
   arch/arm64/include/uapi/asm/setup.h arch/arm64/include/asm/tlb.h \
-  include/linux/pagemap.h include/linux/hugetlb_inline.h \
+  include/linux/pagemap.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
   include/asm-generic/tlb.h arch/arm64/include/asm/pgalloc.h \
   arch/arm64/include/asm/tlbflush.h

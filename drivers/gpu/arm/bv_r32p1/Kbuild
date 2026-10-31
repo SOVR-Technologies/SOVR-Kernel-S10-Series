@@ -253,3 +253,4 @@ else
 # out-of-tree
     include $(INCLUDE_SUBDIR)
 endif
+ccflags-y += -Wno-strict-prototypes -Wno-deprecated-non-prototype

@@ -1,10 +1,1 @@
-!<thin>
-//                                              78        `
-ledtrig-timer.o/
-ledtrig-oneshot.o/
-ledtrig-heartbeat.o/
-ledtrig-transient.o/
-/0              0           0     0     644     130528    `
-/17             0           0     0     644     138968    `
-/36             0           0     0     644     135864    `
-/57             0           0     0     644     140688    `
+!<arch>

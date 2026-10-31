@@ -17,7 +17,13 @@ cpumask.o: lib/cpumask.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/types.h \
   include/linux/bitops.h include/linux/bits.h include/linux/const.h \
@@ -114,9 +120,41 @@ cpumask.o: lib/cpumask.c include/linux/kconfig.h \
   include/linux/kmemleak.h include/linux/vmalloc.h \
   include/linux/rbtree.h include/linux/kasan.h include/linux/bootmem.h \
   include/linux/mm_types.h include/linux/mm_types_task.h \
-  include/linux/auxvec.h include/uapi/linux/auxvec.h \
-  arch/arm64/include/uapi/asm/auxvec.h include/linux/uprobes.h \
-  arch/arm64/include/asm/uprobes.h \
+  include/linux/sched.h include/uapi/linux/sched.h include/linux/pid.h \
+  include/linux/rculist.h include/linux/sem.h include/uapi/linux/sem.h \
+  include/linux/ipc.h include/linux/uidgid.h include/linux/highuid.h \
+  include/linux/rhashtable.h include/linux/jhash.h \
+  include/linux/unaligned/packed_struct.h include/linux/list_nulls.h \
+  include/uapi/linux/ipc.h \
+  arch/arm64/include/generated/uapi/asm/ipcbuf.h \
+  include/uapi/asm-generic/ipcbuf.h include/linux/refcount.h \
+  arch/arm64/include/generated/uapi/asm/sembuf.h \
+  include/uapi/asm-generic/sembuf.h include/linux/shm.h \
+  include/uapi/linux/shm.h include/uapi/asm-generic/hugetlb_encode.h \
+  arch/arm64/include/generated/uapi/asm/shmbuf.h \
+  include/uapi/asm-generic/shmbuf.h arch/arm64/include/asm/shmparam.h \
+  include/uapi/asm-generic/shmparam.h include/linux/kcov.h \
+  include/uapi/linux/kcov.h include/linux/plist.h \
+  include/linux/hrtimer.h include/linux/timerqueue.h \
+  include/linux/seccomp.h include/uapi/linux/seccomp.h \
+  arch/arm64/include/asm/seccomp.h arch/arm64/include/asm/unistd.h \
+  arch/arm64/include/uapi/asm/unistd.h include/asm-generic/unistd.h \
+  include/uapi/asm-generic/unistd.h include/asm-generic/seccomp.h \
+  include/uapi/linux/unistd.h include/linux/resource.h \
+  include/uapi/linux/resource.h \
+  arch/arm64/include/generated/uapi/asm/resource.h \
+  include/asm-generic/resource.h include/uapi/asm-generic/resource.h \
+  include/linux/latencytop.h include/linux/sched/prio.h \
+  include/linux/signal_types.h include/uapi/linux/signal.h \
+  arch/arm64/include/uapi/asm/signal.h include/asm-generic/signal.h \
+  include/uapi/asm-generic/signal.h \
+  include/uapi/asm-generic/signal-defs.h \
+  arch/arm64/include/uapi/asm/sigcontext.h \
+  arch/arm64/include/uapi/asm/siginfo.h \
+  include/uapi/asm-generic/siginfo.h include/linux/task_io_accounting.h \
+  include/linux/sec_debug_types.h include/linux/auxvec.h \
+  include/uapi/linux/auxvec.h arch/arm64/include/uapi/asm/auxvec.h \
+  include/linux/uprobes.h arch/arm64/include/asm/uprobes.h \
   arch/arm64/include/asm/debug-monitors.h arch/arm64/include/asm/esr.h \
   arch/arm64/include/asm/probes.h arch/arm64/include/asm/mmu.h \
   arch/arm64/include/generated/asm/dma.h include/asm-generic/dma.h

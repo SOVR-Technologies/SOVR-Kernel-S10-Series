@@ -77,7 +77,7 @@
 #endif /* DHD_EVENT_LOG_FILTER */
 
 #ifdef WL_TWT
-#include <802.11ah.h>
+#include <802.11ax.h>
 #endif /* WL_TWT */
 
 #ifdef CUSTOMER_HW4

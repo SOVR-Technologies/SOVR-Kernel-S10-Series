@@ -14,7 +14,13 @@ sysctl.o: kernel/sysctl.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -219,22 +225,11 @@ sysctl.o: kernel/sysctl.c include/linux/kconfig.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/vmalloc.h include/linux/node.h include/linux/device.h \
+  include/linux/bvec.h include/linux/node.h include/linux/device.h \
   include/linux/klist.h include/linux/pinctrl/devinfo.h \
   include/linux/pinctrl/consumer.h include/linux/pinctrl/pinctrl-state.h \
   include/linux/pm.h include/linux/ratelimit.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/kasan.h \
+  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/signal.h include/linux/proc_fs.h \
   include/linux/security.h include/linux/ctype.h include/linux/net.h \
@@ -254,7 +249,10 @@ sysctl.o: kernel/sysctl.c include/linux/kconfig.h \
   include/linux/syscalls.h include/trace/syscall.h \
   include/linux/tracepoint.h include/linux/trace_events.h \
   include/linux/ring_buffer.h include/linux/poll.h \
-  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
+  arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \
@@ -274,13 +272,20 @@ sysctl.o: kernel/sysctl.c include/linux/kconfig.h \
   include/linux/jump_label_ratelimit.h include/linux/perf_regs.h \
   arch/arm64/include/uapi/asm/perf_regs.h include/linux/nfs_fs.h \
   include/uapi/linux/nfs_fs.h include/linux/in.h include/uapi/linux/in.h \
-  include/linux/pagemap.h include/linux/sunrpc/debug.h \
+  include/linux/pagemap.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/sunrpc/debug.h \
   include/uapi/linux/sunrpc/debug.h include/linux/sunrpc/auth.h \
   include/linux/sunrpc/sched.h include/linux/sunrpc/types.h \
   include/linux/sunrpc/xdr.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/linux/scatterlist.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
   include/linux/sunrpc/msg_prot.h include/linux/inet.h \
   include/net/net_namespace.h include/net/flow.h include/linux/in6.h \
   include/uapi/linux/in6.h include/net/flow_dissector.h \
@@ -359,12 +364,13 @@ sysctl.o: kernel/sysctl.c include/linux/kconfig.h \
   include/uapi/linux/posix_acl.h include/uapi/linux/nfsacl.h \
   include/linux/sunrpc/gss_api.h include/linux/nfs_fs_sb.h \
   include/linux/backing-dev.h include/linux/blkdev.h \
-  include/uapi/linux/major.h include/linux/genhd.h include/linux/bsg.h \
-  include/uapi/linux/bsg.h include/uapi/linux/blkzoned.h \
-  include/linux/blk-crypt.h include/linux/elevator.h \
-  include/linux/blk-cgroup.h include/linux/acpi.h \
-  include/linux/resource_ext.h include/linux/property.h \
-  include/linux/fwnode.h include/acpi/acpi.h \
+  include/uapi/linux/major.h include/linux/genhd.h \
+  include/linux/mempool.h include/linux/bio.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/bsg.h include/uapi/linux/bsg.h \
+  include/uapi/linux/blkzoned.h include/linux/blk-crypt.h \
+  include/linux/elevator.h include/linux/blk-cgroup.h \
+  include/linux/acpi.h include/linux/resource_ext.h \
+  include/linux/property.h include/linux/fwnode.h include/acpi/acpi.h \
   include/acpi/platform/acenv.h include/acpi/platform/acgcc.h \
   include/acpi/platform/aclinux.h include/acpi/acnames.h \
   include/acpi/actypes.h include/acpi/acexcep.h include/acpi/actbl.h \

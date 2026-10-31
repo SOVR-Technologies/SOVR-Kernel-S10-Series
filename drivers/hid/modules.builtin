@@ -65,7 +65,6 @@ kernel/drivers/hid/hid-twinhan.ko
 kernel/drivers/hid/hid-uclogic.ko
 kernel/drivers/hid/hid-zpff.ko
 kernel/drivers/hid/hid-zydacron.ko
-kernel/drivers/hid/wacom.ko
 kernel/drivers/hid/hid-waltop.ko
 kernel/drivers/hid/hid-wiimote.ko
 kernel/drivers/hid/usbhid/usbhid.ko

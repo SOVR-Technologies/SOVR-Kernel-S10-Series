@@ -29,3 +29,4 @@ kernel/drivers/net/usb/cdc_subset.ko
 kernel/drivers/net/usb/zaurus.ko
 kernel/drivers/net/usb/usbnet.ko
 kernel/drivers/net/usb/cdc_ncm.ko
+kernel/drivers/net/usb/cdc_mbim.ko

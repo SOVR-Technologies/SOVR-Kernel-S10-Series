@@ -996,6 +996,8 @@ deps_drivers/motor/cs40l2x.o := \
   include/linux/of_platform.h \
     $(wildcard include/config/of/address.h) \
   include/linux/platform_data/cs40l2x.h \
+  include/linux/vib_notifier.h \
+    $(wildcard include/config/vib/notifier/test.h) \
   drivers/motor/cs40l2x.h \
     $(wildcard include/config/sec/winnerlte/project.h) \
   drivers/motor/timed_output.h \
