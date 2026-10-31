@@ -1423,7 +1423,6 @@ static int abox_register_void_component(struct abox_data *data,
 	struct ABOX_COMPONENT_DESCRIPTIOR *desc;
 	struct ABOX_COMPONENT_CONTROL *ctrl;
 	size_t len;
-	int ret;
 
 	len = ARRAY_SIZE(data->components);
 	for (com = data->components; com - data->components < len; com++) {
@@ -1431,11 +1430,12 @@ static int abox_register_void_component(struct abox_data *data,
 			return 0;
 
 		if (!com->desc && !com->registered) {
-			WRITE_ONCE(com->registered, true);
 			INIT_LIST_HEAD(&com->value_list);
 			break;
 		}
 	}
+	if (com - data->components >= len)
+		return -ENOSPC;
 
 	dev_dbg(dev, "%s\n", __func__);
 
@@ -1446,22 +1446,14 @@ static int abox_register_void_component(struct abox_data *data,
 			GFP_KERNEL);
 	if (!desc)
 		return -ENOMEM;
-	com->desc = desc;
 
 	desc->id = void_id;
 	desc->control_count = (unsigned int)len;
 	memcpy(desc->controls, void_component, sizeof(*ctrl) * len);
+	WRITE_ONCE(com->desc, desc);
+	schedule_work(&data->register_component_work);
 
-	for (ctrl = desc->controls; ctrl->id; ctrl++) {
-		dev_dbg(dev, "%s: %d, %s\n", __func__, ctrl->id, ctrl->name);
-
-		ret = abox_register_control(dev, data, com, ctrl);
-		if (ret < 0)
-			dev_err(dev, "%s: %s register failed (%d)\n",
-					__func__, ctrl->name, ret);
-	}
-
-	return ret;
+	return 0;
 }
 
 static void abox_register_component_work_func(struct work_struct *work)

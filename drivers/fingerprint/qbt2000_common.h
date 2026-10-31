@@ -76,6 +76,9 @@ enum qbt2000_noise_onoff {
 
 extern int get_wacom_scan_info(bool mode);
 extern int set_wacom_ble_charge_mode(bool mode);
+#else
+static inline int get_wacom_scan_info(bool mode) { return 0; }
+static inline int set_wacom_ble_charge_mode(bool mode) { return 0; }
 #endif
 
 enum qbt2000_commands {

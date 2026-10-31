@@ -711,35 +711,46 @@ void sec_bat_set_aging_info_step_charging(struct sec_battery_info *battery)
 	int i = 0;
 #endif
 
-	if (battery->step_charging_type) {
-		if (battery->step_charging_type & STEP_CHARGING_CONDITION_FLOAT_VOLTAGE)
-			battery->pdata->step_charging_float_voltage[battery->step_charging_step-1] = battery->pdata->chg_float_voltage;
-		battery->pdata->step_charging_condition[0] =
-			battery->pdata->age_data[battery->pdata->age_step].step_charging_condition;
+	if (!battery || !battery->pdata)
+		return;
 
-		dev_info(battery->dev, "%s: float_v(%d), step_conditon(%d)\n",
-			__func__, battery->pdata->step_charging_float_voltage[battery->step_charging_step-1],
-			battery->pdata->step_charging_condition[0]);
+	if (battery->step_charging_type) {
+		if ((battery->step_charging_type & STEP_CHARGING_CONDITION_FLOAT_VOLTAGE) &&
+		    battery->pdata->step_charging_float_voltage &&
+		    battery->step_charging_step > 0)
+			battery->pdata->step_charging_float_voltage[battery->step_charging_step-1] = battery->pdata->chg_float_voltage;
+		if (battery->pdata->step_charging_condition && battery->pdata->age_data)
+			battery->pdata->step_charging_condition[0] =
+				battery->pdata->age_data[battery->pdata->age_step].step_charging_condition;
+
+		dev_info(battery->dev, "%s: float_v, step_condition updated\n", __func__);
 	}
 #if defined(CONFIG_DIRECT_CHARGING)
-	for (i = 0; i < battery->dc_step_chg_step; i++) {
-		if (battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i] > battery->pdata->chg_float_voltage)
-			battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i] = battery->pdata->chg_float_voltage;
-		battery->pdata->dc_step_chg_cond_vol[i] = battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i];
-		if (i < battery->dc_step_chg_step - 1)
-			battery->pdata->dc_step_chg_cond_iin[i] = battery->pdata->dc_step_chg_val_iout[battery->pdata->age_step][i+1] / 2;
-	}
-	for (i = 0; i < battery->dc_step_chg_step; i++)
-		dev_info(battery->dev, "%s: cond_vol: %dmV, vfloat: %dmV, cond_iin: %dmA, iout: %dmA\n", __func__,
-	 		battery->pdata->dc_step_chg_cond_vol[i], battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i],
-	 		battery->pdata->dc_step_chg_cond_iin[i], battery->pdata->dc_step_chg_val_iout[battery->pdata->age_step][i]);
+	if (battery->dc_step_chg_step > 0 &&
+	    battery->pdata->dc_step_chg_val_vfloat &&
+	    battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step] &&
+	    battery->pdata->dc_step_chg_cond_vol &&
+	    battery->pdata->dc_step_chg_cond_iin &&
+	    battery->pdata->dc_step_chg_val_iout) {
+		for (i = 0; i < battery->dc_step_chg_step; i++) {
+			if (battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i] > battery->pdata->chg_float_voltage)
+				battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i] = battery->pdata->chg_float_voltage;
+			battery->pdata->dc_step_chg_cond_vol[i] = battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i];
+			if (i < battery->dc_step_chg_step - 1)
+				battery->pdata->dc_step_chg_cond_iin[i] = battery->pdata->dc_step_chg_val_iout[battery->pdata->age_step][i+1] / 2;
+		}
+		for (i = 0; i < battery->dc_step_chg_step; i++)
+			dev_info(battery->dev, "%s: cond_vol: %dmV, vfloat: %dmV, cond_iin: %dmA, iout: %dmA\n", __func__,
+		 		battery->pdata->dc_step_chg_cond_vol[i], battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][i],
+		 		battery->pdata->dc_step_chg_cond_iin[i], battery->pdata->dc_step_chg_val_iout[battery->pdata->age_step][i]);
 
-	val.intval = battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][battery->dc_step_chg_step-1];
-	psy_do_property(battery->pdata->charger_name, set,
-		POWER_SUPPLY_EXT_PROP_DIRECT_FLOAT_MAX, val);
-	
-	sec_bat_reset_step_charging(battery);
-	sec_bat_check_dc_step_charging(battery);
+		val.intval = battery->pdata->dc_step_chg_val_vfloat[battery->pdata->age_step][battery->dc_step_chg_step-1];
+		psy_do_property(battery->pdata->charger_name, set,
+			POWER_SUPPLY_EXT_PROP_DIRECT_FLOAT_MAX, val);
+		
+		sec_bat_reset_step_charging(battery);
+		sec_bat_check_dc_step_charging(battery);
+	}
 #endif
 }
 #endif

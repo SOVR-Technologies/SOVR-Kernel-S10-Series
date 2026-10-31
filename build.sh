@@ -19,7 +19,7 @@ export ANDROID_MAJOR_VERSION=s
 export KBUILD_BUILD_USER="ruuiii"
 export KBUILD_BUILD_HOST="sovr-builder"
 
-DEFCONFIG="exynos9820-beyond2lte_defconfig"
+DEFCONFIG="exynos9820-beyond2lte_oneui6_defconfig"
 
 # Setup Toolchain & CCache
 if [ -d "${TOOLCHAIN}/bin" ]; then

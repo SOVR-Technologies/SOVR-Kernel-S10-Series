@@ -3591,7 +3591,11 @@ static int sec_ts_pm_resume(struct device *dev)
 #ifdef CONFIG_SAMSUNG_TUI
 extern int stui_i2c_lock(struct i2c_adapter *adap);
 extern int stui_i2c_unlock(struct i2c_adapter *adap);
+#ifdef CONFIG_INPUT_WACOM
 extern void epen_disable_mode(int mode);
+#else
+static inline void epen_disable_mode(int mode) {}
+#endif
 
 int stui_tsp_enter(void)
 {

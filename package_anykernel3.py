@@ -30,6 +30,20 @@ def generate_anykernel_sh(variant="oneui"):
         kernel_str = "SOVR Kernel v2.2 (LineageOS / AOSP) - Galaxy S10+"
         ksu_block = ""
         cmdline_block = "# Preserving LineageOS native cmdline"
+    elif variant == "oneui6":
+        kernel_str = "SOVR Kernel v2.2 (OneUI 6 / Android 14) - Galaxy S10+"
+        ksu_block = """
+if [ -d "/data/adb/modules" ]; then
+    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
+    mkdir -p /data/adb/modules/sovr_led;
+    cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
+    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
+fi;
+"""
+        cmdline_block = """# Preserving One UI 6 native cmdline
+if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
+    cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
+fi;"""
     else:
         kernel_str = "SOVR Kernel v2.2 (OneUI + KSU 3.4.2) - Galaxy S10+"
         ksu_block = """
@@ -101,8 +115,8 @@ ui_print "  • ¡Instalación completada con éxito!";
 
 def main():
     parser = argparse.ArgumentParser(description="Empaquetador AnyKernel3 para SOVR Kernel")
-    parser.add_argument("--variant", choices=["oneui", "lineageos"], default=None,
-                        help="Variante de kernel: oneui o lineageos")
+    parser.add_argument("--variant", choices=["oneui", "oneui6", "lineageos"], default=None,
+                        help="Variante de kernel: oneui, oneui6 o lineageos")
     args = parser.parse_args()
 
     variant = args.variant
@@ -112,13 +126,19 @@ def main():
             cfg_file = os.path.join(KERNEL_DIR, "arch/arm64/configs/exynos9820-beyond2lte_defconfig")
         with open(cfg_file) as f:
             cfg_data = f.read()
-        if "LineageOS" in cfg_data or "# CONFIG_KSU is not set" in cfg_data:
+        if "OneUI6" in cfg_data or "CONFIG_UH=y" in cfg_data:
+            variant = "oneui6"
+        elif "LineageOS" in cfg_data or "# CONFIG_KSU is not set" in cfg_data:
             variant = "lineageos"
         else:
             variant = "oneui" 
+            
     if variant == "lineageos":
         zip_name = "SOVR-Kernel-v2.2-LineageOS-beyond2lte.zip"
         print("=== Empaquetando SOVR Kernel v2.2 para LineageOS / AOSP (Sin KSU) ===")
+    elif variant == "oneui6":
+        zip_name = "SOVR-Kernel-v2.2-OneUI6-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v2.2 para One UI 6 (Con KSU Next v3.4.2) ===")
     else:
         zip_name = "SOVR-Kernel-v2.2-OneUI-beyond2lte.zip"
         print("=== Empaquetando SOVR Kernel v2.2 para One UI 4 (Con KSU Next v3.4.2) ===")
@@ -168,10 +188,6 @@ def main():
     if res.returncode != 0:
         print("[-] Error creando el archivo zip")
         return False
-
-    if variant == "oneui":
-        general_zip = os.path.join(OUT_WINDOWS_DIR, "SOVR-Kernel-v2.2-beyond2lte.zip")
-        shutil.copy2(zip_path_wsl, general_zip)
 
     size_mb = os.path.getsize(zip_path_wsl) / (1024 * 1024)
     print(f"[V] ¡ZIP GENERADO CON ÉXITO! ({size_mb:.2f} MB)")

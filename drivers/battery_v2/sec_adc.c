@@ -450,13 +450,18 @@ int sec_bat_get_direct_chg_temp_adc(struct sec_battery_info *battery,
 	const sec_bat_adc_table_data_t *temp_adc_table = {0 , };
 	unsigned int temp_adc_table_size = 0;
 
+	if (!battery || !battery->pdata)
+		return 0;
+
+	temp_adc_table = battery->pdata->dchg_temp_adc_table;
+	temp_adc_table_size = battery->pdata->dchg_temp_adc_table_size;
+	if (!temp_adc_table || temp_adc_table_size == 0)
+		return 0;
+
 	temp_adc = adc_data;
 	if (temp_adc < 0)
 		return 0;
 
-	temp_adc_table = battery->pdata->dchg_temp_adc_table;
-	temp_adc_table_size =
-		battery->pdata->dchg_temp_adc_table_size;
 	battery->dchg_temp_adc = temp_adc;
 
 	if (temp_adc_table[0].adc >= temp_adc) {

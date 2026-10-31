@@ -4,7 +4,7 @@
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=SOVR Kernel v2.2 (LineageOS / AOSP) - Galaxy S10+
+kernel.string=SOVR Kernel v2.2 (OneUI 6 / Android 14) - Galaxy S10+
 do.devicecheck=0
 do.modules=0
 do.systemless=1
@@ -40,10 +40,20 @@ $bin/busybox fstrim -v /data 2>/dev/null;
 ui_print "  • Desempaquetando boot.img existente...";
 split_boot;
 
-# Preserving LineageOS native cmdline
+# Preserving One UI 6 native cmdline
+if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
+    cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
+fi;
 
 ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;
+
+if [ -d "/data/adb/modules" ]; then
+    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
+    mkdir -p /data/adb/modules/sovr_led;
+    cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
+    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
+fi;
 
 ui_print "  • ¡Instalación completada con éxito!";
 ## end boot install
