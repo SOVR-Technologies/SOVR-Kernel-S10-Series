@@ -152,7 +152,11 @@ static int gpu_dvfs_governor_interactive(int utilization)
 				dvfs->interactive.delay_count++;
 			}
 		} else {
-			dvfs->step--;
+			/* SOVR: 2-step fast boost on heavy gaming load to prevent frame drops */
+			if (utilization >= 85 && dvfs->step >= gpex_clock_get_table_idx(gpex_clock_get_max_clock()) + 2)
+				dvfs->step -= 2;
+			else
+				dvfs->step--;
 			dvfs->interactive.delay_count = 0;
 		}
 		if (dvfs->table[dvfs->step].clock > gpex_clock_get_max_clock_limit())

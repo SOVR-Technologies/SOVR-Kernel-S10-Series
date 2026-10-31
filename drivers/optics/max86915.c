@@ -5945,6 +5945,22 @@ static DEVICE_ATTR(sensor_info, S_IRUGO, max86915_sensor_info_show, NULL);
 static DEVICE_ATTR(xtalk_code, S_IRUGO | S_IWUSR | S_IWGRP,
 	max86915_xtalk_code_show, max86915_xtalk_code_store);
 
+static ssize_t sovr_rear_noti_ctrl_show(struct device *dev,
+				       struct device_attribute *attr, char *buf);
+static ssize_t sovr_rear_noti_ctrl_store(struct device *dev,
+					struct device_attribute *attr,
+					const char *buf, size_t count);
+static ssize_t sovr_rear_noti_color_show(struct device *dev,
+					struct device_attribute *attr, char *buf);
+static ssize_t sovr_rear_noti_color_store(struct device *dev,
+					 struct device_attribute *attr,
+					 const char *buf, size_t count);
+
+static DEVICE_ATTR(rear_noti_ctrl, S_IRUGO | S_IWUSR | S_IWGRP,
+	sovr_rear_noti_ctrl_show, sovr_rear_noti_ctrl_store);
+static DEVICE_ATTR(rear_noti_color, S_IRUGO | S_IWUSR | S_IWGRP,
+	sovr_rear_noti_color_show, sovr_rear_noti_color_store);
+
 static struct device_attribute *max86915_sensor_attrs[] = {
 	&dev_attr_name,
 	&dev_attr_vendor,
@@ -5971,6 +5987,8 @@ static struct device_attribute *max86915_sensor_attrs[] = {
 	&dev_attr_hrm_version,
 	&dev_attr_sensor_info,
 	&dev_attr_xtalk_code,
+	&dev_attr_rear_noti_ctrl,
+	&dev_attr_rear_noti_color,
 	NULL,
 };
 
@@ -6476,6 +6494,240 @@ static struct led_classdev hrm_led_blue = {
 };
 
 /* ========================================================================= */
+/* SOVR Kernel - Smart Rear Notification LED Subsystem                       */
+/* ========================================================================= */
+enum rear_noti_mode_t {
+	REAR_NOTI_OFF = 0,
+	REAR_NOTI_BIP = 1,     /* Double blue pulse confirmation */
+	REAR_NOTI_FADE = 2,    /* Analog breathing / smooth fade */
+	REAR_NOTI_BLINK = 3,   /* Digital clean on/off pulses */
+};
+
+enum rear_noti_color_t {
+	REAR_COLOR_BLUE = 0,
+	REAR_COLOR_GREEN = 1,
+	REAR_COLOR_RED = 2,
+	REAR_COLOR_CYAN = 3,
+	REAR_COLOR_AMBER = 4,
+	REAR_COLOR_WHITE = 5,
+};
+
+static int sovr_rear_noti_mode = REAR_NOTI_OFF;
+static int sovr_rear_noti_color = REAR_COLOR_BLUE;
+static int sovr_rear_noti_active = 0;
+static struct delayed_work sovr_rear_noti_work;
+
+static void sovr_set_noti_rgb(u8 intensity)
+{
+	u8 r = 0, g = 0, b = 0;
+	switch (sovr_rear_noti_color) {
+	case REAR_COLOR_BLUE:
+		b = intensity;
+		break;
+	case REAR_COLOR_GREEN:
+		g = intensity;
+		break;
+	case REAR_COLOR_RED:
+		r = intensity;
+		break;
+	case REAR_COLOR_CYAN:
+		g = intensity;
+		b = intensity;
+		break;
+	case REAR_COLOR_AMBER:
+		r = intensity;
+		g = (u8)((u16)intensity * 60 / 100);
+		break;
+	case REAR_COLOR_WHITE:
+		r = intensity;
+		g = intensity;
+		b = intensity;
+		break;
+	default:
+		b = intensity;
+		break;
+	}
+	hrm_noti_red_val = r;
+	hrm_noti_green_val = g;
+	hrm_noti_blue_val = b;
+	hrm_noti_led_update();
+}
+
+static void max86915_rear_noti_work_func(struct work_struct *work)
+{
+	int val;
+
+	if (!sovr_rear_noti_active) {
+		sovr_set_noti_rgb(0);
+		return;
+	}
+
+	if (sovr_rear_noti_mode == REAR_NOTI_BIP) {
+		/* Double Blue pulse bip-bip */
+		hrm_noti_red_val = 0;
+		hrm_noti_green_val = 0;
+		hrm_noti_blue_val = 128;
+		hrm_noti_led_update();
+		usleep_range(30000, 32000);
+
+		hrm_noti_blue_val = 0;
+		hrm_noti_led_update();
+		usleep_range(60000, 62000);
+
+		hrm_noti_blue_val = 128;
+		hrm_noti_led_update();
+		usleep_range(30000, 32000);
+
+		hrm_noti_blue_val = 0;
+		hrm_noti_led_update();
+
+		/* Bip finished */
+		sovr_rear_noti_mode = REAR_NOTI_OFF;
+		sovr_rear_noti_active = 0;
+		return;
+	}
+
+	if (sovr_rear_noti_mode == REAR_NOTI_FADE) {
+		/* Analog breathing ramp-up */
+		for (val = 8; val <= 104; val += 12) {
+			if (!sovr_rear_noti_active || sovr_rear_noti_mode != REAR_NOTI_FADE)
+				goto abort_fade;
+			sovr_set_noti_rgb((u8)val);
+			usleep_range(35000, 38000);
+		}
+		usleep_range(120000, 130000);
+
+		/* Analog breathing ramp-down */
+		for (val = 104; val >= 0; val -= 12) {
+			if (!sovr_rear_noti_active || sovr_rear_noti_mode != REAR_NOTI_FADE)
+				goto abort_fade;
+			sovr_set_noti_rgb((u8)val);
+			usleep_range(35000, 38000);
+		}
+		sovr_set_noti_rgb(0);
+
+		if (sovr_rear_noti_active && sovr_rear_noti_mode == REAR_NOTI_FADE)
+			schedule_delayed_work(&sovr_rear_noti_work, msecs_to_jiffies(1400));
+		return;
+
+abort_fade:
+		sovr_set_noti_rgb(0);
+		return;
+	}
+
+	if (sovr_rear_noti_mode == REAR_NOTI_BLINK) {
+		/* Crisp digital pulse */
+		sovr_set_noti_rgb(128);
+		usleep_range(120000, 130000);
+		sovr_set_noti_rgb(0);
+
+		if (sovr_rear_noti_active && sovr_rear_noti_mode == REAR_NOTI_BLINK)
+			schedule_delayed_work(&sovr_rear_noti_work, msecs_to_jiffies(1500));
+		return;
+	}
+}
+
+static ssize_t sovr_rear_noti_ctrl_show(struct device *dev,
+				       struct device_attribute *attr, char *buf)
+{
+	const char *mode_str = "off";
+	switch (sovr_rear_noti_mode) {
+	case REAR_NOTI_BIP:
+		mode_str = "bip";
+		break;
+	case REAR_NOTI_FADE:
+		mode_str = "fade";
+		break;
+	case REAR_NOTI_BLINK:
+		mode_str = "blink";
+		break;
+	default:
+		mode_str = "off";
+		break;
+	}
+	return sprintf(buf, "%s\n", mode_str);
+}
+
+static ssize_t sovr_rear_noti_ctrl_store(struct device *dev,
+					struct device_attribute *attr,
+					const char *buf, size_t count)
+{
+	if (sysfs_streq(buf, "bip") || sysfs_streq(buf, "1")) {
+		sovr_rear_noti_mode = REAR_NOTI_BIP;
+		sovr_rear_noti_active = 1;
+		cancel_delayed_work(&sovr_rear_noti_work);
+		schedule_delayed_work(&sovr_rear_noti_work, 0);
+	} else if (sysfs_streq(buf, "fade") || sysfs_streq(buf, "2")) {
+		sovr_rear_noti_mode = REAR_NOTI_FADE;
+		sovr_rear_noti_active = 1;
+		cancel_delayed_work(&sovr_rear_noti_work);
+		schedule_delayed_work(&sovr_rear_noti_work, 0);
+	} else if (sysfs_streq(buf, "blink") || sysfs_streq(buf, "3")) {
+		sovr_rear_noti_mode = REAR_NOTI_BLINK;
+		sovr_rear_noti_active = 1;
+		cancel_delayed_work(&sovr_rear_noti_work);
+		schedule_delayed_work(&sovr_rear_noti_work, 0);
+	} else if (sysfs_streq(buf, "off") || sysfs_streq(buf, "0")) {
+		sovr_rear_noti_mode = REAR_NOTI_OFF;
+		sovr_rear_noti_active = 0;
+		cancel_delayed_work_sync(&sovr_rear_noti_work);
+		hrm_noti_red_val = 0;
+		hrm_noti_green_val = 0;
+		hrm_noti_blue_val = 0;
+		hrm_noti_led_update();
+	}
+	return count;
+}
+
+static ssize_t sovr_rear_noti_color_show(struct device *dev,
+					struct device_attribute *attr, char *buf)
+{
+	const char *color_str = "blue";
+	switch (sovr_rear_noti_color) {
+	case REAR_COLOR_GREEN:
+		color_str = "green";
+		break;
+	case REAR_COLOR_RED:
+		color_str = "red";
+		break;
+	case REAR_COLOR_CYAN:
+		color_str = "cyan";
+		break;
+	case REAR_COLOR_AMBER:
+		color_str = "amber";
+		break;
+	case REAR_COLOR_WHITE:
+		color_str = "white";
+		break;
+	default:
+		color_str = "blue";
+		break;
+	}
+	return sprintf(buf, "%s\n", color_str);
+}
+
+static ssize_t sovr_rear_noti_color_store(struct device *dev,
+					 struct device_attribute *attr,
+					 const char *buf, size_t count)
+{
+	if (sysfs_streq(buf, "blue"))
+		sovr_rear_noti_color = REAR_COLOR_BLUE;
+	else if (sysfs_streq(buf, "green"))
+		sovr_rear_noti_color = REAR_COLOR_GREEN;
+	else if (sysfs_streq(buf, "red"))
+		sovr_rear_noti_color = REAR_COLOR_RED;
+	else if (sysfs_streq(buf, "cyan"))
+		sovr_rear_noti_color = REAR_COLOR_CYAN;
+	else if (sysfs_streq(buf, "amber"))
+		sovr_rear_noti_color = REAR_COLOR_AMBER;
+	else if (sysfs_streq(buf, "white"))
+		sovr_rear_noti_color = REAR_COLOR_WHITE;
+	return count;
+}
+
+/* rear_noti DEVICE_ATTRs declared above */
+
+/* ========================================================================= */
 /* SOVR Kernel - Boot POST LED Signature Animation                          */
 /* Pattern:                                                                 */
 /*  1. Fade-in Red   (0 -> 25% in 62.5ms)                                   */
@@ -6752,6 +7004,7 @@ int max86915_probe(struct i2c_client *client, const struct i2c_device_id *id)
 	led_classdev_register(data->dev, &hrm_led_green);
 	led_classdev_register(data->dev, &hrm_led_blue);
 	INIT_DELAYED_WORK(&data->boot_anim_work, max86915_boot_anim_work_func);
+	INIT_DELAYED_WORK(&sovr_rear_noti_work, max86915_rear_noti_work_func);
 	schedule_delayed_work(&data->boot_anim_work, msecs_to_jiffies(1500));
 	goto done;
 
@@ -6814,6 +7067,7 @@ int max86915_remove(struct i2c_client *client)
 
 	HRM_dbg("%s - start\n", __func__);
 	cancel_delayed_work_sync(&data->boot_anim_work);
+	cancel_delayed_work_sync(&sovr_rear_noti_work);
 	led_classdev_unregister(&hrm_led_red);
 	led_classdev_unregister(&hrm_led_green);
 	led_classdev_unregister(&hrm_led_blue);
