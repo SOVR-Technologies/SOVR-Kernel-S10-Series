@@ -588,7 +588,7 @@ static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
  * It is safe to call this function from interrupt context.
  */
 /* SOVR Wakelock Blocker v2.0 - Smart Notification Preserving Blocker */
-char sovr_blocked_wakelocks[1024] = "wlan_pno_wl;wlan_extscan_wl;wlan_nan_wake;";
+char sovr_blocked_wakelocks[1024] = "wlan_pno_wl;wlan_extscan_wl;wlan_nan_wake;wlan_wow_wl;netmgr_wl;GPS_LOCK;ssp_sensorhub_wake_lock;";
 EXPORT_SYMBOL_GPL(sovr_blocked_wakelocks);
 DEFINE_SPINLOCK(sovr_wakelock_lock);
 EXPORT_SYMBOL_GPL(sovr_wakelock_lock);

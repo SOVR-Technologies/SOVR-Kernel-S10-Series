@@ -654,16 +654,25 @@ void sugov_update_rate_limit_us(struct cpufreq_policy *policy,
 	if (!tunables)
 		return;
 
-	/* SOVR: Clamp up rate limit to 500us for instantaneous UI responsiveness */
-	up_us = (unsigned int)(up_rate_limit_ms * USEC_PER_MSEC);
-	if (up_us > 500)
-		up_us = 500;
+	/* SOVR v3.0: Tri-Cluster hardware-calibrated rate limits */
+	unsigned int target_up;
+	unsigned int down_us;
+
+	if (policy->cpu >= 6)
+		target_up = 2500; /* Cheetah M4: 2.5ms dampening to prevent battery spikes */
+	else if (policy->cpu >= 4)
+		target_up = 1000; /* Cortex-A75: 1ms balanced ramp */
+	else
+		target_up = 500;  /* Cortex-A55: 500us instantaneous UI response */
+
+	up_us = target_up;
+	down_us = 4000;
 
 	tunables->up_rate_limit_us = up_us;
-	tunables->down_rate_limit_us = (unsigned int)(down_rate_limit_ms * USEC_PER_MSEC);
+	tunables->down_rate_limit_us = down_us;
 
 	sg_policy->up_rate_delay_ns = (u64)up_us * NSEC_PER_USEC;
-	sg_policy->down_rate_delay_ns = down_rate_limit_ms * NSEC_PER_MSEC;
+	sg_policy->down_rate_delay_ns = (u64)down_us * NSEC_PER_USEC;
 
 	update_min_rate_limit_ns(sg_policy);
 }
@@ -955,8 +964,17 @@ tunables_init:
 		goto stop_kthread;
 	}
 
-	tunables->up_rate_limit_us = 500;
-	tunables->down_rate_limit_us = 20000;
+	/* SOVR v3.0: Tri-Cluster initial rate limits */
+	if (policy->cpu >= 6) {
+		tunables->up_rate_limit_us = 2500; /* Cheetah M4: 2.5ms */
+		tunables->down_rate_limit_us = 4000;
+	} else if (policy->cpu >= 4) {
+		tunables->up_rate_limit_us = 1000; /* Cortex-A75: 1ms */
+		tunables->down_rate_limit_us = 4000;
+	} else {
+		tunables->up_rate_limit_us = 500;  /* Cortex-A55: 500us */
+		tunables->down_rate_limit_us = 4000;
+	}
 #ifdef CONFIG_SCHED_KAIR_GLUE
 	tunables->fb_legacy = true;
 	sg_policy->be_stochastic = false;

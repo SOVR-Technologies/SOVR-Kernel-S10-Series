@@ -235,8 +235,10 @@ int elevator_init(struct request_queue *q, char *name)
 		 * to "none".
 		 */
 		if (q->mq_ops) {
-			/* SOVR v2.0: default to mq-deadline for blk-mq storage */
-			e = elevator_get(q, "mq-deadline", false);
+			/* SOVR v3.0: default to kyber for blk-mq storage, fallback to mq-deadline or none */
+			e = elevator_get(q, "kyber", false);
+			if (!e)
+				e = elevator_get(q, "mq-deadline", false);
 			if (!e)
 				return 0;
 		} else
