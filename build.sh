@@ -78,8 +78,8 @@ case "$ACTION" in
         mkdir -p "${OUT_DIR}"
         mkdir -p "${WINDOWS_OUT}" 2>/dev/null || true
 
-        echo "[*] Compilando con $(nproc --all) hilos..."
-        make -j$(nproc --all) \
+        echo "[*] Compilando con 2 hilos (safe memory)..."
+        make -j2 \
             ARCH=arm64 \
             PLATFORM_VERSION=12 \
             ANDROID_MAJOR_VERSION=s \

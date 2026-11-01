@@ -130,3 +130,8 @@ out/
 toolchain/
 KernelSU-Next/
 fs/unicode/
+
+# Samsung defex build artifacts
+security/samsung/defex_lsm/cert/*.der
+security/samsung/defex_lsm/defex_packed_rules.inc
+security/samsung/defex_lsm/pack_rules

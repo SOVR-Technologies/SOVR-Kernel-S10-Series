@@ -5956,10 +5956,16 @@ static ssize_t sovr_rear_noti_color_store(struct device *dev,
 					 struct device_attribute *attr,
 					 const char *buf, size_t count);
 
-static DEVICE_ATTR(rear_noti_ctrl, S_IRUGO | S_IWUSR | S_IWGRP,
-	sovr_rear_noti_ctrl_show, sovr_rear_noti_ctrl_store);
-static DEVICE_ATTR(rear_noti_color, S_IRUGO | S_IWUSR | S_IWGRP,
-	sovr_rear_noti_color_show, sovr_rear_noti_color_store);
+static struct device_attribute dev_attr_rear_noti_ctrl = {
+	.attr = { .name = "rear_noti_ctrl", .mode = 0666 },
+	.show = sovr_rear_noti_ctrl_show,
+	.store = sovr_rear_noti_ctrl_store,
+};
+static struct device_attribute dev_attr_rear_noti_color = {
+	.attr = { .name = "rear_noti_color", .mode = 0666 },
+	.show = sovr_rear_noti_color_show,
+	.store = sovr_rear_noti_color_store,
+};
 
 static struct device_attribute *max86915_sensor_attrs[] = {
 	&dev_attr_name,

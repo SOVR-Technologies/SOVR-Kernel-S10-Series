@@ -2108,5 +2108,5 @@ install:
 	@$(MAKE) --no-print-directory -C $(KDIR) \
 		SUBDIRS=$(CURDIR) modules_install
 
-DHDCFLAGS += -Wno-strict-prototypes -Wno-deprecated-non-prototype
-EXTRA_CFLAGS += -Wno-strict-prototypes -Wno-deprecated-non-prototype
+DHDCFLAGS += -Wno-strict-prototypes $(call cc-disable-warning, deprecated-non-prototype)
+EXTRA_CFLAGS += -Wno-strict-prototypes $(call cc-disable-warning, deprecated-non-prototype)

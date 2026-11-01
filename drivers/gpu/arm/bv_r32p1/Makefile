@@ -213,4 +213,4 @@ modules_install:
 
 clean:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) $(MAKE_ARGS) clean
-ccflags-y += -Wno-strict-prototypes -Wno-deprecated-non-prototype
+ccflags-y += -Wno-strict-prototypes $(call cc-disable-warning, deprecated-non-prototype)

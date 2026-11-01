@@ -527,6 +527,21 @@ static ssize_t sel_write_load(struct file *file, const char __user *buf,
 		goto out;
 	}
 
+#ifdef CONFIG_KSU
+	{
+		extern void apply_kernelsu_rules(void);
+		extern void setup_ksu_cred(void);
+#ifdef CONFIG_KSU_KPROBES_HOOK
+		extern void ksu_mark_running_process(void);
+#endif
+		apply_kernelsu_rules();
+		setup_ksu_cred();
+#ifdef CONFIG_KSU_KPROBES_HOOK
+		ksu_mark_running_process();
+#endif
+	}
+#endif
+
 	length = sel_make_bools();
 	if (length) {
 		pr_err("SELinux: failed to load policy booleans\n");
