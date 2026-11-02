@@ -1336,7 +1336,7 @@ deps_config := \
 include/config/auto.conf: \
 	$(deps_config)
 
-ifneq "$(KERNELVERSION)" "4.14.357-openela"
+ifneq "$(KERNELVERSION)" "4.14.357"
 include/config/auto.conf: FORCE
 endif
 ifneq "$(ARCH)" "arm64"

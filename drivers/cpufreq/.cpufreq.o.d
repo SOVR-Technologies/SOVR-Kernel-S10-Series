@@ -18,13 +18,7 @@ cpufreq.o: drivers/cpufreq/cpufreq.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -235,26 +229,22 @@ cpufreq.o: drivers/cpufreq/cpufreq.c include/linux/kconfig.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/bvec.h include/linux/freezer.h \
+  include/linux/syscore_ops.h include/linux/tick.h \
+  include/linux/clockchips.h include/linux/clocksource.h \
+  include/linux/of.h include/linux/mod_devicetable.h \
+  include/linux/property.h include/linux/fwnode.h \
   arch/arm64/include/asm/io.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/freezer.h include/linux/syscore_ops.h \
-  include/linux/tick.h include/linux/clockchips.h \
-  include/linux/clocksource.h include/linux/of.h \
-  include/linux/mod_devicetable.h include/linux/property.h \
-  include/linux/fwnode.h arch/arm64/include/asm/clocksource.h \
-  include/linux/ologk.h include/trace/events/power.h \
-  include/linux/pm_qos.h include/linux/tracepoint.h \
-  include/linux/trace_events.h include/linux/ring_buffer.h \
-  include/linux/poll.h include/uapi/linux/poll.h \
+  arch/arm64/include/asm/clocksource.h include/linux/ologk.h \
+  include/trace/events/power.h include/linux/pm_qos.h \
+  include/linux/tracepoint.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/poll.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \

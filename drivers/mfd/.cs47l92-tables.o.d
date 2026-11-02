@@ -17,13 +17,7 @@ cs47l92-tables.o: drivers/mfd/cs47l92-tables.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/list.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -239,18 +233,7 @@ cs47l92-tables.o: drivers/mfd/cs47l92-tables.c include/linux/kconfig.h \
   include/linux/sched/coredump.h include/linux/vmstat.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/node.h include/linux/freezer.h \
+  include/linux/bvec.h include/linux/node.h include/linux/freezer.h \
   include/sound/madera-pdata.h \
   include/linux/extcon/extcon-madera-pdata.h \
   include/linux/mfd/madera/registers.h drivers/mfd/madera.h \

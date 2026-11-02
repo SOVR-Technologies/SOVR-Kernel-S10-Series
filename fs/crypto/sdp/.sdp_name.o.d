@@ -22,13 +22,7 @@ sdp_name.o: fs/crypto/sdp/sdp_name.c include/linux/kconfig.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
   include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
@@ -231,9 +225,7 @@ sdp_name.o: fs/crypto/sdp/sdp_name.c include/linux/kconfig.h \
   include/linux/fscrypt_supp.h include/crypto/hash.h \
   fs/crypto/sdp/../fscrypt_knox_private.h include/sdp/dd.h \
   include/sdp/dd_i.h fs/crypto/sdp/../sdp/fscrypto_sdp_private.h \
-  fs/crypto/sdp/../sdp/../fscrypt_knox_private.h \
   include/linux/fscrypto_sdp_cache.h include/linux/fscrypto_sdp_ioctl.h \
   include/linux/fscrypto_sdp_name.h \
-  fs/crypto/sdp/../sdp/fscrypto_sdp_dek_private.h \
-  fs/crypto/sdp/../sdp/fscrypto_sdp_xattr_private.h \
-  fs/crypto/sdp/../sdp/sdp_crypto.h
+  fs/crypto/sdp/fscrypto_sdp_dek_private.h \
+  fs/crypto/sdp/fscrypto_sdp_xattr_private.h fs/crypto/sdp/sdp_crypto.h

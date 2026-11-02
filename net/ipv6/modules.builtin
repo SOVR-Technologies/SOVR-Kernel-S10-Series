@@ -12,6 +12,7 @@ kernel/net/ipv6/ip6_vti.ko
 kernel/net/ipv6/sit.ko
 kernel/net/ipv6/ip6_tunnel.ko
 kernel/net/ipv6/inet6_hashtables.ko
+kernel/net/ipv6/ip6_udp_tunnel.ko
 kernel/net/ipv6/netfilter/ip6_tables.ko
 kernel/net/ipv6/netfilter/ip6table_filter.ko
 kernel/net/ipv6/netfilter/ip6table_mangle.ko

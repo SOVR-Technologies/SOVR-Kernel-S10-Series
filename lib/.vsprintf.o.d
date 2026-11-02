@@ -1,13 +1,7 @@
 vsprintf.o: lib/vsprintf.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/clk.h include/linux/err.h include/linux/compiler.h \
   include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
@@ -298,13 +292,8 @@ vsprintf.o: lib/vsprintf.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/bio.h \
-  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  include/linux/filter.h include/linux/cryptohash.h \
-  include/linux/set_memory.h \
+  include/linux/backing-dev-defs.h include/linux/filter.h \
+  include/linux/cryptohash.h include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
   include/asm-generic/set_memory.h include/net/sch_generic.h \
   include/net/gen_stats.h include/uapi/linux/gen_stats.h \
@@ -325,8 +314,12 @@ vsprintf.o: lib/vsprintf.c include/linux/kconfig.h \
   include/net/ipv6.h include/net/ndisc.h include/linux/icmpv6.h \
   include/linux/if_arp.h include/uapi/linux/if_arp.h \
   include/linux/blkdev.h include/uapi/linux/major.h \
-  include/linux/genhd.h include/linux/pagemap.h \
-  include/linux/hugetlb_inline.h include/linux/bsg.h \
-  include/uapi/linux/bsg.h include/uapi/linux/blkzoned.h \
-  include/linux/blk-crypt.h include/linux/elevator.h \
-  lib/../mm/internal.h include/linux/string_helpers.h lib/kstrtox.h
+  include/linux/genhd.h include/linux/pagemap.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
+  include/linux/mempool.h include/linux/bio.h include/linux/ioprio.h \
+  include/linux/iocontext.h include/linux/bsg.h include/uapi/linux/bsg.h \
+  include/uapi/linux/blkzoned.h include/linux/blk-crypt.h \
+  include/linux/elevator.h lib/../mm/internal.h \
+  include/linux/string_helpers.h lib/kstrtox.h

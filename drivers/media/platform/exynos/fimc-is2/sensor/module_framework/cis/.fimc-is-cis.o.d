@@ -17,13 +17,7 @@ fimc-is-cis.o: \
   include/uapi/linux/uuid.h include/linux/string.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/device.h include/linux/ioport.h include/linux/kobject.h \
   include/linux/list.h include/linux/poison.h include/linux/const.h \
@@ -297,10 +291,7 @@ fimc-is-cis.o: \
   include/linux/pm_qos.h \
   drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-control.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-interface.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-framemgr.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-video.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-time.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-work.h \
+  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-hw.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../include/exynos-fimc-is-sensor.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-err.h \
@@ -320,7 +311,6 @@ fimc-is-cis.o: \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-sensor.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-flite.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-csi.h \
-  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-helper-i2c.h \
   drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-ischain.h \
   drivers/media/platform/exynos/fimc-is2/interface/../hardware/fimc-is-hw-control.h \

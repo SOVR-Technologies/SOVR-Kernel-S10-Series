@@ -38,13 +38,7 @@ mmu.o: arch/arm64/mm/mmu.c include/linux/kconfig.h \
   include/uapi/linux/swab.h arch/arm64/include/generated/uapi/asm/swab.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   include/linux/export.h include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h arch/arm64/include/asm/linkage.h \
   include/linux/log2.h include/linux/typecheck.h include/linux/printk.h \
   include/linux/init.h include/linux/kern_levels.h include/linux/errno.h \
@@ -243,10 +237,8 @@ mmu.o: arch/arm64/mm/mmu.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/bio.h include/linux/mempool.h include/linux/ioprio.h \
-  include/linux/iocontext.h include/linux/node.h include/linux/device.h \
-  include/linux/kobject.h include/linux/sysfs.h \
-  include/linux/kobject_ns.h include/linux/klist.h \
+  include/linux/node.h include/linux/device.h include/linux/kobject.h \
+  include/linux/sysfs.h include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h include/linux/slab.h \

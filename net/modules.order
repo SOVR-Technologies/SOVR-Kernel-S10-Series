@@ -1,5 +1,0 @@
-kernel/net/ipv4/udp_tunnel.ko
-kernel/net/ipv4/tcp_westwood.ko
-kernel/net/ipv4/tcp_htcp.ko
-kernel/net/ipv6/ip6_udp_tunnel.ko
-kernel/net/wireguard/wireguard.ko

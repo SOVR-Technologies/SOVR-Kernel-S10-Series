@@ -1,4 +1,4 @@
-cmd_drivers/vision/npu/npu-device.o := clang -Wp,-MD,drivers/vision/npu/.npu-device.o.d -nostdinc -isystem /home/rui/toolchains/neutron-clang/lib/clang/24/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-attribute-alias -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-default-const-init-unsafe -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-cast-function-type-strict -Wno-unused-but-set-variable -Wno-deprecated-non-prototype -Wno-strict-prototypes -mno-global-merge -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-unaligned-access -Wno-cast-function-type-strict -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/vision/include -Idrivers/vision/npu/include -Idrivers/vision/npu -Idrivers/vision/npu/interface/hardware -Idrivers/vision/npu/soc/"9820"/include    -DKBUILD_BASENAME='"npu_device"'  -DKBUILD_MODNAME='"npu_device"' -c -o drivers/vision/npu/.tmp_npu-device.o drivers/vision/npu/npu-device.c
+cmd_drivers/vision/npu/npu-device.o := ccache clang -Wp,-MD,drivers/vision/npu/.npu-device.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -fvectorize -fslp-vectorize -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-strict-prototypes -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/vision/include -Idrivers/vision/npu/include -Idrivers/vision/npu -Idrivers/vision/npu/interface/hardware -Idrivers/vision/npu/soc/"9820"/include    -DKBUILD_BASENAME='"npu_device"'  -DKBUILD_MODNAME='"npu_device"' -c -o drivers/vision/npu/.tmp_npu-device.o drivers/vision/npu/npu-device.c
 
 source_drivers/vision/npu/npu-device.o := drivers/vision/npu/npu-device.c
 
@@ -74,13 +74,7 @@ deps_drivers/vision/npu/npu-device.o := \
     $(wildcard include/config/prove/locking.h) \
     $(wildcard include/config/arch/has/refcount.h) \
     $(wildcard include/config/panic/timeout.h) \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h \
     $(wildcard include/config/uh/rkp.h) \
     $(wildcard include/config/rkp/kdp.h) \
@@ -823,6 +817,7 @@ deps_drivers/vision/npu/npu-device.o := \
     $(wildcard include/config/device/private.h) \
     $(wildcard include/config/device/public.h) \
     $(wildcard include/config/shmem.h) \
+    $(wildcard include/config/ion/rbin/heap.h) \
     $(wildcard include/config/debug/vm/rb.h) \
     $(wildcard include/config/page/poisoning.h) \
     $(wildcard include/config/debug/pagealloc.h) \
@@ -996,19 +991,18 @@ deps_drivers/vision/npu/npu-device.o := \
   drivers/vision/npu/interface/hardware/mailbox.h \
   drivers/vision/npu/interface/hardware/mailbox_msg.h \
   drivers/vision/npu/interface/hardware/../../npu-session.h \
-  drivers/vision/npu/interface/hardware/../../npu-vertex.h \
-  drivers/vision/npu/interface/hardware/../../npu-queue.h \
-  drivers/vision/npu/interface/hardware/../../npu-if-session-protodrv.h \
+  drivers/vision/npu/npu-if-session-protodrv.h \
     $(wildcard include/config/vision/unittest.h) \
-  drivers/vision/npu/interface/hardware/../../drv_usr_if.h \
+  drivers/vision/npu/npu-util-llq.h \
+  drivers/vision/npu/ncp_header.h \
+  drivers/vision/npu/drv_usr_if.h \
   drivers/vision/npu/interface/hardware/../../npu-if-protodrv-mbox2.h \
-  drivers/vision/npu/interface/hardware/../../npu-util-msgidgen.h \
-  drivers/vision/npu/interface/hardware/../../npu-protodrv.h \
-  drivers/vision/npu/interface/hardware/../../npu-util-liststatemgr.h \
+  drivers/vision/npu/npu-util-msgidgen.h \
+  drivers/vision/npu/npu-protodrv.h \
+  drivers/vision/npu/npu-util-liststatemgr.h \
   include/linux/kthread.h \
-  drivers/vision/npu/interface/hardware/../../npu-util-autosleepthr.h \
-  drivers/vision/npu/interface/hardware/../../interface/hardware/mailbox_ipc.h \
-  drivers/vision/npu/interface/hardware/../../interface/hardware/mailbox_msg.h \
+  drivers/vision/npu/npu-util-autosleepthr.h \
+  drivers/vision/npu/interface/hardware/../../npu-protodrv.h \
   drivers/vision/npu/interface/hardware/../../npu-system.h \
   drivers/vision/npu/npu-exynos.h \
   include/linux/clk.h \
@@ -1019,7 +1013,6 @@ deps_drivers/vision/npu/npu-device.o := \
   include/linux/firmware.h \
     $(wildcard include/config/fw/loader.h) \
   drivers/vision/npu/npu-fw-test-handler.h \
-  drivers/vision/npu/npu-protodrv.h \
   drivers/vision/npu/npu-sessionmgr.h \
   drivers/vision/npu/npu-session.h \
   drivers/vision/npu/npu-golden.h \

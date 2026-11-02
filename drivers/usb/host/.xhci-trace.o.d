@@ -17,13 +17,7 @@ xhci-trace.o: drivers/usb/host/xhci-trace.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/list.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -229,10 +223,10 @@ xhci-trace.o: drivers/usb/host/xhci-trace.c include/linux/kconfig.h \
   include/linux/property.h include/linux/fwnode.h \
   include/linux/regulator/consumer.h drivers/usb/host/xhci-ext-caps.h \
   drivers/usb/host/pci-quirks.h include/trace/define_trace.h \
-  drivers/usb/host/./xhci-trace.h drivers/usb/host/./xhci.h \
-  include/trace/trace_events.h include/linux/trace_events.h \
-  include/linux/ring_buffer.h include/linux/poll.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  drivers/usb/host/./xhci-trace.h include/trace/trace_events.h \
+  include/linux/trace_events.h include/linux/ring_buffer.h \
+  include/linux/poll.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
   arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \

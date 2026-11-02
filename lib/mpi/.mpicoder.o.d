@@ -35,13 +35,7 @@ mpicoder.o: lib/mpi/mpicoder.c include/linux/kconfig.h \
   include/uapi/asm-generic/swab.h include/linux/byteorder/generic.h \
   include/linux/count_zeros.h include/linux/scatterlist.h \
   include/linux/string.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/uapi/linux/string.h arch/arm64/include/asm/string.h \
   include/linux/bug.h arch/arm64/include/asm/bug.h \
   include/linux/stringify.h arch/arm64/include/asm/asm-bug.h \

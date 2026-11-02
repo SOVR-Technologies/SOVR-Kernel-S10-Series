@@ -17,13 +17,7 @@ signal.o: kernel/signal.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/kernel.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/stdarg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_header_macro.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___gnuc_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_list.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_arg.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg___va_copy.h \
-  /home/rui/toolchains/neutron-clang/lib/clang/24/include/__stdarg_va_copy.h \
+  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/types.h \
   include/linux/bitops.h include/linux/bits.h include/linux/const.h \
@@ -266,23 +260,15 @@ signal.o: kernel/signal.c include/linux/kconfig.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/mempool.h \
-  include/linux/ioprio.h include/linux/iocontext.h \
-  arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/freezer.h include/linux/cn_proc.h \
+  include/linux/bvec.h include/linux/freezer.h include/linux/cn_proc.h \
   include/uapi/linux/cn_proc.h include/linux/posix-timers.h \
   include/linux/alarmtimer.h include/linux/rtc.h \
   include/linux/interrupt.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h \
   include/linux/nvmem-provider.h include/uapi/linux/rtc.h \
   include/trace/events/signal.h include/trace/define_trace.h \
-  include/trace/trace_events.h include/trace/perf.h kernel/audit.h \
+  include/trace/trace_events.h include/trace/perf.h \
+  arch/arm64/include/asm/cacheflush.h kernel/audit.h \
   include/linux/audit.h include/uapi/linux/audit.h \
   include/uapi/linux/elf-em.h arch/arm64/include/asm/syscall.h \
   include/linux/skbuff.h include/linux/net.h include/linux/random.h \
@@ -292,8 +278,11 @@ signal.o: kernel/signal.c include/linux/kconfig.h \
   include/net/checksum.h arch/arm64/include/asm/checksum.h \
   include/asm-generic/checksum.h include/linux/dma-mapping.h \
   include/linux/dma-debug.h include/linux/dma-direction.h \
-  include/linux/scatterlist.h include/linux/mem_encrypt.h \
-  arch/arm64/include/asm/dma-mapping.h \
+  include/linux/scatterlist.h arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/mem_encrypt.h arch/arm64/include/asm/dma-mapping.h \
   arch/arm64/include/asm/xen/hypervisor.h include/xen/arm/hypervisor.h \
   include/linux/netdev_features.h include/linux/sched/clock.h \
   include/net/flow_dissector.h include/linux/in6.h \

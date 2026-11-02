@@ -2069,8 +2069,13 @@ extern int min_free_kbytes;
 extern int watermark_scale_factor;
 
 /* ion_rbin_heap */
+#ifdef CONFIG_ION_RBIN_HEAP
 void wake_ion_rbin_heap_prereclaim(void);
 void wake_ion_rbin_heap_shrink(void);
+#else
+static inline void wake_ion_rbin_heap_prereclaim(void) {}
+static inline void wake_ion_rbin_heap_shrink(void) {}
+#endif
 
 /* rbincache.c */
 int init_rbincache(unsigned long pfn, unsigned long nr_pages);

@@ -1,7 +1,7 @@
-	.file	"devicetable-offsets.c"
 	.text
+	.file	"devicetable-offsets.c"
 	.globl	main                            // -- Begin function main
-	.p2align	5
+	.p2align	2
 	.type	main,@function
 main:                                   // @main
 // %bb.0:
@@ -645,10 +645,10 @@ main:                                   // @main
 	
 .ascii "->OFF_fsl_mc_device_id_obj_type 2 offsetof(struct fsl_mc_device_id, obj_type)"
 	//NO_APP
-	mov	w0, #0                          // =0x0
+	mov	w0, wzr
 	ret
 .Lfunc_end0:
 	.size	main, .Lfunc_end0-main
                                         // -- End function
-	.ident	"Neutron clang version 24.0.0git (https://github.com/llvm/llvm-project.git f42c87ba2c70219b1f4ad1f031a5b6a1ea6603fb)"
+	.ident	"Proton clang version 13.0.0 (https://github.com/llvm/llvm-project b4fd512c36ca344a3ff69350219e8b0a67e9472a)"
 	.section	".note.GNU-stack","",@progbits

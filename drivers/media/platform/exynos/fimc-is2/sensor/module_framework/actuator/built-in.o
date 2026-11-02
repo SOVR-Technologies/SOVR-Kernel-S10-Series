@@ -3,6 +3,6 @@
 fimc-is-helper-actuator-i2c.o/
 fimc-is-actuator-ak737x.o/
 fimc-is-actuator-zc569.o/
-/0              0           0     0     644     3120      `
-/31             0           0     0     644     21696     `
-/58             0           0     0     644     20144     `
+/0              0           0     0     644     3080      `
+/31             0           0     0     644     21520     `
+/58             0           0     0     644     19952     `
