@@ -1,1 +1,1 @@
-cmd_drivers/leds/built-in.o :=   rm -f drivers/leds/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/leds/built-in.o drivers/leds/led-core.o drivers/leds/led-class.o drivers/leds/led-triggers.o drivers/leds/leds-s2mpb02.o drivers/leds/trigger/built-in.o 
+cmd_drivers/leds/built-in.o :=   rm -f drivers/leds/built-in.o; llvm-ar rcSTPD drivers/leds/built-in.o drivers/leds/led-core.o drivers/leds/led-class.o drivers/leds/led-triggers.o drivers/leds/leds-s2mpb02.o drivers/leds/trigger/built-in.o 

@@ -1,1 +1,1 @@
-cmd_sound/soc/fsl/built-in.o :=  rm -f sound/soc/fsl/built-in.o; aarch64-linux-gnu-ar rcSTPD sound/soc/fsl/built-in.o
+cmd_sound/soc/fsl/built-in.o :=  rm -f sound/soc/fsl/built-in.o; llvm-ar rcSTPD sound/soc/fsl/built-in.o

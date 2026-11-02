@@ -1,1 +1,1 @@
-cmd_drivers/gpu/built-in.o :=   rm -f drivers/gpu/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/gpu/built-in.o drivers/gpu/drm/built-in.o drivers/gpu/vga/built-in.o drivers/gpu/exynos/built-in.o drivers/gpu/arm/built-in.o 
+cmd_drivers/gpu/built-in.o :=   rm -f drivers/gpu/built-in.o; llvm-ar rcSTPD drivers/gpu/built-in.o drivers/gpu/drm/built-in.o drivers/gpu/vga/built-in.o drivers/gpu/exynos/built-in.o drivers/gpu/arm/built-in.o 

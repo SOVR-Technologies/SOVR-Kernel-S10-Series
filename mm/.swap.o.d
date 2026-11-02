@@ -20,7 +20,13 @@ swap.o: mm/swap.c include/linux/kconfig.h include/generated/autoconf.h \
   include/uapi/asm-generic/posix_types.h \
   arch/arm64/include/asm/barrier.h include/asm-generic/barrier.h \
   include/linux/kasan-checks.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/types.h \
   include/linux/bitops.h include/linux/bits.h include/linux/const.h \
@@ -209,37 +215,39 @@ swap.o: mm/swap.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
-  include/linux/blk_types.h include/linux/bvec.h include/linux/node.h \
-  include/linux/device.h include/linux/kobject.h include/linux/sysfs.h \
+  include/linux/blk_types.h include/linux/bvec.h include/linux/bio.h \
+  include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  arch/arm64/include/asm/io.h \
+  arch/arm64/include/generated/asm/early_ioremap.h \
+  include/asm-generic/early_ioremap.h include/xen/xen.h \
+  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/vmalloc.h include/linux/node.h include/linux/device.h \
+  include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kobject_ns.h include/linux/klist.h \
   include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
   include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
   include/linux/ratelimit.h include/linux/slab.h \
-  include/linux/kmemleak.h include/linux/vmalloc.h include/linux/kasan.h \
+  include/linux/kmemleak.h include/linux/kasan.h \
   arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
   include/linux/mman.h include/uapi/linux/mman.h \
   arch/arm64/include/generated/uapi/asm/mman.h \
   include/uapi/asm-generic/mman.h include/uapi/asm-generic/mman-common.h \
-  include/linux/pagemap.h include/linux/highmem.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
+  include/linux/pagemap.h include/linux/hugetlb_inline.h \
   include/linux/pagevec.h include/linux/mm_inline.h include/linux/cpu.h \
   include/linux/cpuhotplug.h include/linux/backing-dev.h \
   include/linux/blkdev.h include/linux/sched/clock.h \
-  include/uapi/linux/major.h include/linux/genhd.h \
-  include/linux/mempool.h include/linux/bio.h include/linux/ioprio.h \
-  include/linux/iocontext.h arch/arm64/include/asm/io.h \
-  arch/arm64/include/generated/asm/early_ioremap.h \
-  include/asm-generic/early_ioremap.h include/xen/xen.h \
-  include/asm-generic/io.h include/asm-generic/pci_iomap.h \
-  include/linux/bsg.h include/uapi/linux/bsg.h \
-  include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
-  include/linux/blk-crypt.h include/linux/elevator.h \
-  include/linux/hashtable.h include/linux/blk-cgroup.h \
-  include/linux/uio.h include/uapi/linux/uio.h include/linux/hugetlb.h \
+  include/uapi/linux/major.h include/linux/genhd.h include/linux/bsg.h \
+  include/uapi/linux/bsg.h include/linux/scatterlist.h \
+  include/uapi/linux/blkzoned.h include/linux/blk-crypt.h \
+  include/linux/elevator.h include/linux/hashtable.h \
+  include/linux/blk-cgroup.h include/linux/uio.h \
+  include/uapi/linux/uio.h include/linux/hugetlb.h \
   include/linux/page_idle.h mm/internal.h include/trace/events/pagemap.h \
   include/linux/tracepoint.h include/trace/define_trace.h \
   include/trace/trace_events.h include/linux/trace_events.h \

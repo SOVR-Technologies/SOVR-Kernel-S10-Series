@@ -16,7 +16,13 @@ sec_battery.o: drivers/battery_v2/sec_battery.c include/linux/kconfig.h \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -274,4 +280,9 @@ sec_battery.o: drivers/battery_v2/sec_battery.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/freezer.h include/linux/sched/clock.h

@@ -1,1 +1,1 @@
-cmd_sound/soc/atmel/built-in.o :=  rm -f sound/soc/atmel/built-in.o; aarch64-linux-gnu-ar rcSTPD sound/soc/atmel/built-in.o
+cmd_sound/soc/atmel/built-in.o :=  rm -f sound/soc/atmel/built-in.o; llvm-ar rcSTPD sound/soc/atmel/built-in.o

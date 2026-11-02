@@ -1,1 +1,1 @@
-cmd_sound/soc/codecs/built-in.o :=   rm -f sound/soc/codecs/built-in.o; aarch64-linux-gnu-ar rcSTPD sound/soc/codecs/built-in.o sound/soc/codecs/snd-soc-cs35l41.o sound/soc/codecs/snd-soc-cs47l92.o sound/soc/codecs/snd-soc-madera.o sound/soc/codecs/snd-soc-wm-adsp.o 
+cmd_sound/soc/codecs/built-in.o :=   rm -f sound/soc/codecs/built-in.o; llvm-ar rcSTPD sound/soc/codecs/built-in.o sound/soc/codecs/snd-soc-cs35l41.o sound/soc/codecs/snd-soc-cs47l92.o sound/soc/codecs/snd-soc-madera.o sound/soc/codecs/snd-soc-wm-adsp.o 

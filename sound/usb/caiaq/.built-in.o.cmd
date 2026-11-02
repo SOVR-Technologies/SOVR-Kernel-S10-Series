@@ -1,1 +1,1 @@
-cmd_sound/usb/caiaq/built-in.o :=  rm -f sound/usb/caiaq/built-in.o; aarch64-linux-gnu-ar rcSTPD sound/usb/caiaq/built-in.o
+cmd_sound/usb/caiaq/built-in.o :=  rm -f sound/usb/caiaq/built-in.o; llvm-ar rcSTPD sound/usb/caiaq/built-in.o

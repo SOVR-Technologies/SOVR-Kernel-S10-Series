@@ -17,7 +17,13 @@ abox.o: sound/soc/samsung/abox/abox.c include/linux/kconfig.h \
   arch/arm64/include/generated/uapi/asm/errno.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/bitops.h include/linux/bits.h include/linux/const.h \
@@ -250,16 +256,20 @@ abox.o: sound/soc/samsung/abox/abox.c include/linux/kconfig.h \
   include/linux/irq_cpustat.h include/linux/page_counter.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/freezer.h \
-  include/linux/sched/clock.h include/linux/shm_ipc.h \
-  include/linux/modem_notifier.h include/sound/soc.h \
-  include/linux/interrupt.h include/sound/core.h include/sound/pcm.h \
-  include/sound/asound.h include/uapi/sound/asound.h \
-  include/sound/memalloc.h include/sound/minors.h include/linux/poll.h \
-  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h include/linux/uaccess.h \
+  arch/arm64/include/asm/uaccess.h \
   arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/freezer.h include/linux/sched/clock.h \
+  include/linux/shm_ipc.h include/linux/modem_notifier.h \
+  include/sound/soc.h include/linux/interrupt.h include/sound/core.h \
+  include/sound/pcm.h include/sound/asound.h include/uapi/sound/asound.h \
+  include/sound/memalloc.h include/sound/minors.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/pm_qos.h \
   include/sound/compress_driver.h include/uapi/sound/compress_offload.h \
   include/uapi/sound/compress_params.h include/sound/control.h \

@@ -1,12 +1,12 @@
 !<thin>
-//                                              126       `
+//                                              118       `
 of_touchscreen.o/
-sec_ts/y771_d/sec_ts.o/
-sec_ts/y771_d/sec_ts_fw.o/
-sec_ts/y771_d/sec_ts_fn.o/
-sec_ts/y771_d/sec_ts_ioctl.o/
-/0              0           0     0     644     6352      `
-/18             0           0     0     644     158800    `
-/42             0           0     0     644     48880     `
-/69             0           0     0     644     304840    `
-/96             0           0     0     644     12976     `
+sec_ts/y771/sec_ts.o/
+sec_ts/y771/sec_ts_fw.o/
+sec_ts/y771/sec_ts_fn.o/
+sec_ts/y771/sec_ts_ioctl.o/
+/0              0           0     0     644     6336      `
+/18             0           0     0     644     135936    `
+/40             0           0     0     644     45648     `
+/65             0           0     0     644     282072    `
+/90             0           0     0     644     13048     `

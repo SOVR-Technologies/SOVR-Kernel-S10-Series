@@ -1,1 +1,1 @@
-cmd_drivers/misc/tui/built-in.o :=   rm -f drivers/misc/tui/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/misc/tui/built-in.o drivers/misc/tui/main.o drivers/misc/tui/stui_core.o drivers/misc/tui/stui_inf.o drivers/misc/tui/platforms/exynos9820/built-in.o 
+cmd_drivers/misc/tui/built-in.o :=   rm -f drivers/misc/tui/built-in.o; llvm-ar rcSTPD drivers/misc/tui/built-in.o drivers/misc/tui/main.o drivers/misc/tui/stui_core.o drivers/misc/tui/stui_inf.o drivers/misc/tui/platforms/exynos9820/built-in.o 

@@ -1,1 +1,1 @@
-cmd_sound/core/snd-pcm.o :=  rm -f sound/core/snd-pcm.o; aarch64-linux-gnu-ar rcSTPD sound/core/snd-pcm.o sound/core/pcm.o sound/core/pcm_native.o sound/core/pcm_lib.o sound/core/pcm_misc.o sound/core/pcm_memory.o sound/core/memalloc.o sound/core/pcm_timer.o 
+cmd_sound/core/snd-pcm.o :=  rm -f sound/core/snd-pcm.o; llvm-ar rcSTPD sound/core/snd-pcm.o sound/core/pcm.o sound/core/pcm_native.o sound/core/pcm_lib.o sound/core/pcm_misc.o sound/core/pcm_memory.o sound/core/memalloc.o sound/core/pcm_timer.o 

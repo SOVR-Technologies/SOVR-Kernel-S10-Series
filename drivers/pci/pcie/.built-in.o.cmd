@@ -1,1 +1,1 @@
-cmd_drivers/pci/pcie/built-in.o :=   rm -f drivers/pci/pcie/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/pci/pcie/built-in.o drivers/pci/pcie/aspm.o drivers/pci/pcie/pcieportdrv.o drivers/pci/pcie/aer/built-in.o drivers/pci/pcie/pme.o 
+cmd_drivers/pci/pcie/built-in.o :=   rm -f drivers/pci/pcie/built-in.o; llvm-ar rcSTPD drivers/pci/pcie/built-in.o drivers/pci/pcie/aspm.o drivers/pci/pcie/pcieportdrv.o drivers/pci/pcie/aer/built-in.o drivers/pci/pcie/pme.o 

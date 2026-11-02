@@ -1,1 +1,1 @@
-cmd_drivers/media/platform/exynos/scaler/built-in.o :=   rm -f drivers/media/platform/exynos/scaler/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/scaler/built-in.o drivers/media/platform/exynos/scaler/scaler.o 
+cmd_drivers/media/platform/exynos/scaler/built-in.o :=   rm -f drivers/media/platform/exynos/scaler/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/scaler/built-in.o drivers/media/platform/exynos/scaler/scaler.o 

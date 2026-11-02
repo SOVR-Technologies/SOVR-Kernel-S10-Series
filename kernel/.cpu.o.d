@@ -16,7 +16,13 @@ cpu.o: kernel/cpu.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/wait_bit.h include/linux/wait.h include/linux/list.h \
   include/linux/poison.h include/linux/const.h \
   include/uapi/linux/const.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -220,14 +226,21 @@ cpu.o: kernel/cpu.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
   include/linux/backing-dev-defs.h include/linux/blk_types.h \
-  include/linux/bvec.h include/linux/freezer.h include/linux/tick.h \
-  include/linux/clockchips.h include/linux/clocksource.h \
-  include/linux/of.h include/linux/mod_devicetable.h \
-  include/linux/property.h include/linux/fwnode.h \
+  include/linux/bvec.h include/linux/bio.h include/linux/highmem.h \
+  include/linux/uaccess.h arch/arm64/include/asm/uaccess.h \
+  arch/arm64/include/asm/kernel-pgtable.h \
+  arch/arm64/include/asm/extable.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   arch/arm64/include/asm/io.h \
   arch/arm64/include/generated/asm/early_ioremap.h \
   include/asm-generic/early_ioremap.h include/xen/xen.h \
   include/asm-generic/io.h include/asm-generic/pci_iomap.h \
+  include/linux/freezer.h include/linux/tick.h \
+  include/linux/clockchips.h include/linux/clocksource.h \
+  include/linux/of.h include/linux/mod_devicetable.h \
+  include/linux/property.h include/linux/fwnode.h \
   arch/arm64/include/asm/clocksource.h include/linux/irq.h \
   include/linux/irqhandler.h include/linux/irqreturn.h \
   include/linux/irqnr.h include/uapi/linux/irqnr.h include/linux/io.h \
@@ -236,10 +249,7 @@ cpu.o: kernel/cpu.c include/linux/kconfig.h include/generated/autoconf.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
   include/linux/nmi.h include/linux/smpboot.h include/linux/relay.h \
   include/linux/irq_work.h arch/arm64/include/asm/irq_work.h \
-  include/linux/poll.h include/linux/uaccess.h \
-  arch/arm64/include/asm/uaccess.h \
-  arch/arm64/include/asm/kernel-pgtable.h \
-  arch/arm64/include/asm/extable.h include/uapi/linux/poll.h \
+  include/linux/poll.h include/uapi/linux/poll.h \
   arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/cpuset.h \
   include/linux/sched/topology.h include/linux/sched/idle.h \

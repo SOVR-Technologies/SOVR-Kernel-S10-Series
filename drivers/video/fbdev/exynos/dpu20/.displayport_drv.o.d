@@ -2,7 +2,13 @@ displayport_drv.o: drivers/video/fbdev/exynos/dpu20/displayport_drv.c \
   include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/compiler_types.h include/linux/compiler-gcc.h \
   include/linux/compiler-clang.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/stddef.h include/uapi/linux/stddef.h \
@@ -317,6 +323,11 @@ displayport_drv.o: drivers/video/fbdev/exynos/dpu20/displayport_drv.c \
   include/linux/page_counter.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/freezer.h include/linux/rtc.h \
   include/linux/nvmem-provider.h include/uapi/linux/rtc.h \
   include/linux/sched/clock.h \
@@ -324,9 +335,10 @@ displayport_drv.o: drivers/video/fbdev/exynos/dpu20/displayport_drv.c \
   include/linux/miscdevice.h include/uapi/linux/major.h \
   drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/disp_err.h \
   drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/dsim.h \
-  drivers/video/fbdev/exynos/dpu20/./cal_9820/regs-dsim.h \
-  drivers/video/fbdev/exynos/dpu20/./cal_9820/dsim_cal.h \
-  drivers/video/fbdev/exynos/dpu20/disp_err.h \
+  drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/./panels/decon_lcd.h \
+  drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/./cal_9820/regs-dsim.h \
+  drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/./cal_9820/dsim_cal.h \
+  drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/./cal_9820/../panels/decon_lcd.h \
   drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/decon.h \
   drivers/video/fbdev/exynos/dpu20/../panel/../dpu20/panels/decon_lcd.h \
   drivers/video/fbdev/exynos/dpu20/../panel/panel.h include/linux/lcd.h \
@@ -342,6 +354,7 @@ displayport_drv.o: drivers/video/fbdev/exynos/dpu20/displayport_drv.c \
   drivers/video/fbdev/exynos/dpu20/../panel/./aod/aod_drv_ioctl.h \
   drivers/video/fbdev/exynos/dpu20/../panel/panel_poc.h \
   drivers/video/fbdev/exynos/dpu20/../panel/panel_spi.h \
+  drivers/video/fbdev/exynos/dpu20/disp_err.h \
   drivers/video/fbdev/exynos/dpu20/dsim.h \
   drivers/video/fbdev/exynos/dpu20/secdp_aux_control.h \
   include/dt-bindings/clock/exynos9820.h

@@ -1,1 +1,1 @@
-cmd_net/mptcp/built-in.o :=   rm -f net/mptcp/built-in.o; aarch64-linux-gnu-ar rcSTPD net/mptcp/built-in.o net/mptcp/mptcp.o net/mptcp/mptcp_coupled.o net/mptcp/mptcp_olia.o net/mptcp/mptcp_wvegas.o net/mptcp/mptcp_fullmesh.o 
+cmd_net/mptcp/built-in.o :=   rm -f net/mptcp/built-in.o; llvm-ar rcSTPD net/mptcp/built-in.o net/mptcp/mptcp.o net/mptcp/mptcp_coupled.o net/mptcp/mptcp_olia.o net/mptcp/mptcp_wvegas.o net/mptcp/mptcp_fullmesh.o 

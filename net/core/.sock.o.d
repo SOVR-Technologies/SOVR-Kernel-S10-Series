@@ -17,7 +17,13 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/uapi/asm-generic/errno.h include/uapi/asm-generic/errno-base.h \
   include/linux/errqueue.h include/net/ip.h include/linux/ip.h \
   include/linux/skbuff.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/stringify.h \
   include/linux/export.h arch/arm64/include/asm/linkage.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
@@ -279,6 +285,11 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/linux/memcontrol.h include/linux/vmpressure.h \
   include/linux/eventfd.h include/linux/writeback.h \
   include/linux/flex_proportions.h include/linux/backing-dev-defs.h \
+  include/linux/bio.h include/linux/highmem.h \
+  arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
   include/linux/filter.h include/linux/cryptohash.h \
   include/linux/set_memory.h \
   arch/arm64/include/generated/asm/set_memory.h \
@@ -313,23 +324,20 @@ sock.o: net/core/sock.c include/linux/kconfig.h \
   include/uapi/linux/in_route.h include/uapi/linux/route.h \
   include/uapi/linux/errqueue.h include/linux/proc_fs.h \
   include/linux/sched/mm.h include/linux/interrupt.h \
-  include/linux/irqreturn.h include/linux/highmem.h \
-  arch/arm64/include/asm/cacheflush.h \
-  arch/arm64/include/generated/asm/kmap_types.h \
-  include/asm-generic/kmap_types.h include/net/protocol.h \
-  include/net/xfrm.h include/uapi/linux/pfkeyv2.h \
-  include/uapi/linux/ipsec.h include/linux/audit.h \
-  include/linux/ptrace.h include/linux/sched/signal.h \
-  include/linux/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h include/linux/pid_namespace.h \
-  include/uapi/linux/ptrace.h include/uapi/linux/audit.h \
-  arch/arm64/include/asm/syscall.h include/net/ip6_fib.h \
-  include/linux/ipv6_route.h include/uapi/linux/ipv6_route.h \
-  include/net/gro_cells.h include/net/cls_cgroup.h \
-  include/linux/sock_diag.h include/uapi/linux/sock_diag.h \
-  include/net/sock_reuseport.h include/trace/events/sock.h \
-  include/linux/tracepoint.h include/trace/define_trace.h \
-  include/net/mptcp.h include/linux/inetdevice.h include/linux/netpoll.h \
+  include/linux/irqreturn.h include/net/protocol.h include/net/xfrm.h \
+  include/uapi/linux/pfkeyv2.h include/uapi/linux/ipsec.h \
+  include/linux/audit.h include/linux/ptrace.h \
+  include/linux/sched/signal.h include/linux/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  include/linux/pid_namespace.h include/uapi/linux/ptrace.h \
+  include/uapi/linux/audit.h arch/arm64/include/asm/syscall.h \
+  include/net/ip6_fib.h include/linux/ipv6_route.h \
+  include/uapi/linux/ipv6_route.h include/net/gro_cells.h \
+  include/net/cls_cgroup.h include/linux/sock_diag.h \
+  include/uapi/linux/sock_diag.h include/net/sock_reuseport.h \
+  include/trace/events/sock.h include/linux/tracepoint.h \
+  include/trace/define_trace.h include/net/mptcp.h \
+  include/linux/inetdevice.h include/linux/netpoll.h \
   arch/arm64/include/generated/asm/unaligned.h \
   include/asm-generic/unaligned.h include/linux/unaligned/access_ok.h \
   include/linux/unaligned/generic.h include/crypto/hash.h \

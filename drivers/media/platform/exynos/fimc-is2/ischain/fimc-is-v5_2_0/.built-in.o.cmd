@@ -1,1 +1,1 @@
-cmd_drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o :=  rm -f drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o
+cmd_drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o :=  rm -f drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v5_2_0/built-in.o

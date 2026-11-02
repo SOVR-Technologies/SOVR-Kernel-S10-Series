@@ -2,7 +2,13 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   include/generated/autoconf.h include/linux/compiler_types.h \
   include/linux/compiler-gcc.h include/linux/compiler-clang.h \
   include/net/sock_reuseport.h include/linux/filter.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/atomic.h arch/arm64/include/asm/atomic.h \
   include/linux/compiler.h include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
@@ -288,9 +294,13 @@ sock_reuseport.o: net/core/sock_reuseport.c include/linux/kconfig.h \
   include/linux/page_counter.h include/linux/memcontrol.h \
   include/linux/vmpressure.h include/linux/eventfd.h \
   include/linux/writeback.h include/linux/flex_proportions.h \
-  include/linux/backing-dev-defs.h include/linux/rculist_nulls.h \
-  include/linux/poll.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/backing-dev-defs.h include/linux/bio.h \
+  include/linux/highmem.h arch/arm64/include/asm/cacheflush.h \
+  arch/arm64/include/generated/asm/kmap_types.h \
+  include/asm-generic/kmap_types.h include/linux/mempool.h \
+  include/linux/ioprio.h include/linux/iocontext.h \
+  include/linux/rculist_nulls.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/net/dst.h \
   include/net/neighbour.h include/net/tcp_states.h \
   include/uapi/linux/net_tstamp.h include/net/smc.h include/linux/bpf.h \

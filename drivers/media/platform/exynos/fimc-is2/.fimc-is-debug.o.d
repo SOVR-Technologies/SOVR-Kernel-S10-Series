@@ -17,7 +17,13 @@ fimc-is-debug.o: drivers/media/platform/exynos/fimc-is2/fimc-is-debug.c \
   include/uapi/asm-generic/posix_types.h include/linux/poison.h \
   include/linux/const.h include/uapi/linux/const.h \
   include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/compiler.h arch/arm64/include/asm/barrier.h \
   include/asm-generic/barrier.h include/linux/kasan-checks.h \
   include/linux/bitops.h include/linux/bits.h \
@@ -264,10 +270,14 @@ fimc-is-debug.o: drivers/media/platform/exynos/fimc-is2/fimc-is-debug.c \
   drivers/media/platform/exynos/fimc-is2/fimc-is-groupmgr.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-cmd.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-interface.h \
-  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-framemgr.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-video.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-time.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-hw.h \
   include/linux/phy/phy.h include/linux/of.h include/linux/property.h \
   include/linux/pm_runtime.h include/linux/regulator/consumer.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-type.h \
   drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0/fimc-is-hw-chain.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-hw-api-common.h \
   include/linux/module.h include/linux/kmod.h include/linux/umh.h \

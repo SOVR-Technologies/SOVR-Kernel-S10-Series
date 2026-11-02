@@ -1,1 +1,1 @@
-cmd_drivers/pinctrl/cirrus/built-in.o :=   rm -f drivers/pinctrl/cirrus/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/pinctrl/cirrus/built-in.o drivers/pinctrl/cirrus/pinctrl-madera.o drivers/pinctrl/cirrus/pinctrl-cs47l92.o 
+cmd_drivers/pinctrl/cirrus/built-in.o :=   rm -f drivers/pinctrl/cirrus/built-in.o; llvm-ar rcSTPD drivers/pinctrl/cirrus/built-in.o drivers/pinctrl/cirrus/pinctrl-madera.o drivers/pinctrl/cirrus/pinctrl-cs47l92.o 

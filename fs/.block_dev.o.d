@@ -21,7 +21,13 @@ block_dev.o: fs/block_dev.c include/linux/kconfig.h \
   arch/arm64/include/asm/bug.h include/linux/stringify.h \
   arch/arm64/include/asm/asm-bug.h arch/arm64/include/asm/brk-imm.h \
   include/asm-generic/bug.h include/linux/kernel.h \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h include/linux/export.h \
   arch/arm64/include/asm/linkage.h include/linux/bitops.h \
   include/linux/bits.h include/linux/const.h include/uapi/linux/const.h \
@@ -226,20 +232,19 @@ block_dev.o: fs/block_dev.c include/linux/kconfig.h \
   include/linux/scatterlist.h include/uapi/linux/blkzoned.h \
   include/linux/blk-crypt.h include/linux/elevator.h \
   include/linux/hashtable.h include/linux/backing-dev.h \
-  include/linux/writeback.h include/linux/blk-cgroup.h \
-  include/linux/cgroup.h include/uapi/linux/cgroupstats.h \
-  include/uapi/linux/taskstats.h include/linux/ns_common.h \
-  include/linux/nsproxy.h include/linux/user_namespace.h \
-  include/linux/cgroup-defs.h include/linux/bpf-cgroup.h \
-  include/uapi/linux/bpf.h include/uapi/linux/bpf_common.h \
-  include/linux/cgroup_subsys.h include/linux/module.h \
-  include/linux/elf.h arch/arm64/include/asm/elf.h \
-  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
-  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
-  include/linux/moduleparam.h include/linux/rbtree_latch.h \
-  include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/blkpg.h \
-  include/linux/compat.h include/linux/socket.h \
+  include/linux/writeback.h include/linux/cgroup.h \
+  include/uapi/linux/cgroupstats.h include/uapi/linux/taskstats.h \
+  include/linux/ns_common.h include/linux/nsproxy.h \
+  include/linux/user_namespace.h include/linux/cgroup-defs.h \
+  include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
+  include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
+  include/linux/blk-cgroup.h include/linux/module.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/blkpg.h include/linux/compat.h include/linux/socket.h \
   arch/arm64/include/generated/uapi/asm/socket.h \
   include/uapi/asm-generic/socket.h \
   arch/arm64/include/generated/uapi/asm/sockios.h \

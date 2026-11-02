@@ -1,1 +1,1 @@
-cmd_drivers/usb/gadget/udc/udc-core.o :=  rm -f drivers/usb/gadget/udc/udc-core.o; aarch64-linux-gnu-ar rcSTPD drivers/usb/gadget/udc/udc-core.o drivers/usb/gadget/udc/core.o drivers/usb/gadget/udc/trace.o 
+cmd_drivers/usb/gadget/udc/udc-core.o :=  rm -f drivers/usb/gadget/udc/udc-core.o; llvm-ar rcSTPD drivers/usb/gadget/udc/udc-core.o drivers/usb/gadget/udc/core.o drivers/usb/gadget/udc/trace.o 

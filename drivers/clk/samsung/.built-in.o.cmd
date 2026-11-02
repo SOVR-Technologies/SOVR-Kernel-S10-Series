@@ -1,1 +1,1 @@
-cmd_drivers/clk/samsung/built-in.o :=   rm -f drivers/clk/samsung/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/clk/samsung/built-in.o drivers/clk/samsung/clk-exynos-audss.o drivers/clk/samsung/composite.o drivers/clk/samsung/clk-exynos9820.o drivers/clk/samsung/clk-exynos-clkout.o 
+cmd_drivers/clk/samsung/built-in.o :=   rm -f drivers/clk/samsung/built-in.o; llvm-ar rcSTPD drivers/clk/samsung/built-in.o drivers/clk/samsung/clk-exynos-audss.o drivers/clk/samsung/composite.o drivers/clk/samsung/clk-exynos9820.o drivers/clk/samsung/clk-exynos-clkout.o 

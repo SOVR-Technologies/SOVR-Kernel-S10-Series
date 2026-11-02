@@ -1,4 +1,4 @@
-cmd_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.o := ccache clang -Wp,-MD,drivers/media/platform/exynos/fimc-is2/hardware/api/.fimc-is-hw-api-mcscaler-v5_0.o.d -nostdinc -isystem /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/home/rui/kernel_s10/toolchain/bin/aarch64-linux-gnu- --gcc-toolchain=/home/rui/kernel_a50/mint_kernel/toolchain -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -fvectorize -fslp-vectorize -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-int-in-bool-context -Wno-address-of-packed-member -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-strict-prototypes -mno-global-merge -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor -Idrivers/media/platform/exynos/fimc-is2/sensor/csi -Idrivers/media/platform/exynos/fimc-is2/sensor/module_framework -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd/preprocessor -Idrivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0 -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor    -DKBUILD_BASENAME='"fimc_is_hw_api_mcscaler_v5_0"'  -DKBUILD_MODNAME='"fimc_is_hw_api_mcscaler_v5_0"' -c -o drivers/media/platform/exynos/fimc-is2/hardware/api/.tmp_fimc-is-hw-api-mcscaler-v5_0.o drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.c
+cmd_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.o := ccache clang -Wp,-MD,drivers/media/platform/exynos/fimc-is2/hardware/api/.fimc-is-hw-api-mcscaler-v5_0.o.d -nostdinc -isystem /home/rui/toolchains/neutron-latest/lib/clang/24/include -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Qunused-arguments -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -Werror-implicit-function-declaration -Wno-format-security -Xassembler -march=armv8-a+lse -std=gnu89 -DANDROID_VERSION=120000 -DANDROID_MAJOR_VERSION=s --target=aarch64-linux-gnu --prefix=/usr/bin/aarch64-linux-gnu- --gcc-toolchain=/usr -no-integrated-as -Werror=unknown-warning-option -fno-PIE -mno-implicit-float -mstrict-align -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4 -fvectorize -fslp-vectorize -DCONFIG_AS_LSE=1 -fno-asynchronous-unwind-tables -fno-pic -Wno-asm-operand-widths -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-attribute-alias -O2 -DCC_HAVE_ASM_GOTO -Wframe-larger-than=4096 -fstack-protector-strong -Wno-format-invalid-specifier -Wno-gnu -Wno-address-of-packed-member -Wno-duplicate-decl-specifier -Wno-tautological-compare -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-default-const-init-unsafe -Wno-sizeof-pointer-memaccess -Wno-unused-variable -Wno-int-conversion -Wno-cast-function-type-strict -Wno-unused-but-set-variable -Wno-deprecated-non-prototype -Wno-strict-prototypes -mno-global-merge -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -Wdeclaration-after-statement -Wno-pointer-sign -Wno-array-bounds -fno-strict-overflow -fno-merge-all-constants -fno-stack-check -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -Werror=incompatible-pointer-types -fmacro-prefix-map=./= -Wno-initializer-overrides -Wno-unused-value -Wno-format -Wno-sign-compare -Wno-format-zero-length -Wno-uninitialized -Wno-pointer-to-enum-cast -Wno-unaligned-access -Wno-cast-function-type-strict -Wno-enum-compare-conditional -Wno-enum-enum-conversion -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/interface -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor -Idrivers/media/platform/exynos/fimc-is2/sensor/csi -Idrivers/media/platform/exynos/fimc-is2/sensor/module_framework -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd/preprocessor -Idrivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0 -Idrivers/media/platform/exynos/fimc-is2/vendor/mcd -Idrivers/media/platform/exynos/fimc-is2 -Idrivers/media/platform/exynos/fimc-is2/include -Idrivers/media/platform/exynos/fimc-is2/hardware -Idrivers/media/platform/exynos/fimc-is2/hardware/api -Idrivers/media/platform/exynos/fimc-is2/vendor    -DKBUILD_BASENAME='"fimc_is_hw_api_mcscaler_v5_0"'  -DKBUILD_MODNAME='"fimc_is_hw_api_mcscaler_v5_0"' -c -o drivers/media/platform/exynos/fimc-is2/hardware/api/.tmp_fimc-is-hw-api-mcscaler-v5_0.o drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.c
 
 source_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.o := drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler-v5_0.c
 
@@ -73,7 +73,13 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
     $(wildcard include/config/prove/locking.h) \
     $(wildcard include/config/arch/has/refcount.h) \
     $(wildcard include/config/panic/timeout.h) \
-  /home/rui/kernel_a50/mint_kernel/toolchain/lib/clang/13.0.0/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/stdarg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_header_macro.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_list.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_arg.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg___va_copy.h \
+  /home/rui/toolchains/neutron-latest/lib/clang/24/include/__stdarg_va_copy.h \
   include/linux/linkage.h \
     $(wildcard include/config/uh/rkp.h) \
     $(wildcard include/config/rkp/kdp.h) \
@@ -651,7 +657,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
   include/linux/vmalloc.h \
   include/linux/kasan.h \
   drivers/media/platform/exynos/fimc-is2/hardware/api/../fimc-is-hw-mcscaler-v2.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-control.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../fimc-is-hw-control.h \
   include/linux/videodev2.h \
   include/uapi/linux/videodev2.h \
     $(wildcard include/config/video/adv/debug.h) \
@@ -1016,9 +1022,12 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-metadata.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-common-enum.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-cmd.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../fimc-is-interface.h \
-  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../include/fimc-is-hw.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../fimc-is-interface.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../fimc-is-framemgr.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../fimc-is-video.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../fimc-is-time.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../fimc-is-work.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../include/fimc-is-hw.h \
     $(wildcard include/config/use/csi/dmaout/feature.h) \
     $(wildcard include/config/exynos/fimc/bns.h) \
     $(wildcard include/config/camera/mc/scaler/ver2/use.h) \
@@ -1043,9 +1052,11 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
   include/linux/regulator/consumer.h \
     $(wildcard include/config/regulator.h) \
     $(wildcard include/config/sec/pm.h) \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../include/fimc-is-type.h \
   drivers/media/platform/exynos/fimc-is2/ischain/fimc-is-v7_0_0/fimc-is-hw-chain.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-ischain.h \
   include/linux/pm_qos.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-control.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-resourcemgr.h \
   include/linux/reboot.h \
   include/uapi/linux/reboot.h \
@@ -1054,7 +1065,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
   drivers/media/platform/exynos/fimc-is2/fimc-is-interface.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-pipe.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-binary.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/../include/exynos-fimc-is-sensor.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../../include/exynos-fimc-is-sensor.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-err.h \
     $(wildcard include/config/max/number/state.h) \
     $(wildcard include/config/max/number/invalid.h) \
@@ -1070,9 +1081,9 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
     $(wildcard include/config/orientation/invalid.h) \
     $(wildcard include/config/orientation/value/invalid.h) \
     $(wildcard include/config/lock/delay.h) \
-  drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-tdnr.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-djag.h \
-  drivers/media/platform/exynos/fimc-is2/hardware/fimc-is-hw-uvsp-cac.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../fimc-is-hw-tdnr.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../fimc-is-hw-djag.h \
+  drivers/media/platform/exynos/fimc-is2/hardware/api/../fimc-is-hw-uvsp-cac.h \
   drivers/media/platform/exynos/fimc-is2/interface/fimc-is-interface-library.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-core.h \
   include/uapi/linux/sched/types.h \
@@ -1090,6 +1101,7 @@ deps_drivers/media/platform/exynos/fimc-is2/hardware/api/fimc-is-hw-api-mcscaler
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-flite.h \
   drivers/media/platform/exynos/fimc-is2/fimc-is-device-csi.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-hw.h \
+  drivers/media/platform/exynos/fimc-is2/fimc-is-work.h \
   drivers/media/platform/exynos/fimc-is2/include/fimc-is-helper-i2c.h \
   include/linux/i2c.h \
     $(wildcard include/config/i2c.h) \

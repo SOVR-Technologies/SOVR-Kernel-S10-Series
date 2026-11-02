@@ -1,1 +1,1 @@
-cmd_drivers/soc/samsung/acpm/built-in.o :=   rm -f drivers/soc/samsung/acpm/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/soc/samsung/acpm/built-in.o drivers/soc/samsung/acpm/acpm.o drivers/soc/samsung/acpm/acpm_ipc.o drivers/soc/samsung/acpm/acpm_mfd.o 
+cmd_drivers/soc/samsung/acpm/built-in.o :=   rm -f drivers/soc/samsung/acpm/built-in.o; llvm-ar rcSTPD drivers/soc/samsung/acpm/built-in.o drivers/soc/samsung/acpm/acpm.o drivers/soc/samsung/acpm/acpm_ipc.o drivers/soc/samsung/acpm/acpm_mfd.o 

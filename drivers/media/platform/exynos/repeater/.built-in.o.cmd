@@ -1,1 +1,1 @@
-cmd_drivers/media/platform/exynos/repeater/built-in.o :=   rm -f drivers/media/platform/exynos/repeater/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/media/platform/exynos/repeater/built-in.o drivers/media/platform/exynos/repeater/repeater.o 
+cmd_drivers/media/platform/exynos/repeater/built-in.o :=   rm -f drivers/media/platform/exynos/repeater/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/repeater/built-in.o drivers/media/platform/exynos/repeater/repeater.o 

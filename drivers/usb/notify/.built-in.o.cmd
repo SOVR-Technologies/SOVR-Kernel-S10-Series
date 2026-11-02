@@ -1,1 +1,1 @@
-cmd_drivers/usb/notify/built-in.o :=   rm -f drivers/usb/notify/built-in.o; aarch64-linux-gnu-ar rcSTPD drivers/usb/notify/built-in.o drivers/usb/notify/usb_notify_layer.o drivers/usb/notify/usb_notifier.o drivers/usb/notify/usb_power_notify.o 
+cmd_drivers/usb/notify/built-in.o :=   rm -f drivers/usb/notify/built-in.o; llvm-ar rcSTPD drivers/usb/notify/built-in.o drivers/usb/notify/usb_notify_layer.o drivers/usb/notify/usb_notifier.o drivers/usb/notify/usb_power_notify.o 
