@@ -7,7 +7,7 @@ set -eo pipefail
 
 START_TIME=$(date +%s)
 KERNEL_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TOOLCHAIN="${KERNEL_ROOT}/toolchain"
+TOOLCHAIN="/home/rui/toolchains/neutron-latest"
 OUT_DIR="${KERNEL_ROOT}/out"
 WINDOWS_OUT="/mnt/d/Kernels/SOVR S10/out"
 
@@ -24,7 +24,7 @@ DEFCONFIG="exynos9820-beyond2lte_defconfig"
 # Setup Toolchain & CCache
 if [ -d "${TOOLCHAIN}/bin" ]; then
     export PATH="${TOOLCHAIN}/bin:${PATH}"
-    echo "[+] Toolchain Proton Clang detectada en: ${TOOLCHAIN}"
+    echo "[+] Toolchain Neutron Clang detectada en: ${TOOLCHAIN}"
 else
     echo "[-] Error: Toolchain no encontrada en ${TOOLCHAIN}"
     exit 1
@@ -78,12 +78,19 @@ case "$ACTION" in
         mkdir -p "${OUT_DIR}"
         mkdir -p "${WINDOWS_OUT}" 2>/dev/null || true
 
-        echo "[*] Compilando con 2 hilos (safe memory)..."
-        make -j2 \
+        JOBS="${JOBS:-3}"
+        echo "[*] Compilando con ${JOBS} hilos..."
+        make -j${JOBS} \
             ARCH=arm64 \
             PLATFORM_VERSION=12 \
             ANDROID_MAJOR_VERSION=s \
             CC="${CCACHE}clang" \
+            HOSTCC="${CCACHE}clang" \
+            HOSTCXX="${CCACHE}clang++" \
+            AR=llvm-ar \
+            NM=llvm-nm \
+            OBJDUMP=llvm-objdump \
+            STRIP=llvm-strip \
             CLANG_TRIPLE="aarch64-linux-gnu-" \
             CROSS_COMPILE="aarch64-linux-gnu-" \
             CROSS_COMPILE_ARM32="arm-linux-gnueabi-"

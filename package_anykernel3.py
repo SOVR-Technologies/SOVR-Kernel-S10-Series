@@ -27,11 +27,11 @@ BANNER_TEXT = """==========================================
 
 def generate_anykernel_sh(variant="oneui"):
     if variant == "lineageos":
-        kernel_str = "SOVR Kernel v3.0 (LineageOS / AOSP) - Galaxy S10+"
+        kernel_str = "SOVR Kernel v3.1 (LineageOS / AOSP) - Galaxy S10+"
         ksu_block = ""
         cmdline_block = "# Preserving LineageOS native cmdline"
     elif variant == "oneui6":
-        kernel_str = "SOVR Kernel v3.0 (OneUI 6 / Android 14) - Galaxy S10+"
+        kernel_str = "SOVR Kernel v3.1 (OneUI 6 / Android 14) - Galaxy S10+"
         ksu_block = """
 if [ -d "/data/adb/modules" ]; then
     ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
@@ -45,7 +45,7 @@ if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
     cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
 fi;"""
     else:
-        kernel_str = "SOVR Kernel v3.0 (OneUI + KSU 3.4.2) - Galaxy S10+"
+        kernel_str = "SOVR Kernel v3.1 (OneUI + KSU 3.4.2) - Galaxy S10+"
         ksu_block = """
 if [ -d "/data/adb/modules" ]; then
     ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
@@ -134,14 +134,14 @@ def main():
             variant = "oneui" 
             
     if variant == "lineageos":
-        zip_name = "SOVR-Kernel-v3.0-LineageOS-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.0 para LineageOS / AOSP (Sin KSU) ===")
+        zip_name = "SOVR-Kernel-v3.1-LineageOS-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.1 para LineageOS / AOSP (Sin KSU) ===")
     elif variant == "oneui6":
-        zip_name = "SOVR-Kernel-v3.0-OneUI6-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.0 para One UI 6 (Con KSU Next v3.4.2) ===")
+        zip_name = "SOVR-Kernel-v3.1-OneUI6-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.1 para One UI 6 (Con KSU Next v3.4.2) ===")
     else:
-        zip_name = "SOVR-Kernel-v3.0-OneUI-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.0 para One UI 4 (Con KSU Next v3.4.2) ===")
+        zip_name = "SOVR-Kernel-v3.1-OneUI-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.1 para One UI 4 (Con KSU Next v3.4.2) ===")
     
     if not os.path.isfile(IMAGE_SRC):
         print(f"[-] Error: No se encontró el binario del kernel en {IMAGE_SRC}")
