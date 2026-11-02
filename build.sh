@@ -19,7 +19,7 @@ export ANDROID_MAJOR_VERSION=s
 export KBUILD_BUILD_USER="ruuiii"
 export KBUILD_BUILD_HOST="sovr-builder"
 
-DEFCONFIG="exynos9820-beyond2lte_oneui6_defconfig"
+DEFCONFIG="exynos9820-beyond2lte_defconfig"
 
 # Setup Toolchain & CCache
 if [ -d "${TOOLCHAIN}/bin" ]; then
@@ -109,7 +109,7 @@ case "$ACTION" in
 
             if [ -f "${KERNEL_ROOT}/package_anykernel3.py" ]; then
                 echo ""
-                python3 "${KERNEL_ROOT}/package_anykernel3.py"
+                python3 "${KERNEL_ROOT}/package_anykernel3.py" --variant oneui6
             fi
         else
             echo "[-] Error: arch/arm64/boot/Image no fue generado."
