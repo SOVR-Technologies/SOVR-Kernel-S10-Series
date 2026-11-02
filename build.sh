@@ -116,7 +116,7 @@ case "$ACTION" in
 
             if [ -f "${KERNEL_ROOT}/package_anykernel3.py" ]; then
                 echo ""
-                python3 "${KERNEL_ROOT}/package_anykernel3.py" --variant oneui6
+                python3 "${KERNEL_ROOT}/package_anykernel3.py" --variant auto
             fi
         else
             echo "[-] Error: arch/arm64/boot/Image no fue generado."

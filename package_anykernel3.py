@@ -30,6 +30,13 @@ def generate_anykernel_sh(variant="oneui"):
         kernel_str = "SOVR Kernel v3.1 (LineageOS / AOSP) - Galaxy S10+"
         ksu_block = ""
         cmdline_block = "# Preserving LineageOS native cmdline"
+    elif variant == "oneui6-noksu":
+        kernel_str = "SOVR Kernel v3.1 (OneUI 6 / No-KSU) - Galaxy S10+"
+        ksu_block = ""
+        cmdline_block = """# Preserving One UI 6 native cmdline
+if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
+    cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
+fi;"""
     elif variant == "oneui6":
         kernel_str = "SOVR Kernel v3.1 (OneUI 6 / Android 14) - Galaxy S10+"
         ksu_block = """
@@ -115,20 +122,22 @@ ui_print "  • ¡Instalación completada con éxito!";
 
 def main():
     parser = argparse.ArgumentParser(description="Empaquetador AnyKernel3 para SOVR Kernel")
-    parser.add_argument("--variant", choices=["oneui", "oneui6", "lineageos"], default=None,
-                        help="Variante de kernel: oneui, oneui6 o lineageos")
+    parser.add_argument("--variant", choices=["oneui", "oneui6", "oneui6-noksu", "lineageos", "auto"], default="auto",
+                        help="Variante de kernel: oneui, oneui6, oneui6-noksu, lineageos o auto")
     args = parser.parse_args()
 
     variant = args.variant
-    if not variant:
+    if not variant or variant == "auto":
         cfg_file = os.path.join(KERNEL_DIR, ".config")
         if not os.path.isfile(cfg_file):
             cfg_file = os.path.join(KERNEL_DIR, "arch/arm64/configs/exynos9820-beyond2lte_defconfig")
         with open(cfg_file) as f:
             cfg_data = f.read()
-        if "OneUI6" in cfg_data or "CONFIG_UH=y" in cfg_data:
+        if "NoKSU" in cfg_data or "# CONFIG_KSU is not set" in cfg_data:
+            variant = "oneui6-noksu"
+        elif "OneUI6" in cfg_data or "CONFIG_UH=y" in cfg_data:
             variant = "oneui6"
-        elif "LineageOS" in cfg_data or "# CONFIG_KSU is not set" in cfg_data:
+        elif "LineageOS" in cfg_data:
             variant = "lineageos"
         else:
             variant = "oneui" 
@@ -136,6 +145,9 @@ def main():
     if variant == "lineageos":
         zip_name = "SOVR-Kernel-v3.1-LineageOS-beyond2lte.zip"
         print("=== Empaquetando SOVR Kernel v3.1 para LineageOS / AOSP (Sin KSU) ===")
+    elif variant == "oneui6-noksu":
+        zip_name = "SOVR-Kernel-v3.1-OneUI6-NoKSU-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.1 para One UI 6 (Sin KSU - Stock Clean) ===")
     elif variant == "oneui6":
         zip_name = "SOVR-Kernel-v3.1-OneUI6-beyond2lte.zip"
         print("=== Empaquetando SOVR Kernel v3.1 para One UI 6 (Con KSU Next v3.4.2) ===")
@@ -170,8 +182,8 @@ def main():
         elif os.path.isfile(p):
             os.remove(p)
 
-    # If LineageOS, do not include ksu_module in ZIP
-    if variant == "lineageos":
+    # If LineageOS or Non-KSU, do not include ksu_module in ZIP
+    if variant in ["lineageos", "oneui6-noksu"]:
         ksu_mod = os.path.join(AK3_DIR, "ksu_module")
         if os.path.exists(ksu_mod):
             shutil.rmtree(ksu_mod)

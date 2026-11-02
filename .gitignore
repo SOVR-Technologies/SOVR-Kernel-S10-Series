@@ -135,3 +135,7 @@ fs/unicode/
 security/samsung/defex_lsm/cert/*.der
 security/samsung/defex_lsm/defex_packed_rules.inc
 security/samsung/defex_lsm/pack_rules
+
+# Samsung RKP/CFP temporary files
+scripts/rkp_cfp/tmp/
+
