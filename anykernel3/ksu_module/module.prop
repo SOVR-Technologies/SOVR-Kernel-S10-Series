@@ -1,0 +1,6 @@
+id=sovr_led
+name=SOVR LED Notifier
+version=v3.1
+versionCode=310
+author=ruuiii
+description=Soporte para LED de notificaciones trasero (HRM Sensor) en Galaxy S10+

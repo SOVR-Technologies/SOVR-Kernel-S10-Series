@@ -1051,6 +1051,7 @@ deps_drivers/char/random.o := \
     $(wildcard include/config/cgroup/pids.h) \
     $(wildcard include/config/cgroup/rdma.h) \
     $(wildcard include/config/cgroup/debug.h) \
+  include/linux/freezer.h \
   include/crypto/chacha20.h \
   include/crypto/skcipher.h \
   include/linux/crypto.h \

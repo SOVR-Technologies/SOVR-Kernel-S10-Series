@@ -410,6 +410,9 @@ static int hwrng_fillfn(void *unused)
 	while (!kthread_should_stop()) {
 		struct hwrng *rng;
 
+		if (try_to_freeze())
+			continue;
+
 		rng = get_current_rng();
 		if (IS_ERR(rng) || !rng)
 			break;
@@ -420,7 +423,7 @@ static int hwrng_fillfn(void *unused)
 		put_rng(rng);
 		if (rc <= 0) {
 			pr_warn("hwrng: no data available\n");
-			msleep_interruptible(10000);
+			freezable_schedule_timeout_interruptible(msecs_to_jiffies(10000));
 			continue;
 		}
 		/* Outside lock, sure, but y'know: randomness. */

@@ -48,6 +48,7 @@
 #include <linux/irq.h>
 #include <linux/ratelimit.h>
 #include <linux/syscalls.h>
+#include <linux/freezer.h>
 #include <linux/completion.h>
 #include <linux/uuid.h>
 #include <linux/uaccess.h>
@@ -874,7 +875,7 @@ void add_hwgenerator_randomness(const void *buf, size_t len, size_t entropy)
 	 * we're not yet initialized.
 	 */
 	if (!kthread_should_stop() && crng_ready())
-		schedule_timeout_interruptible(CRNG_RESEED_INTERVAL);
+		freezable_schedule_timeout_interruptible(CRNG_RESEED_INTERVAL);
 }
 EXPORT_SYMBOL_GPL(add_hwgenerator_randomness);
 

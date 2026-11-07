@@ -269,5 +269,6 @@ random.o: drivers/char/random.c include/linux/kconfig.h \
   include/linux/user_namespace.h include/linux/cgroup-defs.h \
   include/linux/bpf-cgroup.h include/uapi/linux/bpf.h \
   include/uapi/linux/bpf_common.h include/linux/cgroup_subsys.h \
-  include/crypto/chacha20.h include/crypto/skcipher.h \
-  include/linux/crypto.h include/crypto/blake2s.h
+  include/linux/freezer.h include/crypto/chacha20.h \
+  include/crypto/skcipher.h include/linux/crypto.h \
+  include/crypto/blake2s.h

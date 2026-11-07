@@ -182,11 +182,10 @@ def main():
         elif os.path.isfile(p):
             os.remove(p)
 
-    # If LineageOS or Non-KSU, do not include ksu_module in ZIP
+    # Exclude ksu_module for LineageOS or Non-KSU variants without deleting it from disk
+    exclude_args = "-x '*.git*'"
     if variant in ["lineageos", "oneui6-noksu"]:
-        ksu_mod = os.path.join(AK3_DIR, "ksu_module")
-        if os.path.exists(ksu_mod):
-            shutil.rmtree(ksu_mod)
+        exclude_args += " -x 'ksu_module*'"
 
     # Create ZIP archive
     zip_path_wsl = os.path.join(OUT_WINDOWS_DIR, zip_name)
@@ -195,7 +194,7 @@ def main():
     if os.path.exists(zip_path_wsl):
         os.remove(zip_path_wsl)
 
-    cmd = f"cd '{AK3_DIR}' && zip -r9 '{zip_path_wsl}' * -x '*.git*'"
+    cmd = f"cd '{AK3_DIR}' && zip -r9 '{zip_path_wsl}' * {exclude_args}"
     res = subprocess.run(["bash", "-c", cmd])
     if res.returncode != 0:
         print("[-] Error creando el archivo zip")

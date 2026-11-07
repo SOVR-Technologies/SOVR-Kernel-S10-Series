@@ -88,6 +88,8 @@ extern int selinux_policycap_extsockclass;
 extern int selinux_policycap_alwaysnetwork;
 extern int selinux_policycap_cgroupseclabel;
 extern int selinux_policycap_nnp_nosuid_transition;
+extern rwlock_t policy_rwlock;
+extern u32 latest_granting;
 
 /*
  * type_datum properties
