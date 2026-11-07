@@ -179,7 +179,7 @@ static long tz_uiwsock_recv(struct file *filp, unsigned long arg)
 
 	ret = tz_iwsock_read(sd, (void __user *)(uintptr_t)data.buffer,
 			data.size, data.flags);
-	if (ret < 0)
+	if (ret < 0 && ret != -ERESTARTSYS)
 		tzdev_uiwsock_error("Failed to read data ret=%ld, filp=%pK\n", ret, filp);
 
 	tzdev_uiwsock_debug("Exit, filp=%pK\n", filp);

@@ -151,6 +151,7 @@ static void tz_worker_handler(unsigned int cpu)
 {
 	int ret;
 
+	current->flags |= PF_NOFREEZE;
 	cpumask_set_cpu(cpu, &tz_kthread_pool_cpu_mask);
 
 	for (;;) {

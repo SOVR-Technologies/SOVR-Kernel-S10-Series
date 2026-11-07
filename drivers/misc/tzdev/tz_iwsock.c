@@ -1256,6 +1256,7 @@ static int tz_iwsock_kthread(void *data)
 {
 	(void)data;
 
+	current->flags |= PF_NOFREEZE;
 	while (!kthread_should_stop()) {
 		wait_event_idle(tz_iwsock_wq,
 				!circ_buf_is_empty(&swd_sock_events) ||
