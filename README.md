@@ -57,7 +57,6 @@
 
 ### 🧠 Advanced Memory Subsystem (MGLRU)
 * **Multi-Gen LRU (MGLRU):** Enabled \CONFIG_LRU_GEN=y\ and \CONFIG_LRU_GEN_ENABLED=y\. Generational page tracking replaces legacy dual-list LRU algorithms, drastically lowering \kswapd\ CPU utilization and mitigating UI stutter under extreme memory pressure.
-* **Mali GPU 2MB Hugepages:** Enabled \CONFIG_MALI_2MB_ALLOC=y\ for high-throughput graphics memory allocation, slashing TLB misses during heavy 3D rendering and UI compositing.
 * **Zero Swap Read-Ahead Latency:** Set \page_cluster = 0\ in \mm/swap.c\, fine-tuning swap I/O specifically for compressed ZRAM ZSTD. Eliminates unnecessary read-ahead amplification on compressed in-memory swap.
 * **Multi-Queue Storage Architecture:** Enforced \CONFIG_SCSI_MQ_DEFAULT=y\ and \CONFIG_DM_MQ_DEFAULT=y\ with the \mq-deadline\ I/O scheduler.
 * **Balanced I/O Read-Ahead:** Restored 128 KB storage read-ahead across block devices.
@@ -146,7 +145,6 @@ export PATH=~/toolchains/neutron-latest/bin:
 * **Multi-Gen LRU (MGLRU):** Enabled generational page reclamation (\CONFIG_LRU_GEN=y\, \CONFIG_LRU_GEN_ENABLED=y\) for reduced swap overhead and smoother UI multitasking.
 * **Energy Determinism (TASK_IDLE):** Backported \wait_event_idle\ and converted TrustZone \	zdev\ kthreads to \TASK_IDLE\, dropping phantom loadavg by ~11 points.
 * **In-Kernel Wakelock Blocker:** Dynamic sysfs control to suppress abusive background wakelocks (\wlan_rx_wake\, \NETLINK\, etc.).
-* **Mali Hugepages:** Enabled \CONFIG_MALI_2MB_ALLOC=y\ for enhanced GPU TLB efficiency.
 * **Multi-Queue & Zero Swap Latency:** Defaulted SCSI/DM to multi-queue (\mq-deadline\) and set \page_cluster = 0\ for instantaneous ZRAM decompression.
 * **Security & Stealth Hardening:** Added \-ftrivial-auto-var-init=zero\ and \-fzero-call-used-regs=used-gpr\; stripped \CONFIG_KPROBES\ to hide from dynamic root checkers.
 * **Cyber-Dark WebUI:** Embedded HTML5/JS control panel in KernelSU Manager for LED controls, telemetry, and wakelock monitoring.

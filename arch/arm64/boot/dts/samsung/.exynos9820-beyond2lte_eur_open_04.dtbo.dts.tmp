@@ -1,5 +1,9 @@
 # 1 "arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_04.dts"
 # 1 "<built-in>" 1
+# 1 "<built-in>" 3
+# 10 "<built-in>" 3
+# 1 "<command line>" 1
+# 1 "<built-in>" 2
 # 1 "arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_04.dts" 2
 /dts-v1/;
 
