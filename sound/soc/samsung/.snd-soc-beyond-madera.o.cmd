@@ -1,1 +1,0 @@
-cmd_sound/soc/samsung/snd-soc-beyond-madera.o :=  rm -f sound/soc/samsung/snd-soc-beyond-madera.o; llvm-ar rcSTPD sound/soc/samsung/snd-soc-beyond-madera.o sound/soc/samsung/beyond_madera.o sound/soc/samsung/jack_madera_sysfs_cb.o 

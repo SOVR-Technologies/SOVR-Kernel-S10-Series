@@ -1,1 +1,0 @@
-cmd_drivers/motor/built-in.o :=   rm -f drivers/motor/built-in.o; llvm-ar rcSTPD drivers/motor/built-in.o drivers/motor/timed_output.o drivers/motor/max77705_haptic.o drivers/motor/sec_haptic.o drivers/motor/vib_notifier.o 

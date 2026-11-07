@@ -1,1 +1,0 @@
-cmd_drivers/vision/npu/interface/hardware/built-in.o :=   rm -f drivers/vision/npu/interface/hardware/built-in.o; llvm-ar rcSTPD drivers/vision/npu/interface/hardware/built-in.o drivers/vision/npu/interface/hardware/npu-interface.o drivers/vision/npu/interface/hardware/mailbox_ipc.o 

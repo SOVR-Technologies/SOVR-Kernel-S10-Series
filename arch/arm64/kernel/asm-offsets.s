@@ -7,7 +7,7 @@ main:                                   // @main
 // %bb.0:
 	//APP
 	
-.ascii "->TSK_ACTIVE_MM 1320 offsetof(struct task_struct, active_mm)"
+.ascii "->TSK_ACTIVE_MM 1192 offsetof(struct task_struct, active_mm)"
 	//NO_APP
 	//APP
 	
@@ -35,7 +35,7 @@ main:                                   // @main
 	//NO_APP
 	//APP
 	
-.ascii "->THREAD_CPU_CONTEXT 2704 offsetof(struct task_struct, thread.cpu_context)"
+.ascii "->THREAD_CPU_CONTEXT 2560 offsetof(struct task_struct, thread.cpu_context)"
 	//NO_APP
 	//APP
 	

@@ -1,1 +1,0 @@
-cmd_drivers/mcps/mcps.o :=  rm -f drivers/mcps/mcps.o; llvm-ar rcSTPD drivers/mcps/mcps.o drivers/mcps/mcps_main.o drivers/mcps/mcps_gro_main.o drivers/mcps/mcps_core.o drivers/mcps/mcps_params.o drivers/mcps/mcps_buffer.o drivers/mcps/mcps_debug.o 

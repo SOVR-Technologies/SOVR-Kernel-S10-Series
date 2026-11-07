@@ -1,1 +1,0 @@
-cmd_drivers/devfreq/built-in.o :=   rm -f drivers/devfreq/built-in.o; llvm-ar rcSTPD drivers/devfreq/built-in.o drivers/devfreq/devfreq.o drivers/devfreq/governor_simpleinteractive.o drivers/devfreq/exynos/built-in.o 

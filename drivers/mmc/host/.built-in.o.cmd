@@ -1,1 +1,0 @@
-cmd_drivers/mmc/host/built-in.o :=   rm -f drivers/mmc/host/built-in.o; llvm-ar rcSTPD drivers/mmc/host/built-in.o drivers/mmc/host/dw_mmc.o drivers/mmc/host/dw_mmc-pltfm.o drivers/mmc/host/dw_mmc-exynos.o 

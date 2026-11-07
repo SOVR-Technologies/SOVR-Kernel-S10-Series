@@ -1,1 +1,0 @@
-cmd_drivers/ccic/built-in.o :=   rm -f drivers/ccic/built-in.o; llvm-ar rcSTPD drivers/ccic/built-in.o drivers/ccic/ccic_notifier.o drivers/ccic/ccic_sysfs.o drivers/ccic/ccic_core.o drivers/ccic/ccic_misc.o drivers/ccic/max77705_cc.o drivers/ccic/max77705_pd.o drivers/ccic/sec_pd.o drivers/ccic/max77705_usbc.o drivers/ccic/max77705_alternate.o drivers/ccic/max77705_debug.o 

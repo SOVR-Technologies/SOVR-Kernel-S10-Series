@@ -1,1 +1,0 @@
-cmd_sound/soc/samsung/built-in.o :=   rm -f sound/soc/samsung/built-in.o; llvm-ar rcSTPD sound/soc/samsung/built-in.o sound/soc/samsung/snd-soc-s3c-dma.o sound/soc/samsung/snd-soc-dp_dma.o sound/soc/samsung/vts/built-in.o sound/soc/samsung/abox/built-in.o sound/soc/samsung/snd-soc-beyond-madera.o sound/soc/samsung/snd-soc-sec-audio.o 

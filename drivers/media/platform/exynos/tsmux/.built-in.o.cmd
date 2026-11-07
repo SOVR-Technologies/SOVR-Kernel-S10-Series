@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/tsmux/built-in.o :=   rm -f drivers/media/platform/exynos/tsmux/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/tsmux/built-in.o drivers/media/platform/exynos/tsmux/tsmux.o 

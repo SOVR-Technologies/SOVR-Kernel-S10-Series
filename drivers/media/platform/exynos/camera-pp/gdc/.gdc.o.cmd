@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/camera-pp/gdc/gdc.o :=  rm -f drivers/media/platform/exynos/camera-pp/gdc/gdc.o; llvm-ar rcSTPD drivers/media/platform/exynos/camera-pp/gdc/gdc.o drivers/media/platform/exynos/camera-pp/gdc/camerapp-gdc-core.o drivers/media/platform/exynos/camera-pp/gdc/camerapp-gdc-grid.o 

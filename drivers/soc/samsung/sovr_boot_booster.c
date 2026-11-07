@@ -42,7 +42,7 @@ extern int sysctl_vfs_cache_pressure;
 #define SOVR_BOOT_MIF_FREQ           1794000 /* LPDDR4x bus: 1.794 GHz */
 #define SOVR_BOOT_INT_FREQ            400000 /* Internal bus: 400 MHz  */
 #define SOVR_BOOT_READ_AHEAD_KB      2048
-#define SOVR_RESTORE_READ_AHEAD_KB   512
+#define SOVR_RESTORE_READ_AHEAD_KB   128
 
 static bool booster_active = false;
 static unsigned int booster_timeout_secs = SOVR_DEFAULT_TIMEOUT_SECS;

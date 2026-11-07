@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/scaler/scaler.o :=  rm -f drivers/media/platform/exynos/scaler/scaler.o; llvm-ar rcSTPD drivers/media/platform/exynos/scaler/scaler.o drivers/media/platform/exynos/scaler/scaler-core.o drivers/media/platform/exynos/scaler/scaler-regs.o drivers/media/platform/exynos/scaler/scaler-debug.o 

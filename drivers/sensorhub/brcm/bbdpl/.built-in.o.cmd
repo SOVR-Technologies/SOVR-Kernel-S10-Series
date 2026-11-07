@@ -1,1 +1,0 @@
-cmd_drivers/sensorhub/brcm/bbdpl/built-in.o :=   rm -f drivers/sensorhub/brcm/bbdpl/built-in.o; llvm-ar rcSTPD drivers/sensorhub/brcm/bbdpl/built-in.o drivers/sensorhub/brcm/bbdpl/bcm_gps_spi.o drivers/sensorhub/brcm/bbdpl/bcm_gps_regs.o drivers/sensorhub/brcm/bbdpl/bcm_gps_mem.o drivers/sensorhub/brcm/bbdpl/bbd_rpc_lh.o drivers/sensorhub/brcm/bbdpl/bbd.o 

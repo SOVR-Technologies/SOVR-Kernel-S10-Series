@@ -144,24 +144,24 @@ cpufreq.o: kernel/sched/cpufreq.c include/linux/kconfig.h \
   include/uapi/asm-generic/siginfo.h include/linux/mm_types_task.h \
   include/linux/task_io_accounting.h include/linux/sec_debug_types.h \
   include/linux/sched/autogroup.h include/linux/sched/sysctl.h \
-  include/linux/static_key.h include/linux/sched/topology.h \
-  include/linux/topology.h include/linux/mmzone.h include/linux/wait.h \
-  include/uapi/linux/wait.h include/linux/pageblock-flags.h \
-  include/linux/page-flags-layout.h include/generated/bounds.h \
-  arch/arm64/include/asm/sparsemem.h include/linux/memory_hotplug.h \
-  include/linux/notifier.h include/linux/rwsem.h \
-  arch/arm64/include/generated/asm/rwsem.h include/asm-generic/rwsem.h \
-  include/linux/srcu.h include/linux/rcu_segcblist.h \
-  include/linux/srcutree.h include/linux/rcu_node_tree.h \
-  include/linux/completion.h arch/arm64/include/asm/topology.h \
-  include/linux/arch_topology.h include/asm-generic/topology.h \
-  include/linux/sched/idle.h include/linux/sched/rt.h \
-  include/linux/sched/deadline.h include/linux/sched/clock.h \
-  include/linux/sched/wake_q.h include/linux/sched/signal.h \
-  include/linux/signal.h include/linux/sched/jobctl.h \
-  include/linux/sched/task.h include/linux/cred.h \
-  include/linux/capability.h include/uapi/linux/capability.h \
-  include/linux/key.h include/linux/sysctl.h include/uapi/linux/sysctl.h \
+  include/linux/sched/topology.h include/linux/topology.h \
+  include/linux/mmzone.h include/linux/wait.h include/uapi/linux/wait.h \
+  include/linux/pageblock-flags.h include/linux/page-flags-layout.h \
+  include/generated/bounds.h arch/arm64/include/asm/sparsemem.h \
+  include/linux/memory_hotplug.h include/linux/notifier.h \
+  include/linux/rwsem.h arch/arm64/include/generated/asm/rwsem.h \
+  include/asm-generic/rwsem.h include/linux/srcu.h \
+  include/linux/rcu_segcblist.h include/linux/srcutree.h \
+  include/linux/rcu_node_tree.h include/linux/completion.h \
+  arch/arm64/include/asm/topology.h include/linux/arch_topology.h \
+  include/asm-generic/topology.h include/linux/sched/idle.h \
+  include/linux/sched/rt.h include/linux/sched/deadline.h \
+  include/linux/sched/clock.h include/linux/sched/wake_q.h \
+  include/linux/sched/signal.h include/linux/signal.h \
+  include/linux/sched/jobctl.h include/linux/sched/task.h \
+  include/linux/cred.h include/linux/capability.h \
+  include/uapi/linux/capability.h include/linux/key.h \
+  include/linux/sysctl.h include/uapi/linux/sysctl.h \
   include/linux/assoc_array.h include/linux/selinux.h \
   include/linux/sched/user.h include/linux/sched/numa_balancing.h \
   include/linux/sched/mm.h include/linux/mm_types.h \
@@ -175,12 +175,12 @@ cpufreq.o: kernel/sched/cpufreq.c include/linux/kconfig.h \
   include/linux/sched/debug.h include/linux/sched/hotplug.h \
   include/linux/sched/task_stack.h include/uapi/linux/magic.h \
   include/linux/sched/cputime.h include/linux/sched/init.h \
-  include/linux/sched/smt.h include/linux/u64_stats_sync.h \
-  include/linux/kernel_stat.h include/linux/interrupt.h \
-  include/linux/irqreturn.h include/linux/irqnr.h \
-  include/uapi/linux/irqnr.h include/linux/hardirq.h \
-  include/linux/ftrace_irq.h include/linux/vtime.h \
-  include/linux/context_tracking_state.h \
+  include/linux/sched/smt.h include/linux/static_key.h \
+  include/linux/u64_stats_sync.h include/linux/kernel_stat.h \
+  include/linux/interrupt.h include/linux/irqreturn.h \
+  include/linux/irqnr.h include/uapi/linux/irqnr.h \
+  include/linux/hardirq.h include/linux/ftrace_irq.h \
+  include/linux/vtime.h include/linux/context_tracking_state.h \
   arch/arm64/include/asm/hardirq.h arch/arm64/include/asm/irq.h \
   include/asm-generic/irq.h arch/arm64/include/asm/kvm_arm.h \
   include/linux/irq_cpustat.h include/linux/kref.h \

@@ -252,14 +252,6 @@ slub.o: mm/slub.c include/linux/kconfig.h include/generated/autoconf.h \
   include/linux/dax.h include/linux/pagemap.h \
   include/linux/hugetlb_inline.h include/uapi/linux/mempolicy.h \
   include/linux/ctype.h include/linux/kallsyms.h include/linux/memory.h \
-  include/linux/prefetch.h include/linux/sec_debug.h \
-  include/linux/reboot.h include/uapi/linux/reboot.h \
-  arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/irq.h \
-  include/linux/irqhandler.h include/linux/io.h \
-  arch/arm64/include/generated/asm/irq_regs.h \
-  include/asm-generic/irq_regs.h include/linux/irqdesc.h \
-  arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/trace/events/kmem.h \
+  include/linux/prefetch.h include/trace/events/kmem.h \
   include/linux/tracepoint.h include/trace/events/mmflags.h \
   include/linux/compaction.h include/trace/define_trace.h mm/internal.h

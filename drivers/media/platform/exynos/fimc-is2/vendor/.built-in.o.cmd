@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/fimc-is2/vendor/built-in.o :=   rm -f drivers/media/platform/exynos/fimc-is2/vendor/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/fimc-is2/vendor/built-in.o drivers/media/platform/exynos/fimc-is2/vendor/mcd/built-in.o 

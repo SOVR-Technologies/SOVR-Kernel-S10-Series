@@ -1,6 +1,6 @@
 id=sovr_led
-name=SOVR LED Notifier
-version=v3.1
-versionCode=310
-author=ruuiii
-description=Soporte para LED de notificaciones trasero (HRM Sensor) en Galaxy S10+
+name=SOVR Hardware Control & LED
+version=v3.2
+versionCode=320
+author=ruuiii / SOVR Technologies
+description=Panel WebUI integrado en KernelSU: Control RGB del sensor trasero MAX86915 y gestor de Wakelocks.

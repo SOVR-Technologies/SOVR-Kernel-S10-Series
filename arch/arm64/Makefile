@@ -73,6 +73,9 @@ KBUILD_CFLAGS	+= $(call cc-option,-mstrict-align)
 KBUILD_CFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4
 KBUILD_CFLAGS	+= $(call cc-option,-fvectorize)
 KBUILD_CFLAGS	+= $(call cc-option,-fslp-vectorize)
+# SOVR Memory Hardening: Zero-init stack variables & wipe caller-saved GPRs on return
+KBUILD_CFLAGS	+= $(call cc-option,-ftrivial-auto-var-init=zero)
+KBUILD_CFLAGS	+= $(call cc-option,-fzero-call-used-regs=used-gpr)
 KBUILD_AFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16
 else
 KBUILD_CFLAGS	+= -mgeneral-regs-only

@@ -622,6 +622,9 @@ extern void sec_debug_auto_comment_log_once(int type);
 extern void register_set_auto_comm_buf(void (*func)(int type, const char *buf, size_t size));
 extern void register_set_auto_comm_lastfreq(void (*func)(int type,
 						int old_freq, int new_freq, u64 time, int en));
+#else
+struct sec_debug_auto_comment {
+};
 #endif
 
 #ifdef CONFIG_SEC_DEBUG_DTASK

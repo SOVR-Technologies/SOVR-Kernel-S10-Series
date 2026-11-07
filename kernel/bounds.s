@@ -23,11 +23,11 @@ main:                                   // @main
 	//NO_APP
 	//APP
 	
-.ascii "->LRU_GEN_WIDTH 0 0"
+.ascii "->LRU_GEN_WIDTH 3 order_base_2(MAX_NR_GENS + 1)"
 	//NO_APP
 	//APP
 	
-.ascii "->LRU_REFS_WIDTH 0 0"
+.ascii "->LRU_REFS_WIDTH 2 MAX_NR_TIERS - 2"
 	//NO_APP
 	mov	w0, #0                          // =0x0
 	ret

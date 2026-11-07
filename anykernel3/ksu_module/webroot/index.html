@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SOVR Control Panel</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --card-border: #30363d;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-green: #2ea043;
+            --accent-red: #da3633;
+            --accent-amber: #d29922;
+            --accent-purple: #bc8cff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); padding: 16px; min-height: 100vh; }
+        header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; }
+        .logo { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: var(--text-main); }
+        .subtitle { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+        
+        .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .card-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; color: var(--accent); display: flex; align-items: center; justify-content: space-between; }
+        
+        .preview-box { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px; }
+        .led-circle { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #30363d; background: #000; box-shadow: 0 0 10px rgba(0,0,0,0.8); transition: all 0.2s ease; }
+        .led-status { font-size: 13px; color: var(--text-muted); }
+        
+        .slider-group { margin-bottom: 14px; }
+        .slider-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+        .slider-red .slider-header { color: #ff7b72; }
+        .slider-green .slider-header { color: #7ee787; }
+        .slider-blue .slider-header { color: #79c0ff; }
+        
+        input[type="range"] { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 4px; background: #21262d; outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #f0f6fc; cursor: pointer; border: 2px solid #30363d; }
+        
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+        .btn { background: #21262d; border: 1px solid var(--card-border); color: var(--text-main); padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s ease; }
+        .btn:active { transform: scale(0.96); background: #30363d; }
+        .btn-red { border-color: rgba(218, 54, 51, 0.4); color: #ff7b72; }
+        .btn-green { border-color: rgba(46, 160, 67, 0.4); color: #7ee787; }
+        .btn-blue { border-color: rgba(88, 166, 255, 0.4); color: #79c0ff; }
+        .btn-amber { border-color: rgba(210, 153, 34, 0.4); color: #d29922; }
+        .btn-purple { border-color: rgba(188, 140, 255, 0.4); color: #bc8cff; }
+        .btn-off { border-color: #484f58; color: #8b949e; grid-column: span 3; }
+        
+        .wakelock-input { width: 100%; background: #0d1117; border: 1px solid var(--card-border); color: #f0f6fc; padding: 10px; border-radius: 8px; font-size: 12px; font-family: monospace; resize: vertical; margin-bottom: 10px; }
+        .info-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #21262d; }
+        .info-label { color: var(--text-muted); }
+        .info-value { font-family: monospace; color: var(--text-main); font-weight: 600; }
+        
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #238636; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SOVR // DASHBOARD</div>
+        <div class="subtitle">Galaxy S10 Series • Kernel v3.2</div>
+    </header>
+
+    <!-- MAX86915 HRM RGB LED Control -->
+    <div class="card">
+        <div class="card-title">
+            <span>Rear Optical RGB LED</span>
+            <span style="font-size: 11px; color: var(--text-muted)">MAX86915</span>
+        </div>
+
+        <div class="preview-box">
+            <div id="ledPreview" class="led-circle"></div>
+            <div class="led-status">
+                <div>RGB: <strong id="rgbVal">0, 0, 0</strong></div>
+                <div style="font-size: 11px; margin-top: 2px;">PWM Driver: <span style="color: #7ee787">Active</span></div>
+            </div>
+        </div>
+
+        <div class="slider-group slider-red">
+            <div class="slider-header">
+                <span>Rojo (Red)</span>
+                <span id="redVal">0</span>
+            </div>
+            <input type="range" id="redSlider" min="0" max="255" value="0">
+        </div>
+
+        <div class="slider-group slider-green">
+            <div class="slider-header">
+                <span>Verde (Green)</span>
+                <span id="greenVal">0</span>
+            </div>
+            <input type="range" id="greenSlider" min="0" max="255" value="0">
+        </div>
+
+        <div class="slider-group slider-blue">
+            <div class="slider-header">
+                <span>Azul (Blue)</span>
+                <span id="blueVal">0</span>
+            </div>
+            <input type="range" id="blueSlider" min="0" max="255" value="0">
+        </div>
+
+        <div class="btn-grid">
+            <div class="btn btn-red" onclick="setPreset(180, 0, 0)">🔴 Batería Baja</div>
+            <div class="btn btn-amber" onclick="setPreset(160, 60, 0)">🟠 Cargando</div>
+            <div class="btn btn-green" onclick="setPreset(0, 160, 0)">🟢 Cargado</div>
+            <div class="btn btn-blue" onclick="setPreset(0, 50, 180)">🔵 Mensaje</div>
+            <div class="btn btn-purple" onclick="setPreset(140, 0, 160)">🟣 Alerta</div>
+            <div class="btn" style="color: #f0f6fc" onclick="testPulse()">⚡ Test Flash</div>
+            <div class="btn btn-off" onclick="setPreset(0, 0, 0)">⏹️ Apagar Todo (LED Off)</div>
+        </div>
+    </div>
+
+    <!-- Wakelock Blocker -->
+    <div class="card">
+        <div class="card-title">
+            <span>Kernel Wakelock Blocker</span>
+            <span style="font-size: 11px; color: #7ee787">Axiom 03</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+            Wakelocks bloqueados en tiempo real (separados por coma o punto y coma):
+        </p>
+        <textarea id="wakelockList" class="wakelock-input" rows="3"></textarea>
+        <button class="btn" style="width: 100%; background: #238636; border-color: #2ea043; color: #fff;" onclick="saveWakelocks()">Guardar Cambios de Wakelock</button>
+    </div>
+
+    <!-- Kernel & Hardware Status -->
+    <div class="card">
+        <div class="card-title">
+            <span>Estado del Sistema</span>
+            <span style="font-size: 11px; color: var(--accent)">Hardware Ring 0</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Kernel</span>
+            <span class="info-value" id="kver">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Planificador UFS</span>
+            <span class="info-value" id="sched">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">ZRAM (Swap)</span>
+            <span class="info-value" id="zram">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Congestión TCP</span>
+            <span class="info-value" id="tcp">BBR + fq</span>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Ajustes aplicados</div>
+
+    <script>
+        async function runShell(cmd) {
+            if (window.ksu && typeof window.ksu.exec === 'function') {
+                try {
+                    const res = window.ksu.exec(cmd);
+                    if (res instanceof Promise) return await res;
+                    return res;
+                } catch (e) {
+                    return "";
+                }
+            }
+            return "";
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2000);
+        }
+
+        const red = document.getElementById('redSlider');
+        const green = document.getElementById('greenSlider');
+        const blue = document.getElementById('blueSlider');
+        const preview = document.getElementById('ledPreview');
+        const rgbVal = document.getElementById('rgbVal');
+
+        function updatePreview() {
+            const r = red.value;
+            const g = green.value;
+            const b = blue.value;
+            document.getElementById('redVal').textContent = r;
+            document.getElementById('greenVal').textContent = g;
+            document.getElementById('blueVal').textContent = b;
+            rgbVal.textContent = `${r}, ${g}, ${b}`;
+            
+            if (r == 0 && g == 0 && b == 0) {
+                preview.style.background = '#000';
+                preview.style.boxShadow = '0 0 10px rgba(0,0,0,0.8)';
+            } else {
+                preview.style.background = `rgb(${r}, ${g}, ${b})`;
+                preview.style.boxShadow = `0 0 20px rgb(${r}, ${g}, ${b})`;
+            }
+        }
+
+        async function applyLed(r, g, b) {
+            updatePreview();
+            await runShell(`echo ${r} > /sys/class/leds/hrm_red/brightness 2>/dev/null; echo ${g} > /sys/class/leds/hrm_green/brightness 2>/dev/null; echo ${b} > /sys/class/leds/hrm_blue/brightness 2>/dev/null`);
+        }
+
+        red.addEventListener('input', () => applyLed(red.value, green.value, blue.value));
+        green.addEventListener('input', () => applyLed(red.value, green.value, blue.value));
+        blue.addEventListener('input', () => applyLed(red.value, green.value, blue.value));
+
+        function setPreset(r, g, b) {
+            red.value = r;
+            green.value = g;
+            blue.value = b;
+            applyLed(r, g, b);
+            showToast(`Preset: RGB(${r}, ${g}, ${b})`);
+        }
+
+        async function testPulse() {
+            showToast("Ejecutando secuencia LED...");
+            const seq = [
+                [180, 0, 0], [0, 180, 0], [0, 0, 180],
+                [160, 60, 0], [140, 0, 160], [180, 180, 180], [0, 0, 0]
+            ];
+            for (const c of seq) {
+                setPreset(c[0], c[1], c[2]);
+                await new Promise(r => setTimeout(r, 220));
+            }
+            showToast("Secuencia completada");
+        }
+
+        async function loadWakelocks() {
+            const res = await runShell("cat /sys/module/wakeup/parameters/blocked_wakelocks 2>/dev/null");
+            if (res && res.trim()) {
+                document.getElementById('wakelockList').value = res.trim();
+            } else {
+                document.getElementById('wakelockList').value = "wlan_rx_wake,wlan_ctrl_wake,wlan_wake,NETLINK,sensorhub_wake_lock";
+            }
+        }
+
+        async function saveWakelocks() {
+            const val = document.getElementById('wakelockList').value.trim();
+            await runShell(`echo "${val}" > /sys/module/wakeup/parameters/blocked_wakelocks 2>/dev/null`);
+            showToast("Wakelocks actualizados");
+        }
+
+        async function loadSystemInfo() {
+            const kver = await runShell("uname -r");
+            if (kver) document.getElementById('kver').textContent = kver.trim();
+
+            const sched = await runShell("cat /sys/block/sda/queue/scheduler 2>/dev/null");
+            if (sched) {
+                const m = sched.match(/\[(.*?)\]/);
+                document.getElementById('sched').textContent = m ? m[1] : sched.trim();
+            }
+
+            const zram = await runShell("cat /sys/block/zram0/disksize 2>/dev/null");
+            if (zram) {
+                const mb = parseInt(zram.trim()) / (1024 * 1024);
+                document.getElementById('zram').textContent = `${mb} MB [zstd]`;
+            }
+        }
+
+        window.onload = () => {
+            updatePreview();
+            loadWakelocks();
+            loadSystemInfo();
+        };
+    </script>
+</body>
+</html>

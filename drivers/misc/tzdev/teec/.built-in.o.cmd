@@ -1,1 +1,0 @@
-cmd_drivers/misc/tzdev/teec/built-in.o :=   rm -f drivers/misc/tzdev/teec/built-in.o; llvm-ar rcSTPD drivers/misc/tzdev/teec/built-in.o drivers/misc/tzdev/teec/context.o drivers/misc/tzdev/teec/misc.o drivers/misc/tzdev/teec/session.o drivers/misc/tzdev/teec/shared_memory.o 

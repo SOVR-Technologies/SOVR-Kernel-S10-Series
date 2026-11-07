@@ -242,17 +242,17 @@ inode.o: fs/fuse/inode.c include/linux/kconfig.h \
   include/uapi/asm-generic/poll.h include/linux/xattr.h \
   include/uapi/linux/xattr.h include/uapi/linux/libc-compat.h \
   include/linux/pid_namespace.h include/linux/freezer.h \
-  include/linux/fslog.h include/linux/file.h include/linux/module.h \
-  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
-  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
-  include/asm-generic/user.h include/uapi/linux/elf.h \
-  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
-  include/linux/rbtree_latch.h include/linux/cfi.h \
-  arch/arm64/include/asm/module.h include/asm-generic/module.h \
-  include/linux/parser.h include/linux/statfs.h \
-  arch/arm64/include/uapi/asm/statfs.h include/asm-generic/statfs.h \
-  include/uapi/asm-generic/statfs.h include/linux/random.h \
-  include/linux/once.h include/uapi/linux/random.h include/linux/irqnr.h \
+  include/linux/file.h include/linux/module.h include/linux/kmod.h \
+  include/linux/umh.h include/linux/elf.h arch/arm64/include/asm/elf.h \
+  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
+  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
+  include/linux/moduleparam.h include/linux/rbtree_latch.h \
+  include/linux/cfi.h arch/arm64/include/asm/module.h \
+  include/asm-generic/module.h include/linux/parser.h \
+  include/linux/statfs.h arch/arm64/include/uapi/asm/statfs.h \
+  include/asm-generic/statfs.h include/uapi/asm-generic/statfs.h \
+  include/linux/random.h include/linux/once.h \
+  include/uapi/linux/random.h include/linux/irqnr.h \
   include/uapi/linux/irqnr.h include/linux/prandom.h \
   include/linux/siphash.h include/linux/exportfs.h \
   include/linux/posix_acl.h include/uapi/linux/posix_acl.h

@@ -1,1 +1,0 @@
-cmd_drivers/media/radio/rtc6213n/built-in.o :=   rm -f drivers/media/radio/rtc6213n/built-in.o; llvm-ar rcSTPD drivers/media/radio/rtc6213n/built-in.o drivers/media/radio/rtc6213n/radio-i2c-rtc6213n.o 

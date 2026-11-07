@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/jsqz/built-in.o :=   rm -f drivers/media/platform/exynos/jsqz/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/jsqz/built-in.o drivers/media/platform/exynos/jsqz/jsqz-core.o drivers/media/platform/exynos/jsqz/jsqz-helper.o 

@@ -220,5 +220,4 @@ misc.o: fs/sdfat/misc.c include/linux/kconfig.h \
   include/asm-generic/kmap_types.h include/linux/hugetlb_inline.h \
   fs/sdfat/sdfat.h include/linux/nls.h include/linux/ratelimit.h \
   include/generated/uapi/linux/version.h fs/sdfat/api.h \
-  fs/sdfat/config.h fs/sdfat/sdfat_fs.h fs/sdfat/version.h \
-  include/linux/fslog.h
+  fs/sdfat/config.h fs/sdfat/sdfat_fs.h fs/sdfat/version.h

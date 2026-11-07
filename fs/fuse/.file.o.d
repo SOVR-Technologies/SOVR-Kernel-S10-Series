@@ -242,8 +242,8 @@ file.o: fs/fuse/file.c include/linux/kconfig.h \
   include/uapi/asm-generic/poll.h include/linux/xattr.h \
   include/uapi/linux/xattr.h include/uapi/linux/libc-compat.h \
   include/linux/pid_namespace.h include/linux/freezer.h \
-  include/linux/fslog.h include/linux/module.h include/linux/kmod.h \
-  include/linux/umh.h include/linux/elf.h arch/arm64/include/asm/elf.h \
+  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
+  include/linux/elf.h arch/arm64/include/asm/elf.h \
   arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
   include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
   include/linux/moduleparam.h include/linux/rbtree_latch.h \

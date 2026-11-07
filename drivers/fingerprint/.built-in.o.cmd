@@ -1,1 +1,0 @@
-cmd_drivers/fingerprint/built-in.o :=   rm -f drivers/fingerprint/built-in.o; llvm-ar rcSTPD drivers/fingerprint/built-in.o drivers/fingerprint/fingerprint_sysfs.o drivers/fingerprint/qbt2000_common.o drivers/fingerprint/qbt2000_platform.o drivers/fingerprint/qbt2000_spidev.o 

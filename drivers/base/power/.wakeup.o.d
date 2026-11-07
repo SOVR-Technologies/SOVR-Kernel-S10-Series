@@ -275,4 +275,5 @@ wakeup.o: drivers/base/power/wakeup.c include/linux/kconfig.h \
   include/linux/cpuhotplug.h include/linux/irq_work.h \
   arch/arm64/include/asm/irq_work.h include/linux/jump_label_ratelimit.h \
   include/linux/perf_regs.h arch/arm64/include/uapi/asm/perf_regs.h \
-  include/trace/define_trace.h drivers/base/power/power.h
+  include/trace/define_trace.h include/linux/moduleparam.h \
+  drivers/base/power/power.h

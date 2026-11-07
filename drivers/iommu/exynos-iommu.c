@@ -32,6 +32,8 @@
 
 #include <dt-bindings/sysmmu/sysmmu.h>
 
+#include <linux/sec_debug.h>
+
 #include "exynos-iommu.h"
 #include "exynos-iommu-reg.h"
 

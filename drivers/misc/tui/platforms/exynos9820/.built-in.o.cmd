@@ -1,1 +1,0 @@
-cmd_drivers/misc/tui/platforms/exynos9820/built-in.o :=   rm -f drivers/misc/tui/platforms/exynos9820/built-in.o; llvm-ar rcSTPD drivers/misc/tui/platforms/exynos9820/built-in.o drivers/misc/tui/platforms/exynos9820/stui_hal_display.o drivers/misc/tui/platforms/exynos9820/stui_hal_touch.o 

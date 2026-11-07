@@ -1,1 +1,0 @@
-cmd_drivers/watchdog/built-in.o :=   rm -f drivers/watchdog/built-in.o; llvm-ar rcSTPD drivers/watchdog/built-in.o drivers/watchdog/watchdog.o drivers/watchdog/s3c2410_wdt.o drivers/watchdog/softdog.o 

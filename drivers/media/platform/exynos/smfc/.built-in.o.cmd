@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/smfc/built-in.o :=   rm -f drivers/media/platform/exynos/smfc/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/smfc/built-in.o drivers/media/platform/exynos/smfc/smfc.o drivers/media/platform/exynos/smfc/smfc-v4l2-ioctls.o drivers/media/platform/exynos/smfc/smfc-regs.o drivers/media/platform/exynos/smfc/smfc-stream-parser.o 

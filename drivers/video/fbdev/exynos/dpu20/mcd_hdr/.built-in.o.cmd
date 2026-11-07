@@ -1,1 +1,0 @@
-cmd_drivers/video/fbdev/exynos/dpu20/mcd_hdr/built-in.o :=   rm -f drivers/video/fbdev/exynos/dpu20/mcd_hdr/built-in.o; llvm-ar rcSTPD drivers/video/fbdev/exynos/dpu20/mcd_hdr/built-in.o drivers/video/fbdev/exynos/dpu20/mcd_hdr/hdr_reg.o drivers/video/fbdev/exynos/dpu20/mcd_hdr/hdr_drv.o drivers/video/fbdev/exynos/dpu20/mcd_hdr/mcd_cm.o 

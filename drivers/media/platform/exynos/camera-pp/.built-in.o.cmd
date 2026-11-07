@@ -1,1 +1,0 @@
-cmd_drivers/media/platform/exynos/camera-pp/built-in.o :=   rm -f drivers/media/platform/exynos/camera-pp/built-in.o; llvm-ar rcSTPD drivers/media/platform/exynos/camera-pp/built-in.o drivers/media/platform/exynos/camera-pp/camerapp.o drivers/media/platform/exynos/camera-pp/gdc/built-in.o 

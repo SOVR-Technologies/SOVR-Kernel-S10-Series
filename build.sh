@@ -7,6 +7,7 @@ set -eo pipefail
 
 START_TIME=$(date +%s)
 KERNEL_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${KERNEL_ROOT}"
 TOOLCHAIN="/home/rui/toolchains/neutron-latest"
 OUT_DIR="${KERNEL_ROOT}/out"
 WINDOWS_OUT="/mnt/d/Kernels/SOVR S10/out"
@@ -72,8 +73,8 @@ case "$ACTION" in
         if [ ! -f "${KERNEL_ROOT}/.config" ]; then
             echo "[*] Generando configuración inicial: ${DEFCONFIG}..."
             make ARCH=arm64 PLATFORM_VERSION=12 ANDROID_MAJOR_VERSION=s "${DEFCONFIG}"
-            make ARCH=arm64 PLATFORM_VERSION=12 ANDROID_MAJOR_VERSION=s olddefconfig
         fi
+        make ARCH=arm64 PLATFORM_VERSION=12 ANDROID_MAJOR_VERSION=s olddefconfig
 
         mkdir -p "${OUT_DIR}"
         mkdir -p "${WINDOWS_OUT}" 2>/dev/null || true

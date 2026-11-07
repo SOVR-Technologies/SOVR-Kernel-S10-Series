@@ -10,7 +10,7 @@
 #define MAX_NR_ZONES 2 /* __MAX_NR_ZONES */
 #define NR_CPUS_BITS 3 /* ilog2(CONFIG_NR_CPUS) */
 #define SPINLOCK_SIZE 4 /* sizeof(spinlock_t) */
-#define LRU_GEN_WIDTH 0 /* 0 */
-#define LRU_REFS_WIDTH 0 /* 0 */
+#define LRU_GEN_WIDTH 3 /* order_base_2(MAX_NR_GENS + 1) */
+#define LRU_REFS_WIDTH 2 /* MAX_NR_TIERS - 2 */
 
 #endif

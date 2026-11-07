@@ -20,3 +20,8 @@ for torch in /sys/class/leds/*torch* /sys/class/leds/*sec1*; do
         chmod 0666 "$torch/brightness" 2>/dev/null
     fi
 done
+
+# SOVR Wakelock Blocker sysfs interface permissions
+if [ -f "/sys/module/wakeup/parameters/blocked_wakelocks" ]; then
+    chmod 0666 "/sys/module/wakeup/parameters/blocked_wakelocks" 2>/dev/null
+fi

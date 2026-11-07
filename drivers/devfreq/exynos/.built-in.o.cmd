@@ -1,1 +1,0 @@
-cmd_drivers/devfreq/exynos/built-in.o :=   rm -f drivers/devfreq/exynos/built-in.o; llvm-ar rcSTPD drivers/devfreq/exynos/built-in.o drivers/devfreq/exynos/exynos-devfreq.o drivers/devfreq/exynos/exynos-ppc.o 

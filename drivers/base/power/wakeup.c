@@ -23,8 +23,48 @@
 #include <linux/wakeup_reason.h>
 #endif
 #include <trace/events/power.h>
+#include <linux/moduleparam.h>
 
 #include "power.h"
+
+/* SOVR Wakelock Blocker */
+static char blocked_wakelocks[1024] = "wlan_rx_wake,wlan_ctrl_wake,wlan_wake,NETLINK,sensorhub_wake_lock";
+module_param_string(blocked_wakelocks, blocked_wakelocks, sizeof(blocked_wakelocks), 0644);
+MODULE_PARM_DESC(blocked_wakelocks, "Comma-separated list of wakelocks to block");
+
+static bool sovr_is_wakelock_blocked(const char *name)
+{
+	const char *p;
+	size_t len;
+
+	if (!name || !blocked_wakelocks[0])
+		return false;
+
+	len = strlen(name);
+	p = blocked_wakelocks;
+
+	while (*p) {
+		const char *sep;
+		size_t tok_len;
+
+		while (*p == ',' || *p == ';' || *p == ' ' || *p == '\n')
+			p++;
+		if (!*p)
+			break;
+
+		sep = p;
+		while (*sep && *sep != ',' && *sep != ';' && *sep != ' ' && *sep != '\n')
+			sep++;
+
+		tok_len = sep - p;
+		if (tok_len == len && !strncmp(p, name, len))
+			return true;
+
+		p = sep;
+	}
+
+	return false;
+}
 
 /*
  * If set, the suspend/hibernate code will abort transitions to a sleep state
@@ -544,6 +584,9 @@ static void wakeup_source_activate(struct wakeup_source *ws)
 
 	if (WARN_ONCE(wakeup_source_not_registered(ws),
 			"unregistered wakeup source\n"))
+		return;
+
+	if (sovr_is_wakelock_blocked(ws->name))
 		return;
 
 	ws->active = true;

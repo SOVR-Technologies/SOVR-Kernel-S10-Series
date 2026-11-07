@@ -1,11 +1,11 @@
 # AnyKernel3 Ramdisk Mod Script
-# SOVR Kernel for Samsung Galaxy S10+ (beyond2lte / exynos9820)
+# SOVR Kernel for Samsung Galaxy S10 Series (beyond0lte/1lte/2lte / exynos9820)
 
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=SOVR Kernel v3.1 (OneUI 6 / Android 14) - Galaxy S10+
-do.devicecheck=0
+kernel.string=SOVR Kernel v3.2 (OneUI 6 / Android 14) - Galaxy S10 Series
+do.devicecheck=1
 do.modules=0
 do.systemless=1
 do.cleanup=1
@@ -16,10 +16,9 @@ device.name3=beyond1lte
 device.name4=beyond1
 device.name5=beyond0lte
 device.name6=beyond0
-device.name7=beyondx
-device.name8=SM-G975F
-device.name9=SM-G973F
-device.name10=SM-G970F
+device.name7=SM-G975F
+device.name8=SM-G973F
+device.name9=SM-G970F
 supported.versions=
 supported.patchlevels=
 '; } # end properties
@@ -49,11 +48,11 @@ ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;
 
 if [ -d "/data/adb/modules" ]; then
-    ui_print "  • Instalando módulo SOVR LED Notifier en KernelSU...";
+    ui_print "  • Instalando módulo SOVR LED Notifier v2 en KernelSU...";
     mkdir -p /data/adb/modules/sovr_led;
     cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
     chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
 fi;
 
-ui_print "  • ¡Instalación completada con éxito!";
+ui_print "  • ¡Instalación de SOVR Kernel v3.2 completada!";
 ## end boot install

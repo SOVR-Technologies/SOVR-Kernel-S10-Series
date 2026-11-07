@@ -1,1 +1,0 @@
-cmd_drivers/video/fbdev/exynos/dpu20/panels/built-in.o :=   rm -f drivers/video/fbdev/exynos/dpu20/panels/built-in.o; llvm-ar rcSTPD drivers/video/fbdev/exynos/dpu20/panels/built-in.o drivers/video/fbdev/exynos/dpu20/panels/common_mipi_lcd.o 

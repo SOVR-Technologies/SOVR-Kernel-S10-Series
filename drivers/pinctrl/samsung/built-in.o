@@ -1,9 +1,0 @@
-!<thin>
-//                                              62        `
-pinctrl-samsung.o/
-pinctrl-exynos.o/
-pinctrl-exynos-arm64.o/
-
-/0              0           0     0     644     27280     `
-/19             0           0     0     644     15712     `
-/37             0           0     0     644     27816     `
