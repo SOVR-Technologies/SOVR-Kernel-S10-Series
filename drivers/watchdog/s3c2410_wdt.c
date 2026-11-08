@@ -840,6 +840,22 @@ int s3c2410wdt_keepalive_emergency(bool reset, int index)
 	writel(wdt->count, wdt->reg_base + S3C2410_WTCNT);
 	return 0;
 }
+EXPORT_SYMBOL(s3c2410wdt_keepalive_emergency);
+
+void s3c2410wdt_suspend_keepalive(void)
+{
+	int i;
+
+	for (i = 0; i < MAX_WATCHDOG_CLUSTER_CNT; i++) {
+		struct s3c2410_wdt *wdt = s3c_wdt[i];
+
+		if (!wdt || !wdt->reg_base)
+			continue;
+
+		writel(wdt->count, wdt->reg_base + S3C2410_WTCNT);
+	}
+}
+EXPORT_SYMBOL(s3c2410wdt_suspend_keepalive);
 
 static int s3c2410wdt_get_multistage_index(void)
 {
@@ -1096,14 +1112,24 @@ static int s3c2410wdt_dev_suspend(struct device *dev)
 	if (!wdt)
 		return 0;
 
-	/* little cluster wdt should excute syscore suspend */
+	/* Pet watchdog so cluster has fresh headroom during device suspend */
+	s3c2410wdt_keepalive(&wdt->wdt_device);
+
+	/* little cluster wdt should execute syscore suspend */
 	if (wdt->cluster == LITTLE_CLUSTER)
 		return 0;
 
-	s3c2410wdt_keepalive(&wdt->wdt_device);
 	/* Save watchdog state, and turn it off. */
 	wdt->wtcon_save = readl(wdt->reg_base + S3C2410_WTCON);
 	wdt->wtdat_save = readl(wdt->reg_base + S3C2410_WTDAT);
+
+	if ((!wdt->use_multistage_wdt) && (wdt->drv_data->pmu_reset_func)) {
+		int ret = wdt->drv_data->pmu_reset_func(wdt, true);
+		if (ret < 0)
+			dev_info(wdt->dev, "wdt reset mask fail\n");
+	}
+
+	s3c2410wdt_stop(&wdt->wdt_device);
 
 	return 0;
 }
@@ -1168,6 +1194,14 @@ static int s3c2410wdt_syscore_suspend(void)
 	/* Save watchdog state, and turn it off. */
 	wdt->wtcon_save = readl(wdt->reg_base + S3C2410_WTCON);
 	wdt->wtdat_save = readl(wdt->reg_base + S3C2410_WTDAT);
+
+	if ((!wdt->use_multistage_wdt) && (wdt->drv_data->pmu_reset_func)) {
+		int ret = wdt->drv_data->pmu_reset_func(wdt, true);
+		if (ret < 0)
+			dev_info(wdt->dev, "pmu reset mask fail in syscore suspend\n");
+	}
+
+	s3c2410wdt_stop(&wdt->wdt_device);
 
 	return 0;
 }

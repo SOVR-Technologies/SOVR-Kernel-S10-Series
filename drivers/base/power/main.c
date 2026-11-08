@@ -1739,12 +1739,15 @@ int dpm_suspend(pm_message_t state)
 		if (!list_empty(&dev->power.entry))
 			list_move(&dev->power.entry, &dpm_suspended_list);
 		put_device(dev);
+		s3c2410wdt_suspend_keepalive();
 		if (async_error)
 			break;
 	}
 	sec_debug_set_suspend_device(NULL, NULL);
 	mutex_unlock(&dpm_list_mtx);
+	s3c2410wdt_suspend_keepalive();
 	async_synchronize_full();
+	s3c2410wdt_suspend_keepalive();
 	if (!error)
 		error = async_error;
 	if (error) {

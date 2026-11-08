@@ -18,6 +18,7 @@
 #include <linux/irq.h>
 #include <linux/sec_ext.h>
 #include <linux/sec_debug_types.h>
+#include <soc/samsung/exynos-debug.h>
 
 #define SEC_DEBUG_MAGIC_PA memblock_start_of_DRAM()
 #define SEC_DEBUG_MAGIC_VA phys_to_virt(SEC_DEBUG_MAGIC_PA)
