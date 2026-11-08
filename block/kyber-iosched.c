@@ -421,8 +421,12 @@ static void rq_clear_domain_token(struct kyber_queue_data *kqd,
 	nr = rq_get_domain_token(rq);
 	if (nr != -1) {
 		sched_domain = rq_sched_domain(rq);
-		sbitmap_queue_clear(&kqd->domain_tokens[sched_domain], nr,
-				    rq->mq_ctx->cpu);
+		if (sched_domain < KYBER_NUM_DOMAINS &&
+		    nr >= 0 && nr < kqd->domain_tokens[sched_domain].sb.depth) {
+			sbitmap_queue_clear(&kqd->domain_tokens[sched_domain], nr,
+					    rq->mq_ctx->cpu);
+		}
+		rq_set_domain_token(rq, -1);
 	}
 }
 
