@@ -225,4 +225,5 @@ mutex.o: kernel/locking/mutex.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
   include/linux/idr.h include/linux/kobject_ns.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h kernel/locking/mutex.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  kernel/locking/mutex.h

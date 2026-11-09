@@ -1,8 +1,8 @@
-exynos-acme.o: drivers/cpufreq/exynos-acme.c include/linux/kconfig.h \
-  include/generated/autoconf.h include/linux/compiler_types.h \
-  include/linux/compiler-gcc.h include/linux/compiler-clang.h \
-  include/linux/init.h include/linux/compiler.h \
-  include/uapi/linux/types.h \
+drivers/cpufreq/.tmp_exynos-acme.o: drivers/cpufreq/exynos-acme.c \
+  include/linux/kconfig.h include/generated/autoconf.h \
+  include/linux/compiler_types.h include/linux/compiler-gcc.h \
+  include/linux/compiler-clang.h include/linux/init.h \
+  include/linux/compiler.h include/uapi/linux/types.h \
   arch/arm64/include/generated/uapi/asm/types.h \
   include/uapi/asm-generic/types.h include/asm-generic/int-ll64.h \
   include/uapi/asm-generic/int-ll64.h \

@@ -240,12 +240,12 @@ workqueue.o: kernel/workqueue.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h kernel/workqueue_internal.h \
-  include/trace/events/workqueue.h include/linux/tracepoint.h \
-  include/trace/define_trace.h include/trace/trace_events.h \
-  include/linux/trace_events.h include/linux/ring_buffer.h \
-  include/linux/poll.h include/uapi/linux/poll.h \
-  arch/arm64/include/generated/uapi/asm/poll.h \
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  kernel/workqueue_internal.h include/trace/events/workqueue.h \
+  include/linux/tracepoint.h include/trace/define_trace.h \
+  include/trace/trace_events.h include/linux/trace_events.h \
+  include/linux/ring_buffer.h include/linux/poll.h \
+  include/uapi/linux/poll.h arch/arm64/include/generated/uapi/asm/poll.h \
   include/uapi/asm-generic/poll.h include/linux/trace_seq.h \
   include/linux/seq_buf.h include/linux/perf_event.h \
   include/uapi/linux/perf_event.h arch/arm64/include/asm/perf_event.h \

@@ -262,11 +262,12 @@ ssp_dev.o: drivers/sensorhub/brcm/ssp_dev.c include/linux/kconfig.h \
   include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
-  include/linux/sec_batt.h include/linux/ssp_motorcallback.h \
-  include/linux/vib_notifier.h include/linux/fb.h include/linux/kgdb.h \
-  arch/arm64/include/asm/kgdb.h include/linux/ptrace.h \
-  include/linux/sched/signal.h include/linux/signal.h \
-  include/linux/sched/jobctl.h include/linux/sched/task.h \
-  include/linux/pid_namespace.h include/linux/nsproxy.h \
-  include/linux/ns_common.h include/uapi/linux/ptrace.h \
-  include/uapi/linux/fb.h include/linux/backlight.h
+  include/soc/samsung/exynos-debug.h include/linux/sec_batt.h \
+  include/linux/ssp_motorcallback.h include/linux/vib_notifier.h \
+  include/linux/fb.h include/linux/kgdb.h arch/arm64/include/asm/kgdb.h \
+  include/linux/ptrace.h include/linux/sched/signal.h \
+  include/linux/signal.h include/linux/sched/jobctl.h \
+  include/linux/sched/task.h include/linux/pid_namespace.h \
+  include/linux/nsproxy.h include/linux/ns_common.h \
+  include/uapi/linux/ptrace.h include/uapi/linux/fb.h \
+  include/linux/backlight.h

@@ -248,16 +248,17 @@ scsi_logging.o: drivers/scsi/scsi_logging.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/sti/abc_common.h \
-  include/linux/module.h include/linux/kmod.h include/linux/umh.h \
-  include/linux/elf.h arch/arm64/include/asm/elf.h \
-  arch/arm64/include/generated/asm/user.h include/asm-generic/user.h \
-  include/uapi/linux/elf.h include/uapi/linux/elf-em.h \
-  include/linux/moduleparam.h include/linux/rbtree_latch.h \
-  include/linux/cfi.h arch/arm64/include/asm/module.h \
-  include/asm-generic/module.h include/linux/sec_class.h \
-  include/linux/platform_device.h include/linux/mod_devicetable.h \
-  include/linux/of.h include/linux/property.h include/linux/fwnode.h \
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  include/linux/sti/abc_common.h include/linux/module.h \
+  include/linux/kmod.h include/linux/umh.h include/linux/elf.h \
+  arch/arm64/include/asm/elf.h arch/arm64/include/generated/asm/user.h \
+  include/asm-generic/user.h include/uapi/linux/elf.h \
+  include/uapi/linux/elf-em.h include/linux/moduleparam.h \
+  include/linux/rbtree_latch.h include/linux/cfi.h \
+  arch/arm64/include/asm/module.h include/asm-generic/module.h \
+  include/linux/sec_class.h include/linux/platform_device.h \
+  include/linux/mod_devicetable.h include/linux/of.h \
+  include/linux/property.h include/linux/fwnode.h \
   include/linux/of_device.h include/linux/cpu.h include/linux/node.h \
   include/linux/cpuhotplug.h include/linux/of_platform.h \
   include/linux/kthread.h include/linux/delay.h \

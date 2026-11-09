@@ -254,4 +254,5 @@ exynos-pcie-iommu.o: drivers/iommu/exynos-pcie-iommu.c \
   include/linux/sec_debug.h include/linux/reboot.h \
   include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
-  include/asm-generic/emergency-restart.h include/linux/sec_ext.h
+  include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
+  include/soc/samsung/exynos-debug.h

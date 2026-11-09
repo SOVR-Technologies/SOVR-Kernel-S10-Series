@@ -264,6 +264,7 @@ sec_battery.o: drivers/battery_v2/sec_battery.c include/linux/kconfig.h \
   include/linux/reboot.h include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
+  include/soc/samsung/exynos-debug.h \
   drivers/battery_v2/include/sec_battery_misc.h \
   drivers/battery_v2/include/sec_battery_sysfs.h \
   drivers/battery_v2/include/sec_battery_dt.h \

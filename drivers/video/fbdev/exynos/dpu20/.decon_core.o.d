@@ -280,15 +280,15 @@ decon_core.o: drivers/video/fbdev/exynos/dpu20/decon_core.c \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h drivers/misc/tui/stui_inf.h \
-  drivers/video/fbdev/exynos/dpu20/decon.h include/linux/pm_qos.h \
-  include/media/v4l2-device.h include/media/media-device.h \
-  include/media/media-devnode.h include/media/videobuf2-core.h \
-  include/soc/samsung/bts.h include/soc/samsung/exynos-pd.h \
-  include/linux/of_platform.h include/linux/of_device.h \
-  include/linux/cpu.h include/linux/node.h include/linux/cpuhotplug.h \
-  include/linux/pm_domain.h include/linux/mfd/samsung/core.h \
-  include/soc/samsung/exynos-bcm_dbg.h \
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  drivers/misc/tui/stui_inf.h drivers/video/fbdev/exynos/dpu20/decon.h \
+  include/linux/pm_qos.h include/media/v4l2-device.h \
+  include/media/media-device.h include/media/media-devnode.h \
+  include/media/videobuf2-core.h include/soc/samsung/bts.h \
+  include/soc/samsung/exynos-pd.h include/linux/of_platform.h \
+  include/linux/of_device.h include/linux/cpu.h include/linux/node.h \
+  include/linux/cpuhotplug.h include/linux/pm_domain.h \
+  include/linux/mfd/samsung/core.h include/soc/samsung/exynos-bcm_dbg.h \
   include/dt-bindings/soc/samsung/exynos-bcm_dbg.h \
   include/soc/samsung/exynos-cpupm.h \
   include/dt-bindings/power/exynos-power.h \

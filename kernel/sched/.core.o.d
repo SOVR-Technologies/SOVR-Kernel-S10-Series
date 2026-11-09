@@ -337,23 +337,24 @@ core.o: kernel/sched/core.c include/linux/kconfig.h \
   include/linux/io.h arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h kernel/sched/sched.h \
-  include/linux/sched/sysctl.h include/linux/sched/deadline.h \
-  include/linux/sched/wake_q.h include/linux/sched/numa_balancing.h \
-  include/linux/sched/mm.h include/linux/sched/cpufreq.h \
-  include/linux/sched/stat.h include/linux/sched/nohz.h \
-  include/linux/sched/debug.h include/linux/sched/cputime.h \
-  include/linux/sched/init.h include/linux/sched/smt.h \
-  include/linux/kernel_stat.h include/linux/interrupt.h \
-  include/linux/binfmts.h arch/arm64/include/asm/exec.h \
-  include/uapi/linux/binfmts.h include/linux/stop_machine.h \
-  include/linux/tick.h include/linux/clockchips.h \
-  include/linux/clocksource.h include/linux/of.h \
-  include/linux/mod_devicetable.h include/linux/property.h \
-  include/linux/fwnode.h arch/arm64/include/asm/clocksource.h \
-  kernel/sched/cpupri.h kernel/sched/cpudeadline.h \
-  kernel/sched/cpuacct.h kernel/sched/stats.h kernel/sched/autogroup.h \
-  kernel/sched/features.h kernel/sched/../workqueue_internal.h \
-  include/linux/kthread.h kernel/sched/../smpboot.h \
-  include/trace/events/sched.h include/trace/define_trace.h \
-  include/trace/trace_events.h include/trace/perf.h kernel/sched/walt.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  kernel/sched/sched.h include/linux/sched/sysctl.h \
+  include/linux/sched/deadline.h include/linux/sched/wake_q.h \
+  include/linux/sched/numa_balancing.h include/linux/sched/mm.h \
+  include/linux/sched/cpufreq.h include/linux/sched/stat.h \
+  include/linux/sched/nohz.h include/linux/sched/debug.h \
+  include/linux/sched/cputime.h include/linux/sched/init.h \
+  include/linux/sched/smt.h include/linux/kernel_stat.h \
+  include/linux/interrupt.h include/linux/binfmts.h \
+  arch/arm64/include/asm/exec.h include/uapi/linux/binfmts.h \
+  include/linux/stop_machine.h include/linux/tick.h \
+  include/linux/clockchips.h include/linux/clocksource.h \
+  include/linux/of.h include/linux/mod_devicetable.h \
+  include/linux/property.h include/linux/fwnode.h \
+  arch/arm64/include/asm/clocksource.h kernel/sched/cpupri.h \
+  kernel/sched/cpudeadline.h kernel/sched/cpuacct.h kernel/sched/stats.h \
+  kernel/sched/autogroup.h kernel/sched/features.h \
+  kernel/sched/../workqueue_internal.h include/linux/kthread.h \
+  kernel/sched/../smpboot.h include/trace/events/sched.h \
+  include/trace/define_trace.h include/trace/trace_events.h \
+  include/trace/perf.h kernel/sched/walt.h

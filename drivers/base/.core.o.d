@@ -304,5 +304,5 @@ core.o: drivers/base/core.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h drivers/base/base.h drivers/base/power/power.h \
-  include/linux/pm_qos.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  drivers/base/base.h drivers/base/power/power.h include/linux/pm_qos.h

@@ -265,6 +265,7 @@ sec_reboot.o: drivers/samsung/sec_reboot.c include/linux/kconfig.h \
   include/linux/reboot.h include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h \
+  include/soc/samsung/exynos-debug.h \
   drivers/samsung/../battery_v2/include/sec_battery_misc.h \
   arch/arm64/include/asm/cacheflush.h \
   arch/arm64/include/asm/system_misc.h include/linux/signal.h \

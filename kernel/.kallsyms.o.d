@@ -306,4 +306,4 @@ kallsyms.o: kernel/kallsyms.c include/linux/kconfig.h \
   include/linux/io.h arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h

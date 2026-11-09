@@ -279,14 +279,14 @@ tree.o: kernel/rcu/tree.c include/linux/kconfig.h \
   arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h kernel/rcu/tree.h include/linux/rtmutex.h \
-  include/linux/swait.h kernel/rcu/rcu_segcblist.h kernel/rcu/rcu.h \
-  include/trace/events/rcu.h include/trace/define_trace.h \
-  kernel/rcu/tree_exp.h kernel/rcu/tree_plugin.h include/linux/oom.h \
-  include/uapi/linux/oom.h include/linux/smpboot.h \
-  kernel/rcu/../time/tick-internal.h include/linux/tick.h \
-  include/linux/clockchips.h include/linux/clocksource.h \
-  include/linux/of.h include/linux/mod_devicetable.h \
-  include/linux/property.h include/linux/fwnode.h \
-  arch/arm64/include/asm/clocksource.h kernel/rcu/../time/timekeeping.h \
-  kernel/rcu/../time/tick-sched.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  kernel/rcu/tree.h include/linux/rtmutex.h include/linux/swait.h \
+  kernel/rcu/rcu_segcblist.h kernel/rcu/rcu.h include/trace/events/rcu.h \
+  include/trace/define_trace.h kernel/rcu/tree_exp.h \
+  kernel/rcu/tree_plugin.h include/linux/oom.h include/uapi/linux/oom.h \
+  include/linux/smpboot.h kernel/rcu/../time/tick-internal.h \
+  include/linux/tick.h include/linux/clockchips.h \
+  include/linux/clocksource.h include/linux/of.h \
+  include/linux/mod_devicetable.h include/linux/property.h \
+  include/linux/fwnode.h arch/arm64/include/asm/clocksource.h \
+  kernel/rcu/../time/timekeeping.h kernel/rcu/../time/tick-sched.h

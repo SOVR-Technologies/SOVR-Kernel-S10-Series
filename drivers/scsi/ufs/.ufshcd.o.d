@@ -212,17 +212,18 @@ ufshcd.o: drivers/scsi/ufs/ufshcd.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/sysfs.h include/linux/kernfs.h \
   include/linux/idr.h include/linux/kobject_ns.h include/linux/kref.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/linux/async.h include/linux/devfreq.h \
-  include/linux/device.h include/linux/klist.h \
-  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
-  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
-  include/linux/sysctl.h include/uapi/linux/sysctl.h \
-  include/linux/assoc_array.h include/linux/selinux.h \
-  include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
-  include/linux/pm.h include/linux/ratelimit.h \
-  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
-  include/linux/pm_opp.h include/linux/kthread.h include/linux/nls.h \
-  include/linux/smc.h include/uapi/scsi/ufs/ioctl.h include/linux/of.h \
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  include/linux/async.h include/linux/devfreq.h include/linux/device.h \
+  include/linux/klist.h include/linux/pinctrl/devinfo.h \
+  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
+  include/linux/cred.h include/linux/key.h include/linux/sysctl.h \
+  include/uapi/linux/sysctl.h include/linux/assoc_array.h \
+  include/linux/selinux.h include/linux/sched/user.h \
+  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
+  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
+  include/linux/pm_wakeup.h include/linux/pm_opp.h \
+  include/linux/kthread.h include/linux/nls.h include/linux/smc.h \
+  include/uapi/scsi/ufs/ioctl.h include/linux/of.h \
   include/linux/mod_devicetable.h include/linux/property.h \
   include/linux/fwnode.h include/linux/blkdev.h \
   include/linux/sched/clock.h include/uapi/linux/major.h \

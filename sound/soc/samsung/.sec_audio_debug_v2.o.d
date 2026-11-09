@@ -251,8 +251,9 @@ sec_audio_debug_v2.o: sound/soc/samsung/sec_audio_debug_v2.c \
   include/linux/irqhandler.h arch/arm64/include/generated/asm/irq_regs.h \
   include/asm-generic/irq_regs.h include/linux/irqdesc.h \
   arch/arm64/include/generated/asm/hw_irq.h include/asm-generic/hw_irq.h \
-  include/linux/sec_ext.h include/sound/samsung/abox.h \
-  include/sound/samsung/abox_ipc.h sound/soc/samsung/abox/abox.h \
-  include/linux/miscdevice.h include/uapi/linux/major.h \
-  include/linux/dma-direction.h sound/soc/samsung/abox/abox_qos.h \
-  sound/soc/samsung/abox/abox_soc.h sound/soc/samsung/abox/abox_core.h
+  include/linux/sec_ext.h include/soc/samsung/exynos-debug.h \
+  include/sound/samsung/abox.h include/sound/samsung/abox_ipc.h \
+  sound/soc/samsung/abox/abox.h include/linux/miscdevice.h \
+  include/uapi/linux/major.h include/linux/dma-direction.h \
+  sound/soc/samsung/abox/abox_qos.h sound/soc/samsung/abox/abox_soc.h \
+  sound/soc/samsung/abox/abox_core.h

@@ -234,7 +234,7 @@ kthread.o: kernel/kthread.c include/linux/kconfig.h \
   include/linux/kobject.h include/linux/sysfs.h \
   include/linux/kobject_ns.h arch/arm64/include/generated/asm/hw_irq.h \
   include/asm-generic/hw_irq.h include/linux/sec_ext.h \
-  include/trace/events/sched.h include/linux/sched/numa_balancing.h \
-  include/linux/tracepoint.h include/linux/binfmts.h \
-  arch/arm64/include/asm/exec.h include/uapi/linux/binfmts.h \
-  include/trace/define_trace.h
+  include/soc/samsung/exynos-debug.h include/trace/events/sched.h \
+  include/linux/sched/numa_balancing.h include/linux/tracepoint.h \
+  include/linux/binfmts.h arch/arm64/include/asm/exec.h \
+  include/uapi/linux/binfmts.h include/trace/define_trace.h

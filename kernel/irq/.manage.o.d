@@ -230,13 +230,14 @@ manage.o: kernel/irq/manage.c include/linux/kconfig.h \
   include/linux/reboot.h include/uapi/linux/reboot.h \
   arch/arm64/include/generated/asm/emergency-restart.h \
   include/asm-generic/emergency-restart.h include/linux/sec_ext.h \
-  kernel/irq/internals.h include/linux/kernel_stat.h \
-  include/linux/pm_runtime.h include/linux/device.h \
-  include/linux/klist.h include/linux/pinctrl/devinfo.h \
-  include/linux/pinctrl/consumer.h include/linux/seq_file.h \
-  include/linux/cred.h include/linux/key.h include/linux/assoc_array.h \
-  include/linux/selinux.h include/linux/sched/user.h \
-  include/linux/pinctrl/pinctrl-state.h include/linux/pm.h \
-  include/linux/ratelimit.h arch/arm64/include/asm/device.h \
-  include/linux/pm_wakeup.h include/linux/sched/clock.h \
-  kernel/irq/debug.h include/linux/kallsyms.h kernel/irq/settings.h
+  include/soc/samsung/exynos-debug.h kernel/irq/internals.h \
+  include/linux/kernel_stat.h include/linux/pm_runtime.h \
+  include/linux/device.h include/linux/klist.h \
+  include/linux/pinctrl/devinfo.h include/linux/pinctrl/consumer.h \
+  include/linux/seq_file.h include/linux/cred.h include/linux/key.h \
+  include/linux/assoc_array.h include/linux/selinux.h \
+  include/linux/sched/user.h include/linux/pinctrl/pinctrl-state.h \
+  include/linux/pm.h include/linux/ratelimit.h \
+  arch/arm64/include/asm/device.h include/linux/pm_wakeup.h \
+  include/linux/sched/clock.h kernel/irq/debug.h \
+  include/linux/kallsyms.h kernel/irq/settings.h

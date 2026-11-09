@@ -106,6 +106,8 @@ int exynos_cpufreq_domain_count(void)
 	return last_domain()->id + 1;
 }
 
+static unsigned int get_freq(struct exynos_cpufreq_domain *domain);
+
 /* __enable_domain/__disable_domain MUST be called with holding domain->lock */
 static inline void __enable_domain(struct exynos_cpufreq_domain *domain)
 {
@@ -120,6 +122,7 @@ static inline void __disable_domain(struct exynos_cpufreq_domain *domain)
 static void enable_domain(struct exynos_cpufreq_domain *domain)
 {
 	mutex_lock(&domain->lock);
+	domain->old = get_freq(domain);
 	__enable_domain(domain);
 	mutex_unlock(&domain->lock);
 }
@@ -375,10 +378,10 @@ static int __exynos_cpufreq_target(struct cpufreq_policy *policy,
 	if (!domain->enabled)
 		goto out;
 
-	if (domain->old != get_freq(domain)) {
-		pr_err("oops, inconsistency between domain->old:%d, real clk:%d\n",
-			domain->old, get_freq(domain));
-		BUG_ON(1);
+	if (unlikely(domain->old != get_freq(domain))) {
+		pr_warn_ratelimited("exynos_acme: domain%d inconsistency (domain->old:%u, real clk:%u), resyncing\n",
+			domain->id, domain->old, get_freq(domain));
+		domain->old = get_freq(domain);
 	}
 
 	/*
