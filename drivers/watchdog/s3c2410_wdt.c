@@ -38,6 +38,7 @@
 #include <linux/delay.h>
 #include <linux/rtc.h>
 #include <linux/syscore_ops.h>
+#include <linux/suspend.h>
 #include <linux/soc/samsung/exynos-soc.h>
 #include <soc/samsung/exynos-pmu.h>
 
@@ -1213,6 +1214,47 @@ static struct syscore_ops s3c2410wdt_syscore_ops = {
 	.resume		= s3c2410wdt_syscore_resume,
 };
 
+
+#ifdef CONFIG_PM_SLEEP
+static int s3c2410wdt_pm_notifier(struct notifier_block *notifier,
+				  unsigned long pm_event, void *v)
+{
+	int i;
+
+	switch (pm_event) {
+	case PM_SUSPEND_PREPARE:
+		/* Mask hardware PMU reset early during suspend so any slow device suspend cannot trigger WDT reboot */
+		for (i = 0; i < MAX_WATCHDOG_CLUSTER_CNT; i++) {
+			struct s3c2410_wdt *wdt = s3c_wdt[i];
+			if (!wdt)
+				continue;
+			s3c2410wdt_keepalive(&wdt->wdt_device);
+			if (wdt->drv_data && wdt->drv_data->pmu_reset_func)
+				wdt->drv_data->pmu_reset_func(wdt, true);
+		}
+		break;
+
+	case PM_POST_SUSPEND:
+		/* Unmask hardware PMU reset once system is fully resumed */
+		for (i = 0; i < MAX_WATCHDOG_CLUSTER_CNT; i++) {
+			struct s3c2410_wdt *wdt = s3c_wdt[i];
+			if (!wdt)
+				continue;
+			s3c2410wdt_keepalive(&wdt->wdt_device);
+			if (wdt->drv_data && wdt->drv_data->pmu_reset_func)
+				wdt->drv_data->pmu_reset_func(wdt, false);
+		}
+		break;
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block s3c2410wdt_pm_nb = {
+	.notifier_call = s3c2410wdt_pm_notifier,
+};
+#endif
+
 static int s3c2410wdt_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1423,6 +1465,9 @@ static int s3c2410wdt_probe(struct platform_device *pdev)
 	wtcon = readl(wdt->reg_base + S3C2410_WTCON);
 	if (cluster_index == LITTLE_CLUSTER) {
 		register_syscore_ops(&s3c2410wdt_syscore_ops);
+#ifdef CONFIG_PM_SLEEP
+		register_pm_notifier(&s3c2410wdt_pm_nb);
+#endif
 #ifdef CONFIG_DEBUG_SNAPSHOT_WATCHDOG_RESET
 	/* register panic handler for watchdog reset */
 		wdt_block.nb_panic_block.notifier_call = s3c2410wdt_panic_handler;

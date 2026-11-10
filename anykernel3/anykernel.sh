@@ -27,6 +27,7 @@ supported.patchlevels=
 block=/dev/block/by-name/boot;
 is_slot_device=0;
 ramdisk_compression=auto;
+customdd="bs=1048576";
 
 ## AnyKernel methods (DO NOT CHANGE)
 . tools/ak3-core.sh;
