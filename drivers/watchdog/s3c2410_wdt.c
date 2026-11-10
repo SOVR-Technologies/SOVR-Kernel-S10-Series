@@ -1115,11 +1115,7 @@ static int s3c2410wdt_dev_suspend(struct device *dev)
 	/* Pet watchdog so cluster has fresh headroom during device suspend */
 	s3c2410wdt_keepalive(&wdt->wdt_device);
 
-	/* little cluster wdt should execute syscore suspend */
-	if (wdt->cluster == LITTLE_CLUSTER)
-		return 0;
-
-	/* Save watchdog state, and turn it off. */
+	/* Save watchdog state, and turn it off for all clusters during suspend */
 	wdt->wtcon_save = readl(wdt->reg_base + S3C2410_WTCON);
 	wdt->wtdat_save = readl(wdt->reg_base + S3C2410_WTDAT);
 
@@ -1141,10 +1137,6 @@ static int s3c2410wdt_dev_resume(struct device *dev)
 	struct s3c2410_wdt *wdt = dev_get_drvdata(dev);
 
 	if (!wdt)
-		return ret;
-
-	/* little cluster wdt should excute syscore resume */
-	if (wdt->cluster == LITTLE_CLUSTER)
 		return ret;
 
 	if (wdt->drv_data->auto_disable_func) {
@@ -1187,7 +1179,7 @@ static int s3c2410wdt_syscore_suspend(void)
 {
 	struct s3c2410_wdt *wdt = s3c_wdt[LITTLE_CLUSTER];
 
-	if (!wdt)
+	if (!wdt || !s3c2410wdt_is_running(wdt))
 		return 0;
 
 	s3c2410wdt_keepalive(&wdt->wdt_device);
@@ -1208,40 +1200,7 @@ static int s3c2410wdt_syscore_suspend(void)
 
 static void s3c2410wdt_syscore_resume(void)
 {
-	int ret;
-	unsigned int val;
-	struct s3c2410_wdt *wdt = s3c_wdt[LITTLE_CLUSTER];
-
-	if (!wdt)
-		return;
-
-	if (wdt->drv_data->auto_disable_func) {
-		ret = wdt->drv_data->auto_disable_func(wdt, false);
-		if (ret < 0) {
-			dev_info(wdt->dev, "automatic_dsiable fail");
-			return;
-		}
-	}
-
-	s3c2410wdt_stop_intclear(wdt);
-	/* Restore watchdog state. */
-	writel(wdt->wtdat_save, wdt->reg_base + S3C2410_WTDAT);
-	writel(wdt->wtdat_save, wdt->reg_base + S3C2410_WTCNT);/* Reset count */
-	writel(wdt->wtcon_save, wdt->reg_base + S3C2410_WTCON);
-
-	if ((!wdt->use_multistage_wdt) && (wdt->drv_data->pmu_reset_func)) {
-		ret = wdt->drv_data->pmu_reset_func(wdt, false);
-		if (ret < 0) {
-			dev_info(wdt->dev, "pmu reset function fail");
-			return;
-		}
-	}
-
-	val = readl(wdt->reg_base + S3C2410_WTCON);
-	dev_info(wdt->dev, "watchdog %sabled, con: 0x%08x, dat: 0x%08x, cnt: 0x%08x\n",
-		(val & S3C2410_WTCON_ENABLE) ? "en" : "dis", val,
-		readl(wdt->reg_base + S3C2410_WTDAT),
-		readl(wdt->reg_base + S3C2410_WTCNT));
+	/* Little cluster watchdog is cleanly restored in s3c2410wdt_dev_resume() once devices wake */
 }
 
 #else
