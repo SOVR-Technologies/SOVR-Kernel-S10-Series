@@ -128,6 +128,8 @@ struct exynos_usbdrd_phy_drvdata {
 	const struct exynos_usbdrd_phy_config *phy_cfg;
 };
 
+struct exynos_pm_domain;
+
 /**
  * struct exynos_usbdrd_phy - driver data for USB DRD PHY
  * @dev: pointer to device instance of this platform device
@@ -190,6 +192,7 @@ struct exynos_usbdrd_phy {
 	int is_conn;
 	int is_irq_enabled;
 	int idle_ip_idx;
+	struct exynos_pm_domain *usb_pd;
 	u32 phy_port;
 	u32 reverse_phy_port;
 	spinlock_t lock;

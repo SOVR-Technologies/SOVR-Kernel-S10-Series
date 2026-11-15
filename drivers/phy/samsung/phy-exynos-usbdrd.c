@@ -42,6 +42,7 @@
 #include "phy-exynos-debug.h"
 
 #include <soc/samsung/exynos-cpupm.h>
+#include <soc/samsung/exynos-pd.h>
 
 static void __iomem *usbdp_combo_phy_reg;
 
@@ -1674,6 +1675,33 @@ static int exynos_usbdrd_get_idle_ip(void)
 	return -1;
 }
 
+/**
+ * exynos_usbdrd_get_pd - Resolve the power domain backing the USB DRD block.
+ *
+ * Looks up the controller's DT power-domain phandle (falling back to
+ * "pd-fsys0a") so resume can verify power state before touching CMU/PHY regs.
+ */
+static struct exynos_pm_domain *exynos_usbdrd_get_pd(void)
+{
+	struct device_node *np, *pd_np;
+	struct exynos_pm_domain *pd = NULL;
+
+	np = of_find_compatible_node(NULL, NULL, "samsung,exynos-dwusb");
+	if (np) {
+		pd_np = of_parse_phandle(np, "samsung,power-domain", 0);
+		if (pd_np) {
+			pd = exynos_pd_lookup_name(pd_np->name);
+			of_node_put(pd_np);
+		}
+		of_node_put(np);
+	}
+
+	if (!pd)
+		pd = exynos_pd_lookup_name("pd-fsys0a");
+
+	return pd;
+}
+
 static int exynos_usbdrd_phy_power_off(struct phy *phy)
 {
 	struct phy_usb_instance *inst = phy_get_drvdata(phy);
@@ -2017,6 +2045,10 @@ static int exynos_usbdrd_phy_probe(struct platform_device *pdev)
 	if (phy_drd->idle_ip_idx < 0)
 		dev_err(dev, "Failed to get idle ip index\n");
 
+	phy_drd->usb_pd = exynos_usbdrd_get_pd();
+	if (!phy_drd->usb_pd)
+		dev_warn(dev, "Failed to get USB power domain\n");
+
 	phy_provider = devm_of_phy_provider_register(dev,
 						     exynos_usbdrd_phy_xlate);
 	if (IS_ERR(phy_provider)) {
@@ -2080,6 +2112,19 @@ static int exynos_usbdrd_phy_resume(struct device *dev)
 
 	if (!phy_drd->is_conn) {
 		dev_info(dev, "USB wasn't connected\n");
+
+		/*
+		 * If the USB power domain (pd-fsys0a) is off (e.g. controller
+		 * was runtime-suspended and suspend aborted before SYS_SLEEP),
+		 * enabling clocks reads CMU_FSYS0A while unpowered and panics
+		 * with an ITMON SLVERR. The PHY is already powered off.
+		 */
+		if (phy_drd->usb_pd && exynos_pd_status(phy_drd->usb_pd) <= 0) {
+			dev_info(dev, "%s is off, skipping PHY shutdown\n",
+				 phy_drd->usb_pd->name);
+			return 0;
+		}
+
 		ret = exynos_usbdrd_clk_enable(phy_drd, false);
 		if (ret) {
 			dev_err(phy_drd->dev, "%s: Failed to enable clk\n", __func__);
