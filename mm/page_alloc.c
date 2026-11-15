@@ -79,6 +79,33 @@
 #include "internal.h"
 #include "shuffle.h"
 
+#ifdef CONFIG_INIT_ON_ALLOC_DEFAULT_ON
+DEFINE_STATIC_KEY_TRUE(init_on_alloc);
+#else
+DEFINE_STATIC_KEY_FALSE(init_on_alloc);
+#endif
+EXPORT_SYMBOL(init_on_alloc);
+
+static bool _init_on_alloc __initdata =
+			IS_ENABLED(CONFIG_INIT_ON_ALLOC_DEFAULT_ON);
+
+static int __init early_init_on_alloc(char *buf)
+{
+	if (!buf)
+		return -EINVAL;
+	return kstrtobool(buf, &_init_on_alloc);
+}
+early_param("init_on_alloc", early_init_on_alloc);
+
+void __init init_on_alloc_init(void)
+{
+	if (_init_on_alloc && !IS_ENABLED(CONFIG_INIT_ON_ALLOC_DEFAULT_ON))
+		static_branch_enable(&init_on_alloc);
+	else if (!_init_on_alloc && IS_ENABLED(CONFIG_INIT_ON_ALLOC_DEFAULT_ON))
+		static_branch_disable(&init_on_alloc);
+	pr_info("mem auto-init: alloc:%s\n", _init_on_alloc ? "on" : "off");
+}
+
 /* prevent >1 _updater_ of zone percpu pageset ->high and ->batch fields */
 static DEFINE_MUTEX(pcp_batch_high_lock);
 #define MIN_PERCPU_PAGELIST_FRACTION	(8)
@@ -1807,7 +1834,7 @@ static void prep_new_page(struct page *page, unsigned int order, gfp_t gfp_flags
 
 	post_alloc_hook(page, order, gfp_flags);
 
-	if (!free_pages_prezeroed() && (gfp_flags & __GFP_ZERO))
+	if (!free_pages_prezeroed() && want_init_on_alloc(gfp_flags))
 		for (i = 0; i < (1 << order); i++)
 			clear_highpage(page + i);
 
