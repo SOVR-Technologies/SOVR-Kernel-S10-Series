@@ -1325,7 +1325,11 @@ END(__bp_harden_el1_vectors)
  * Special system call wrappers.
  */
 ENTRY(sys_rt_sigreturn_wrapper)
+#ifdef CONFIG_RANDOMIZE_KSTACK_OFFSET
+	mov	x0, x24
+#else
 	mov	x0, sp
+#endif
 	b	sys_rt_sigreturn
 ENDPROC(sys_rt_sigreturn_wrapper)
 
