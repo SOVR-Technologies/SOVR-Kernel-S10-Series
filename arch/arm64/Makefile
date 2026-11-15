@@ -64,21 +64,16 @@ $(warning Detected assembler with broken .inst; disassembly will be unreliable)
   endif
 endif
 
+KBUILD_CFLAGS	+= -mgeneral-regs-only
+
 ifeq ($(cc-name),clang)
-# This is a workaround for https://bugs.llvm.org/show_bug.cgi?id=30792.
-# TODO: revert when this is fixed in LLVM.
-KBUILD_CFLAGS	+= -mno-implicit-float
 KBUILD_CFLAGS	+= $(call cc-option,-mstrict-align)
-# SOVR Silicon Unlock: ARMv8.2-A + Samsung Exynos M4 Pipeline Tuning + LLVM Auto-Vectorization
+# SOVR Silicon Unlock: ARMv8.2-A + Samsung Exynos M4 Pipeline Tuning
 KBUILD_CFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4
-KBUILD_CFLAGS	+= $(call cc-option,-fvectorize)
-KBUILD_CFLAGS	+= $(call cc-option,-fslp-vectorize)
 # SOVR Memory Hardening: Zero-init stack variables & wipe caller-saved GPRs on return
 KBUILD_CFLAGS	+= $(call cc-option,-ftrivial-auto-var-init=zero)
 KBUILD_CFLAGS	+= $(call cc-option,-fzero-call-used-regs=used-gpr)
 KBUILD_AFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16
-else
-KBUILD_CFLAGS	+= -mgeneral-regs-only
 endif
 KBUILD_CFLAGS	+= $(lseinstr) $(brokengasinst)
 KBUILD_CFLAGS	+= -fno-asynchronous-unwind-tables
