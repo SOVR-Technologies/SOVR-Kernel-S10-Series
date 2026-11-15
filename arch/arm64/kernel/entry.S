@@ -429,6 +429,29 @@ xscno	.req	x26		// syscall number (zero-extended)
 stbl	.req	x27		// syscall table pointer
 tsk	.req	x28		// current thread_info
 
+	.macro	kstack_rand_enter
+#ifdef CONFIG_RANDOMIZE_KSTACK_OFFSET
+	mov	x24, sp
+	adr_this_cpu x16, kstack_offset, x17
+	ldr	w16, [x16]
+	cbz	w16, .Lkstack_skip\@
+	mrs	x17, cntvct_el0
+	eor	x17, x16, x17, lsl #4
+	ror	w16, w16, #7
+	add	w16, w16, wscno
+	eor	x17, x17, x16, lsl #4
+	and	x17, x17, #0x3f0
+	sub	sp, sp, x17
+.Lkstack_skip\@:
+#endif
+	.endm
+
+	.macro	kstack_rand_exit
+#ifdef CONFIG_RANDOMIZE_KSTACK_OFFSET
+	mov	sp, x24
+#endif
+	.endm
+
 /*
  * Interrupt handling.
  */
@@ -1014,8 +1037,10 @@ el0_svc_naked:					// compat entry point
 2:
 #endif
 
+	kstack_rand_enter
 	ldr	x16, [stbl, xscno, lsl #3]	// address in the syscall table
 	blr	x16				// call sys_* routine
+	kstack_rand_exit
 	b	ret_fast_syscall
 ni_sys:
 	mov	x0, sp
@@ -1061,8 +1086,10 @@ __sys_trace:
 	ldp	x2, x3, [sp, #S_X2]
 	ldp	x4, x5, [sp, #S_X4]
 	ldp	x6, x7, [sp, #S_X6]
+	kstack_rand_enter
 	ldr	x16, [stbl, xscno, lsl #3]	// address in the syscall table
 	blr	x16				// call sys_* routine
+	kstack_rand_exit
 
 __sys_trace_return:
 	str	x0, [sp, #S_X0]			// save returned x0
