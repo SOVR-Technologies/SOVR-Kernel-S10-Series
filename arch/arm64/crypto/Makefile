@@ -9,6 +9,11 @@
 #
 
 #Keep this at the top
+ifdef CONFIG_LTO_CLANG
+KBUILD_CFLAGS := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS))
+KBUILD_CFLAGS_KERNEL := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS_KERNEL))
+endif
+
 obj-$(CONFIG_CRYPTO_FIPS) += first_file_asm.o
 
 obj-$(CONFIG_CRYPTO_SHA1_ARM64_CE) += sha1-ce.o

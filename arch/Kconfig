@@ -606,6 +606,31 @@ config THIN_ARCHIVES
 	  Select this if the architecture wants to use thin archives
 	  instead of ld -r to create the built-in.o files.
 
+choice
+	prompt "Kernel linker"
+	default LD_BFD if !LTO_CLANG
+	default LD_LLD if LTO_CLANG
+	help
+	  Selects the linker used to link the kernel.
+
+config LD_BFD
+	bool "bfd"
+	depends on !LTO_CLANG
+	help
+	  Use GNU BFD ld as the kernel linker.
+
+config LD_GOLD
+	bool "gold"
+	help
+	  Use GNU gold as the kernel linker.
+
+config LD_LLD
+	bool "lld"
+	help
+	  Use LLVM lld as the kernel linker.
+
+endchoice
+
 config LD_DEAD_CODE_DATA_ELIMINATION
 	bool
 	help
@@ -632,6 +657,11 @@ config ARCH_SUPPORTS_LTO_CLANG
 	  - compiling inline assembly with clang's integrated assembler,
 	  - and linking with either lld or GNU gold w/ LLVMgold.
 
+config ARCH_SUPPORTS_THINLTO
+	bool
+	help
+	  An architecture should select this option if it supports Clang ThinLTO.
+
 choice
 	prompt "Link-Time Optimization (LTO) (EXPERIMENTAL)"
 	default LTO_NONE
@@ -656,10 +686,19 @@ config LTO_CLANG
           which may take several minutes.
 
           If you select this option, you must compile the kernel with clang >=
-          5.0 (make CC=clang) and GNU gold from binutils >= 2.27, and have the
-          LLVMgold plug-in in LD_LIBRARY_PATH.
+          5.0 (make CC=clang) and either lld or GNU gold from binutils >= 2.27
+          with the LLVMgold plug-in.
 
 endchoice
+
+config THINLTO
+	bool "Clang ThinLTO (EXPERIMENTAL)"
+	depends on LTO_CLANG && ARCH_SUPPORTS_THINLTO
+	default y
+	help
+	  This option enables Clang's ThinLTO, which allows for parallel
+	  optimization and faster incremental compiles compared to the
+	  LTO_CLANG option.
 
 config CFI
 	bool

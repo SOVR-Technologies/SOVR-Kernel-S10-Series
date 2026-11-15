@@ -3,6 +3,11 @@
 # Cryptographic API
 #
 
+ifdef CONFIG_LTO_CLANG
+KBUILD_CFLAGS := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS))
+KBUILD_CFLAGS_KERNEL := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS_KERNEL))
+endif
+
 ifeq ($(CONFIG_CRYPTO_FIPS), y)
 #ccflags-y := -DCONFIG_CRYPTO_FIPS_FUNC_TEST
 endif
