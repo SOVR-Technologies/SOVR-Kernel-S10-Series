@@ -6,6 +6,7 @@
 [![Compiler](https://img.shields.io/badge/Compiler-Neutron%20Clang%2024.0.0git-blueviolet.svg)](https://github.com/Neutron-Toolchains)
 [![Release](https://img.shields.io/badge/Release-v3.2-success.svg)](https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases)
 [![License](https://img.shields.io/badge/License-GPL--2.0-yellow.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ruuiii-tk)
 
 **SOVR Kernel** is a flagship custom kernel for the **Samsung Galaxy S10 family** (Exynos 9820), built on top of the latest **OpenELA Extended LTS (4.14.357)** upstream and compiled with the bleeding-edge **Neutron Clang 24** toolchain. Engineered following the SOVR Axioms: Zero OEM Parasitism, Memory Hardening, and Energy Determinism.
 
