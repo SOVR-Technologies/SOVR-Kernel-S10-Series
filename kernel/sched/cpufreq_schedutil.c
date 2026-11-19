@@ -964,12 +964,12 @@ tunables_init:
 		goto stop_kthread;
 	}
 
-	/* SOVR v3.0: Tri-Cluster initial rate limits */
+	/* SOVR v3.3: Tri-Cluster initial rate limits */
 	if (policy->cpu >= 6) {
-		tunables->up_rate_limit_us = 2500; /* Cheetah M4: 2.5ms */
-		tunables->down_rate_limit_us = 4000;
+		tunables->up_rate_limit_us = 1000; /* Cheetah M4: 1ms fast ramp */
+		tunables->down_rate_limit_us = 3000; /* Drop peak freq faster post-burst */
 	} else if (policy->cpu >= 4) {
-		tunables->up_rate_limit_us = 1000; /* Cortex-A75: 1ms */
+		tunables->up_rate_limit_us = 500;  /* Cortex-A75: 500us */
 		tunables->down_rate_limit_us = 4000;
 	} else {
 		tunables->up_rate_limit_us = 500;  /* Cortex-A55: 500us */
