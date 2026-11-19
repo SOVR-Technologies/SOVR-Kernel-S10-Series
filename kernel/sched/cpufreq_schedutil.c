@@ -639,12 +639,28 @@ static void sugov_irq_work(struct irq_work *irq_work)
 
 /************************ Governor externals ***********************/
 static void update_min_rate_limit_ns(struct sugov_policy *sg_policy);
+/* Return SOVR tri-cluster schedutil rate limits (in microseconds) for @cpu. */
+static void sovr_get_rate_limits(int cpu, unsigned int *up_us,
+				 unsigned int *down_us)
+{
+	if (cpu >= 6) {
+		*up_us = 1000;   /* Cheetah M4: 1ms fast ramp */
+		*down_us = 3000; /* Drop peak freq faster post-burst */
+	} else if (cpu >= 4) {
+		*up_us = 500;    /* Cortex-A75: 500us */
+		*down_us = 4000;
+	} else {
+		*up_us = 500;    /* Cortex-A55: 500us */
+		*down_us = 4000;
+	}
+}
+
 void sugov_update_rate_limit_us(struct cpufreq_policy *policy,
 			int up_rate_limit_ms, int down_rate_limit_ms)
 {
 	struct sugov_policy *sg_policy;
 	struct sugov_tunables *tunables;
-	unsigned int up_us;
+	unsigned int up_us, down_us;
 
 	sg_policy = policy->governor_data;
 	if (!sg_policy)
@@ -654,19 +670,7 @@ void sugov_update_rate_limit_us(struct cpufreq_policy *policy,
 	if (!tunables)
 		return;
 
-	/* SOVR v3.0: Tri-Cluster hardware-calibrated rate limits */
-	unsigned int target_up;
-	unsigned int down_us;
-
-	if (policy->cpu >= 6)
-		target_up = 2500; /* Cheetah M4: 2.5ms dampening to prevent battery spikes */
-	else if (policy->cpu >= 4)
-		target_up = 1000; /* Cortex-A75: 1ms balanced ramp */
-	else
-		target_up = 500;  /* Cortex-A55: 500us instantaneous UI response */
-
-	up_us = target_up;
-	down_us = 4000;
+	sovr_get_rate_limits(policy->cpu, &up_us, &down_us);
 
 	tunables->up_rate_limit_us = up_us;
 	tunables->down_rate_limit_us = down_us;
@@ -965,16 +969,8 @@ tunables_init:
 	}
 
 	/* SOVR v3.3: Tri-Cluster initial rate limits */
-	if (policy->cpu >= 6) {
-		tunables->up_rate_limit_us = 1000; /* Cheetah M4: 1ms fast ramp */
-		tunables->down_rate_limit_us = 3000; /* Drop peak freq faster post-burst */
-	} else if (policy->cpu >= 4) {
-		tunables->up_rate_limit_us = 500;  /* Cortex-A75: 500us */
-		tunables->down_rate_limit_us = 4000;
-	} else {
-		tunables->up_rate_limit_us = 500;  /* Cortex-A55: 500us */
-		tunables->down_rate_limit_us = 4000;
-	}
+	sovr_get_rate_limits(policy->cpu, &tunables->up_rate_limit_us,
+			     &tunables->down_rate_limit_us);
 #ifdef CONFIG_SCHED_KAIR_GLUE
 	tunables->fb_legacy = true;
 	sg_policy->be_stochastic = false;
