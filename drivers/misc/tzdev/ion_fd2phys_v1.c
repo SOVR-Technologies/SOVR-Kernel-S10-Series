@@ -53,14 +53,19 @@ static long __ionfd2phys_ioctl(int fd, size_t nr_pfns, sk_pfn_t *pfns)
 
 	d_buf = dma_buf_get(fd);
 	if (IS_ERR_OR_NULL(d_buf)) {
-		ret = PTR_ERR(d_buf);
+		ret = d_buf ? PTR_ERR(d_buf) : -EINVAL;
 		pr_err("Failed to get dma buf %d\n", ret);
 		return ret;
 	}
 
+	if (!nr_pfns || nr_pfns > DIV_ROUND_UP(d_buf->size, PAGE_SIZE)) {
+		ret = -EINVAL;
+		goto put_dma_buf;
+	}
+
 	vaddr = dma_buf_vmap(d_buf);
 	if (IS_ERR_OR_NULL(vaddr)) {
-		ret = PTR_ERR(vaddr);
+		ret = vaddr ? PTR_ERR(vaddr) : -ENOMEM;
 		pr_err("Failed to vmap dma buf %d\n", ret);
 		goto put_dma_buf;
 	}
@@ -93,12 +98,12 @@ static long ionfd2phys_ioctl(struct file *file, unsigned int cmd,
 		goto out;
 	}
 
-	if (data.nr_pfns > TZDEV_MAX_PFNS_COUNT) {
+	if (!data.nr_pfns || data.nr_pfns > TZDEV_MAX_PFNS_COUNT) {
 		ret = -EINVAL;
 		goto out;
 	}
 
-	pfns = kzalloc(data.nr_pfns * sizeof(sk_pfn_t), GFP_KERNEL);
+	pfns = kcalloc(data.nr_pfns, sizeof(sk_pfn_t), GFP_KERNEL);
 	if (!pfns) {
 		pr_err("Failed ION FD: kzalloc(%zu)\n", data.nr_pfns);
 		ret = -ENOMEM;
@@ -138,12 +143,12 @@ static long compat_ionfd2phys_ioctl(struct file *file, unsigned int cmd,
 		goto out;
 	}
 
-	if (data.nr_pfns > TZDEV_MAX_PFNS_COUNT) {
+	if (!data.nr_pfns || data.nr_pfns > TZDEV_MAX_PFNS_COUNT) {
 		ret = -EINVAL;
 		goto out;
 	}
 
-	pfns = kzalloc(data.nr_pfns * sizeof(sk_pfn_t), GFP_KERNEL);
+	pfns = kcalloc(data.nr_pfns, sizeof(sk_pfn_t), GFP_KERNEL);
 	if (!pfns) {
 		pr_err("Failed ION FD: kzalloc(%d)\n", data.nr_pfns);
 		ret = -ENOMEM;

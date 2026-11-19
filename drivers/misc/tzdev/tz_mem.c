@@ -16,6 +16,7 @@
 #include <linux/mmzone.h>
 #include <linux/mutex.h>
 #include <linux/sched.h>
+#include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/vmalloc.h>
 
@@ -238,7 +239,7 @@ int tzdev_mem_register_user(unsigned long size, unsigned int write)
 		return -ENOMEM;
 	}
 
-	pfns = kmalloc(nr_pages * sizeof(sk_pfn_t), GFP_KERNEL);
+	pfns = kcalloc(nr_pages, sizeof(sk_pfn_t), GFP_KERNEL);
 	if (!pfns) {
 		ret = -ENOMEM;
 		goto out_pages;
@@ -316,7 +317,7 @@ int tzdev_mem_register(void *ptr, unsigned long size, unsigned int write,
 	if (write)
 		flags |= TZDEV_IWSHMEM_REG_FLAG_WRITE;
 
-	pfns = kmalloc(nr_pages * sizeof(sk_pfn_t), GFP_KERNEL);
+	pfns = kcalloc(nr_pages, sizeof(sk_pfn_t), GFP_KERNEL);
 	if (!pfns)
 		return -ENOMEM;
 
