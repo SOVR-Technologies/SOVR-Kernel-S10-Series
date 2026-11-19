@@ -3760,6 +3760,13 @@ static int kbase_jit_grow(struct kbase_context *kctx,
 	if (!kbase_mem_evictable_unmake(reg->gpu_alloc))
 		goto update_failed;
 
+restart:
+	ret = -ENOMEM;
+	if (kbase_is_region_invalid_or_free(reg)) {
+		ret = -EINVAL;
+		goto update_failed;
+	}
+
 	if (reg->gpu_alloc->nents >= info->commit_pages)
 		goto done;
 
@@ -3807,6 +3814,10 @@ static int kbase_jit_grow(struct kbase_context *kctx,
 
 		if (ret)
 			goto update_failed;
+
+		if (kbase_is_region_invalid_or_free(reg) ||
+		    reg->gpu_alloc->nents != old_size)
+			goto restart;
 
 		spin_lock(&kctx->mem_partials_lock);
 		kbase_mem_pool_lock(pool);
@@ -4563,13 +4574,13 @@ KERNEL_VERSION(4, 5, 0) > LINUX_VERSION_CODE
 	pinned_pages = get_user_pages_remote(NULL, mm,
 			address,
 			alloc->imported.user_buf.nr_pages,
-			reg->flags & KBASE_REG_GPU_WR ? FOLL_WRITE : 0,
+			(reg->flags & (KBASE_REG_CPU_WR | KBASE_REG_GPU_WR)) ? FOLL_WRITE : 0,
 			pages, NULL, NULL);
 #else
 	pinned_pages = get_user_pages_remote(mm,
 			address,
 			alloc->imported.user_buf.nr_pages,
-			reg->flags & KBASE_REG_GPU_WR ? FOLL_WRITE : 0,
+			(reg->flags & (KBASE_REG_CPU_WR | KBASE_REG_GPU_WR)) ? FOLL_WRITE : 0,
 			pages, NULL, NULL);
 #endif
 
