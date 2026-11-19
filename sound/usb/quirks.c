@@ -1486,5 +1486,21 @@ u64 snd_usb_interface_dsd_format_quirks(struct snd_usb_audio *chip,
 			return SNDRV_PCM_FMTBIT_DSD_U32_BE;
 	}
 
+	/* Modern UAC2 USB-C/desktop DACs advertising RAW_DATA for native DSD */
+	switch (USB_ID_VENDOR(chip->usb_id)) {
+	case 0x152a: /* Thesycon (Topping, SMSL, Sabaj, Loxjie, Gustard, etc.) */
+	case 0x20b1: /* XMOS (iFi, FiiO, Shanling, Topping, Matrix, Aune, etc.) */
+	case 0x2972: /* FiiO */
+	case 0xc502: /* HiBy */
+	case 0x262a: /* Savitech (iBasso, Shanling, Hidizs, TempoTec, Moondrop) */
+	case 0x22d9: /* OPPO */
+	case 0x25ce: /* Mytek */
+		if (fp->dsd_raw)
+			return SNDRV_PCM_FMTBIT_DSD_U32_BE;
+		break;
+	default:
+		break;
+	}
+
 	return 0;
 }
