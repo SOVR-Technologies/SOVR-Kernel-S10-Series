@@ -203,6 +203,9 @@ EXPORT_SYMBOL_GPL(madera_name_from_type);
 
 #define MADERA_BOOT_POLL_MAX_INTERVAL_US  5000
 #define MADERA_BOOT_POLL_TIMEOUT_US	 25000
+#define MADERA_RESET_MIN_US		2000
+#define MADERA_RESET_MAX_US		3000
+#define MADERA_HWID_READ_RETRIES	4
 
 static int madera_wait_for_boot(struct madera *madera)
 {
@@ -247,7 +250,7 @@ static int madera_soft_reset(struct madera *madera)
 	}
 
 	/* Allow time for internal clocks to startup after reset */
-	usleep_range(1000, 2000);
+	usleep_range(MADERA_RESET_MIN_US, MADERA_RESET_MAX_US);
 
 	return 0;
 }
@@ -262,7 +265,7 @@ static void madera_disable_hard_reset(struct madera *madera)
 {
 	if (madera->reset_gpio) {
 		gpiod_set_value_cansleep(madera->reset_gpio, 1);
-		usleep_range(1000, 2000);
+		usleep_range(MADERA_RESET_MIN_US, MADERA_RESET_MAX_US);
 	}
 }
 
@@ -775,12 +778,37 @@ int madera_dev_init(struct madera *madera)
 
 	/*
 	 * Verify that this is a chip we know about before we
-	 * starting doing any writes to its registers
+	 * starting doing any writes to its registers.
+	 * Retry transient 0xffff/0x0000 bus reads (e.g. warm reboot from
+	 * recovery with tight timer wakeups) and do one full DCVDD+/RESET
+	 * recovery cycle before giving up.
 	 */
-	ret = regmap_read(madera->regmap, MADERA_SOFTWARE_RESET, &hwid);
-	if (ret) {
-		dev_err(dev, "Failed to read ID register: %d\n", ret);
-		goto err_reset;
+	for (i = 0; i < MADERA_HWID_READ_RETRIES; i++) {
+		ret = regmap_read(madera->regmap, MADERA_SOFTWARE_RESET, &hwid);
+		if (ret) {
+			dev_err(dev, "Failed to read ID register: %d\n", ret);
+			goto err_reset;
+		}
+
+		if (hwid != 0xffff && hwid != 0x0000)
+			break;
+
+		dev_warn(dev, "Invalid device ID 0x%x (attempt %d/%d), retrying\n",
+			 hwid, i + 1, MADERA_HWID_READ_RETRIES);
+
+		if (i == 1 && madera->reset_gpio) {
+			madera_enable_hard_reset(madera);
+			regulator_disable(madera->dcvdd);
+			msleep(20);
+			ret = regulator_enable(madera->dcvdd);
+			if (ret) {
+				dev_err(dev, "Failed to re-enable DCVDD: %d\n", ret);
+				goto err_enable;
+			}
+			madera_disable_hard_reset(madera);
+		} else {
+			usleep_range(MADERA_RESET_MIN_US, MADERA_RESET_MAX_US);
+		}
 	}
 
 	switch (hwid) {
