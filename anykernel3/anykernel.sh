@@ -4,7 +4,7 @@
 ## AnyKernel setup
 # begin properties
 properties() { '
-kernel.string=SOVR Kernel v3.2 (OneUI 6 / Android 14) - Galaxy S10 Series
+kernel.string=SOVR Kernel v3.3 (OneUI 6 / Android 14) - Galaxy S10 Series
 do.devicecheck=1
 do.modules=0
 do.systemless=1
@@ -55,5 +55,5 @@ if [ -d "/data/adb/modules" ]; then
     chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
 fi;
 
-ui_print "  • ¡Instalación de SOVR Kernel v3.2 completada!";
+ui_print "  • ¡Instalación de SOVR Kernel v3.3 completada!";
 ## end boot install
