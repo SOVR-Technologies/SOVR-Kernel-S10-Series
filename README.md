@@ -1,199 +1,132 @@
-# SOVR Kernel — Samsung Galaxy S10 Series
+# SOVR Kernel — Samsung Galaxy S10 Series (Exynos 9820)
 
 [![Linux Kernel](https://img.shields.io/badge/Linux-4.14.357-blue.svg)](https://kernel.org/)
 [![OpenELA](https://img.shields.io/badge/OpenELA-Extended%20LTS-brightgreen.svg)](https://openela.org/)
 [![SoC](https://img.shields.io/badge/SoC-Exynos%209820-red.svg)](https://www.samsung.com/semiconductor/minisite/exynos/products/mobileprocessor/exynos-9-series-9820/)
-[![Compiler](https://img.shields.io/badge/Compiler-Neutron%20Clang%2024.0.0git-blueviolet.svg)](https://github.com/Neutron-Toolchains)
-[![Release](https://img.shields.io/badge/Release-v3.2-success.svg)](https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases)
+[![Compiler](https://img.shields.io/badge/Compiler-Clang%2023.1.5%20%2B%20ThinLTO-blueviolet.svg)](https://github.com/Neutron-Toolchains)
+[![Release](https://img.shields.io/badge/Release-v3.3-success.svg)](https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases)
 [![License](https://img.shields.io/badge/License-GPL--2.0-yellow.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ruuiii-tk)
 
-**SOVR Kernel** is a flagship custom kernel for the **Samsung Galaxy S10 family** (Exynos 9820), built on top of the latest **OpenELA Extended LTS (4.14.357)** upstream and compiled with the bleeding-edge **Neutron Clang 24** toolchain. Engineered following the SOVR Axioms: Zero OEM Parasitism, Memory Hardening, and Energy Determinism.
+**SOVR Kernel** is a hardened, zero-telemetry custom kernel for the **Samsung Galaxy S10+ (`beyond2lte` / Exynos 9820)**, built on top of **OpenELA Extended LTS (`4.14.357`)** and Samsung OSRC sources, compiled with **Neutron / ClangBuiltLinux Clang 23.1.5 + ThinLTO + LLD**. Engineered around the SOVR Axioms: **Zero OEM Parasitism**, **Memory & Silicon Hardening**, and **Energy Determinism**.
 
 ---
 
-## 📱 Device Support Status
+## 📱 Device & ROM Compatibility
 
-- **Samsung Galaxy S10+** (\eyond2lte\ / \SM-G975F\): **Fully Supported & Verified** (Primary development and live-tested device).
-- **Samsung Galaxy S10** (\eyond1lte\ / \SM-G973F\): Target ready (Build configurations prepared).
-- **Samsung Galaxy S10e** (\eyond0lte\ / \SM-G970F\): Target ready (Build configurations prepared).
-- **Samsung Galaxy S10 5G** (\eyondx\ / \SM-G977B\): Target ready (Build configurations prepared).
-
-> **Universal AnyKernel3 Delivery:** The AnyKernel3 installer automatically identifies your device model at flash time and patches the appropriate Device Tree Overlay (\dtbo.img\) and kernel Image without modifying your existing ramdisk.
-
----
-
-## ⚠️ Compatibility & Operating System Status
+| Target | Model / ROM | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| **Galaxy S10+** | `beyond2lte` (`SM-G975F`) — **One UI 6 / 6.1.1 (Android 14)** | **Verified** | Primary development device, live-tested on **Apricity ROM** |
+| **Galaxy S10 / S10e / S10 5G** | `beyond1lte` / `beyond0lte` / `beyondx` | **Not built yet** | `sovr-oneui6` currently ships `beyond2lte` defconfig only |
+| **Stock One UI 4.1 / One UI 7+ ports** | Android 12 / Android 15–16 One UI | **Untested** | Not officially supported in v3.3 |
+| **AOSP / LineageOS (21/22/23)** | Custom AOSP ROMs | **Incompatible** | Requires `blk-crypto` / `dm-default-key` & `binderfs` (planned on a dedicated LineageOS branch) |
 
 > [!IMPORTANT]
-> **Tested & Verified Environment:**
-> - **Primary Target:** Tested and validated on **One UI 6.1.1** (Android 14 port ROMs, such as **Apricity ROM**) on the Galaxy S10+ (\eyond2lte\).
-> - **System Features Verified:** Wi-Fi 6, Bluetooth 5.0, rear MAX86915 optical sensor & LED driver, Cirrus Logic Madera Hi-Fi DAC, haptic motor (CS40L2X), camera subsystem (BSS_V02 / triple sensor array), fast charging, ultrasonic fingerprint (QBT2000), deep sleep, and KernelSU WebUI integration.
->
-> **Notice for Other ROMs (Stock One UI 4 / AOSP):**
-> - The codebase incorporates universal filesystem support (native EROFS, OverlayFS, FMP/Knox crypto alignments, and clean hypervisor hooks).
-> - While designed for broad architectural compatibility across Samsung stock One UI 4 (Android 12) and AOSP custom ROMs (LineageOS 21/22), builds under v3.2 have been extensively tuned and tested on modern One UI 6.1.1 ports.
-> - Usage on stock One UI 4 or AOSP is **experimental and subject to testing**. **Always create a full TWRP/OrangeFox backup of your \oot\ and \dtbo\ partitions prior to flashing.**
+> - **Verified hardware on One UI 6 (Apricity ROM):** Wi-Fi 6, Bluetooth, Cirrus Logic `CS47L93` Hi-Fi DAC & speaker/jack audio, USB-C audio, rear `MAX86915` RGB optical LED, camera subsystem, ultrasonic fingerprint, fast charging, deep sleep, SELinux `Enforcing`, and KernelSU-Next WebUI.
+> - **Always create a full backup of your `boot` partition in TWRP/OrangeFox before flashing.**
 
 ---
 
-## 📦 Kernel Variants: KSU vs. Non-KSU
+## 📦 Kernel Variants (v3.3)
 
-| Feature | 🛡️ KSU Variant (v3.2 Released) | 🔒 Non-KSU Variant (Planned) |
+| Feature | 🛡️ KSU Variant (`OneUI6`) | 🔒 Stock Clean (`OneUI6-NoKSU`) |
 | :--- | :---: | :---: |
-| **Target Audience** | Root power users, module developers, WebUI dashboard | Banking apps, Play Integrity purists, MDM enterprise |
-| **KernelSU-Next** | v3.4.2 (Code 33355) with manual hooks & embedded WebUI | Completely disabled (\CONFIG_KSU=n\) |
-| **Kernel Fingerprint** | \4.14.357-OpenELA+ELTS-SOVR-3.2-KSU\ | \4.14.357-OpenELA+ELTS-SOVR-3.2-NoKSU\ |
-| **Root Detection Surface** | Minimal (no dynamic tracepoints, \CONFIG_KPROBES=n\) | Zero (unmodified stock-like security boundaries) |
+| **Package** | `SOVR-Kernel-v3.3-OneUI6-beyond2lte.zip` | `SOVR-Kernel-v3.3-OneUI6-NoKSU-beyond2lte.zip` |
+| **Target Audience** | Root power users, modules, embedded WebUI | Banking apps, Play Integrity purists, non-root setups |
+| **KernelSU-Next** | v3.4.2 (manual hooks, zero kprobes) + `sovr_led` WebUI | Completely compiled out (`CONFIG_KSU=n`) |
+| **Kernel Fingerprint** | `4.14.357-OpenELA+ELTS-SOVR-3.3-KSU` | `4.14.357-OpenELA+ELTS-SOVR-3.3-NoKSU` |
 | **SELinux Mode** | Enforcing | Enforcing |
 
 ---
 
-## 🚀 Key Features & Architectural Enhancements (v3.2)
+## 🚀 Key Features & Architecture (v3.3)
 
-### 🔋 Energy Determinism & True Deep Sleep
-* **TASK_IDLE TrustZone Decoupling:** Backported \wait_event_idle\ and \wait_event_idle_timeout\ from upstream Linux. Patched Samsung TrustZone daemon kthreads (\	zdev\), shifting persistent sleeping threads out of \TASK_UNINTERRUPTIBLE\ (\D\) into \TASK_IDLE\. This permanently eliminates **~11 phantom load units** from \/proc/loadavg\ and allows CPU clusters to enter uninhibited C-states without scheduler jitter.
-* **In-Kernel Wakelock Blocker:** Dynamic, sysfs-controlled wakelock blocker located at \/sys/module/wakeup/parameters/blocked_wakelocks\. Eliminates persistent battery drains caused by abusive system wakeups (\wlan_rx_wake\, \wlan_ctrl_wake\, \wlan_wake\, \NETLINK\, \sensorhub_wake_lock\).
-* **Optimized Thermal Headroom:** Maintained cool idle thermals at ambient temperatures with rapid thermal dissipation.
+### 🔋 Exynos 9820 Stability, Scheduling & Energy Determinism
+* **Exynos HIU Deadlock Fix:** Bounded polling loops with safe timeouts and deferred Cluster Power Down (CPD) re-enable in `drivers/soc/samsung/exynos-hiu.c`, eliminating `sugov:6` and `pm_suspend` hangs under thermal/DVFS pressure.
+* **Devfreq & QoS Fixes:** Unbound `MIF`/`INT` `simpleinteractive` devfreq kthreads and timers from `CPU0` so bus scaling never stalls under heavy core-0 load, and fixed cross-cluster frequency limit leakage in `exynos-ufc.c`.
+* **TEO `cpuidle` Governor:** Backported upstream Linux **Timer Events Oriented (TEO)** governor as default (`HZ=300`) for deeper C-state residency and lower wakeup latency across the tri-cluster topology (`4x A55 + 2x A75 + 2x M4`).
+* **Tri-Cluster `schedutil` Tuning:** Unified rate limits across Samsung `freqvar` updates (`policy0` A55: `500/4000 µs`, `policy4` A75: `500/4000 µs`, `policy6` M4: `1000/3000 µs`).
+* **`TASK_IDLE` TrustZone Decoupling:** Backported `wait_event_idle` and moved sleeping `tzdev` kthreads from `TASK_UNINTERRUPTIBLE` (`D`) to `TASK_IDLE`, eliminating ~11 phantom loadavg units.
+* **In-Kernel Wakelock Blocker:** Dynamic sysfs blocker at `/sys/module/wakeup/parameters/blocked_wakelocks` to curb abusive background wakeups.
 
-### 🧠 Advanced Memory Subsystem (MGLRU)
-* **Multi-Gen LRU (MGLRU):** Enabled \CONFIG_LRU_GEN=y\ and \CONFIG_LRU_GEN_ENABLED=y\. Generational page tracking replaces legacy dual-list LRU algorithms, drastically lowering \kswapd\ CPU utilization and mitigating UI stutter under extreme memory pressure.
-* **Zero Swap Read-Ahead Latency:** Set \page_cluster = 0\ in \mm/swap.c\, fine-tuning swap I/O specifically for compressed ZRAM ZSTD. Eliminates unnecessary read-ahead amplification on compressed in-memory swap.
-* **Multi-Queue Storage Architecture:** Enforced \CONFIG_SCSI_MQ_DEFAULT=y\ and \CONFIG_DM_MQ_DEFAULT=y\ with the \mq-deadline\ I/O scheduler.
-* **Balanced I/O Read-Ahead:** Restored 128 KB storage read-ahead across block devices.
+### 🧠 Memory, Storage & Filesystems
+* **MGLRU + PSI + THP (`madvise`):** Enabled **Multi-Gen LRU** (`CONFIG_LRU_GEN=y`, `CONFIG_LRU_GEN_ENABLED=y`), **PSI**, and **Transparent Huge Pages in `madvise` mode** (`CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y`, with 3-arg `try_to_unmap` MGLRU compatibility) so ART, Chromium/WebView, and Scudo get lower TLB pressure without bloating small processes.
+* **ZRAM ZSTD & Zero Swap Readahead:** Defaulted ZRAM to **ZSTD** with `ZRAM_ENTROPY`, `ZRAM_WRITEBACK`, `page_cluster = 0`, and `QUEUE_FLAG_IO_STAT` disabled on `zram0` to eliminate swap accounting overhead.
+* **UFS 2.1 `blk-mq` & F2FS Tuning:** Enforced `blk-mq` with flash-tuned `mq-deadline` (`read_expire=100 ms`, `write_expire=1000 ms`, `writes_starved=4`), `CONFIG_BLK_WBT_MQ=y`, F2FS `DEFAULT_DISCARD_GRANULARITY=16` (64 KB), native **EROFS** (LZ4 + per-CPU kthreads), and **OverlayFS**.
+* **ARM64 Silicon Acceleration:** Enabled `ARM64_HW_AFDBM`, `ARM64_LSE_ATOMICS`, optimized `arch/arm64/lib/copy_page.S`, hardware **CRC32/CRC32C** (`crc32-arm64-ce`), AES-CE, SHA1/SHA2-CE, GHASH-CE, and ChaCha20-NEON.
 
-### 🛡️ Security Hardening & Root Stealth
-* **Neutron Clang 24 Compiler Hardening:** Integrated \-ftrivial-auto-var-init=zero\ (automatic zero-initialization of all stack variables) and \-fzero-call-used-regs=used-gpr\ (zeroing registers upon function return to dismantle ROP gadgets).
-* **Tracepoint Stealth:** Completely stripped \CONFIG_KPROBES\ to eliminate the primary dynamic binary hooking and root-detection attack surface exploited by enterprise banking/anti-cheat detectors.
-* **Unprivileged BPF & Dmesg Hardening:** Restricted unprivileged eBPF (\CONFIG_BPF_UNPRIV_DEFAULT_OFF=y\) and secured kernel logging (\CONFIG_SECURITY_DMESG_RESTRICT=y\).
-* **OEM Debloating:** Eliminated hot-path debugging overhead (\CONFIG_SCHED_DEBUG\, \CONFIG_DEBUG_ATOMIC_SLEEP\, Samsung storage loggers).
+### 🎵 Hi-Fi Audio & Hardware Subsystems
+* **Cirrus Logic CS47L93 (Madera) Hi-Fi DAC:** Enforced 0 dBFS digital ceiling (prevents DAC clipping at max volume), DAC High Performance Mode (`0408: 4041`), and upstream 2–3 ms reset timing with retry/DCVDD recovery to prevent `0xffff` SPI probe failures after warm TWRP reboots.
+* **USB-C External DAC Native DSD:** Backported UAC2 `dsd_raw` (`UAC2_FORMAT_TYPE_I_RAW_DATA`) detection and vendor quirks for modern USB-C Hi-Fi DACs.
+* **MAX86915 Rear RGB Optical LED & WebUI:** Sysfs interface (`/sys/class/leds/hrm_red`, `hrm_green`, `hrm_blue`), boot POST optical signature, and embedded Cyber-Dark **KernelSU WebUI** (`sovr_led`) for telemetry, LED controls, and wakelock status.
 
-### 🌐 Cyber-Dark WebUI Dashboard
-* **KernelSU Embedded WebUI:** Built-in responsive HTML5/JS control panel accessible directly from KernelSU Manager under the \sovr_led\ module.
-* **Features:** Live kernel telemetry, one-touch rear RGB LED animation triggers, brightness control, and wakelock blocker status monitoring.
+### 🌐 Networking
+* **Google BBR + FQ Pacing:** Defaulted TCP congestion control to **BBR** with Fair Queuing (`fq`) pacing, `tcp_fastopen=3`, `tcp_slow_start_after_idle=0`, Wi-Fi 6 socket buffer tuning, **SYN Cookies**, and `tcp_rfc1337=1`.
+* **In-Kernel WireGuard:** Native kernel-space VPN tunneling.
 
-### ⚡ Cutting-Edge Toolchain: Neutron Clang 24
-* **LLVM 24.0.0git Compiler:** Compiled with the latest **Neutron Clang 24** (glibc-patched, 2026 snapshot) featuring polyhedral loop optimizations, dead code elimination, and modern vectorization.
-* **Full LLVM Binutils:** Uses LLVM Integrated Assembler (\LLVM_IAS=1\), \llvm-ar\, \llvm-nm\, \llvm-objdump\, and \llvm-strip\ paired with GNU \objcopy\ for clean ARM64 ELF relocations.
-* **CPU Microarchitecture Tuning:** Targeted \-mcpu=exynos-m4+crypto\ and \rmv8.2-a\ scheduling for the 8nm tri-cluster layout (2x M4 Cheetah @ 2.73 GHz + 2x Cortex-A75 @ 2.31 GHz + 4x Cortex-A55 @ 1.95 GHz).
-* **Purge of 12 Obsolete CPU Erratas:** Cleaned out redundant silicon errata workarounds for Cortex-A55, A75, and M4 steppings not applicable to the Exynos 9820.
-* **Timer Overhead Reduction:** Disabled \ARM_ARCH_TIMER_OOL_WORKAROUND\ to avoid costly software trapping on system timer reads.
-
-### 🌐 High-Performance Networking
-* **BBR Congestion Control & FQ Pacing:** In-kernel Google BBR TCP algorithm paired with Fair Queuing (\q\) pacing for optimal packet flow and lower ping.
-* **Hardware eBPF JIT:** Active hardware packet filtering and system tracing.
-* **WireGuard In-Kernel:** Ultra-fast VPN tunneling directly in kernel space.
-
-### 💡 Hardware Subsystems & Hi-Fi Audio
-* **MAX86915 Rear RGB Optical Driver:** Sysfs interface (\/sys/class/leds/hrm_red\, \hrm_green\, \hrm_blue\) with analog PWM current control for the rear heart-rate sensor LED array.
-* **POST Hardware Boot Signature:** Hardware self-test optical animation during kernel boot initialization.
-* **Madera Audio Hi-Fi DAC:** Clamped digital audio ceiling at 128 (0 dBFS) on Cirrus Logic hardware, preventing DAC clipping and distortion at maximum volume.
+### 🛡️ Security Hardening & Vulnerability Patches
+* **Compiler & Linker Hardening:** Compiled with **Clang 23.1.5 + ThinLTO + `ld.lld`** (`-march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4`), `-ftrivial-auto-var-init=zero`, `-fzero-call-used-regs=used-gpr`, and **`CONFIG_TRIM_UNUSED_KSYMS=y`** (trimming exported kernel symbol tables by **99.99%**, down to 34 B).
+* **Memory & Execution Mitigations:** `CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y`, `CONFIG_SHUFFLE_PAGE_ALLOCATOR=y`, `CONFIG_SLAB_FREELIST_RANDOM=y`, `CONFIG_SLAB_FREELIST_HARDENED=y`, `CONFIG_RANDOMIZE_KSTACK_OFFSET_DEFAULT=y`, `CONFIG_HARDENED_USERCOPY=y`, `CONFIG_FORTIFY_SOURCE=y`, `CONFIG_CC_STACKPROTECTOR_STRONG=y`, `CONFIG_REFCOUNT_FULL=y`, `CONFIG_VMAP_STACK=y`, `CONFIG_DEBUG_WX=y` (verified zero `W+X` pages at boot), `CONFIG_STRICT_KERNEL_RWX=y`, `CONFIG_UNMAP_KERNEL_AT_EL0=y` (KPTI), and **`bpf_jit_harden=2`**.
+* **Attack Surface Reduction:** Disabled `/dev/mem` (`CONFIG_DEVMEM=n`), `CONFIG_AUDITSYSCALL=n` (keeping `CONFIG_AUDIT=y` for SELinux Enforcing AVC logs), `CONFIG_KPROBES=n`, `CONFIG_UPROBES=n`, `CONFIG_UPROBE_EVENTS=n`, `CONFIG_BPF_EVENTS=n`, `CONFIG_MAGIC_SYSRQ=n`, `CONFIG_NF_TABLES=n`, `CONFIG_USERFAULTFD=n`, and `CONFIG_USER_NS=n`; hardened sysctls (`kptr_restrict=4`, `dmesg_restrict=1`, `perf_event_paranoid=3`, `yama.ptrace_scope=1`).
+* **Post-EOL & Vendor CVE Backports (on top of OpenELA 4.14.357 ELTS):**
+  * **ARM Mali-G76 (`bv_r32p1`):** `CVE-2022-38181`, `CVE-2022-36449` (Project Zero #2327), `CVE-2023-26083`, `CVE-2023-4211`, `CVE-2023-6241`.
+  * **Linux Core / USB / HID / Net:** `CVE-2024-36971`, `CVE-2024-50302`, `CVE-2024-53104`, `CVE-2024-53150`, `CVE-2024-53197`, `CVE-2025-38352`, `CVE-2025-38617`.
+  * **Samsung `tzdev`:** Enforced `dma_buf->size` PFN bounds in `ion_fd2phys_v1.c` and overflow-safe `kcalloc()` in `tz_mem.c`.
 
 ---
 
 ## 📥 Installation Guide
 
 ### Prerequisites
-1. Unlocked Bootloader (Knox 0x1).
-2. Custom Recovery installed (**TWRP** or **OrangeFox**).
-3. **Mandatory:** Create a full backup of your current \oot\ and \dtbo\ partitions in recovery before proceeding.
+1. Unlocked Bootloader (Knox `0x1`).
+2. Custom Recovery (**TWRP** or **OrangeFox**).
+3. **Recommended:** Back up your current `boot` partition in Recovery before flashing.
 
 ### Recovery Installation (TWRP / OrangeFox)
-1. Download the ZIP matching your preference:
-   * **KernelSU Root:** \SOVR-Kernel-v3.2-OneUI6-beyond2lte.zip\
-2. Boot into Recovery mode (\Volume Up + Bixby + Power\ while connected to USB or PC).
-3. In Recovery, navigate to **Install** and select the downloaded ZIP.
-4. **Swipe to confirm flash**. AnyKernel3 will automatically patch your kernel and DTBO while retaining your existing ramdisk.
-5. Wipe Dalvik/ART Cache (optional, recommended).
-6. Reboot to System.
+1. Download the ZIP matching your preference and verify its `SHA-256` checksum:
+   * **With KernelSU-Next:** `SOVR-Kernel-v3.3-OneUI6-beyond2lte.zip`
+   * **Without KernelSU (Stock Clean):** `SOVR-Kernel-v3.3-OneUI6-NoKSU-beyond2lte.zip`
+2. Reboot into Recovery (`Volume Up + Bixby + Power` while connected via USB).
+3. Go to **Install** → select the downloaded ZIP → **Swipe to confirm flash**.
+   AnyKernel3 unpacks your existing `boot.img`, injects the SOVR `Image` while preserving your One UI 6 ramdisk, and flashes it back.
+4. Reboot to System.
 
 ---
 
 ## 🔨 Building From Source
 
 ### Toolchain Setup
-SOVR Kernel v3.2 requires Neutron Clang 24 and GNU AArch64 binutils:
+SOVR Kernel v3.3 builds with **Neutron / ClangBuiltLinux Clang 23.1.5** (`~/toolchains/neutron-latest`) and GNU AArch64 binutils (`aarch64-linux-gnu-`):
 
-\\\ash
-# Clone the repository
-git clone https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series.git -b main
+```bash
+git clone https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series.git -b sovr-oneui6
 cd SOVR-Kernel-S10-Series
-
-# Ensure Neutron Clang is installed in your toolchain path (e.g. ~/toolchains/neutron-latest)
-export PATH=~/toolchains/neutron-latest/bin:
-\\\
+```
 
 ### Build Commands
-\\\ash
-# Generate config for Galaxy S10+
+```bash
+# Generate .config for Galaxy S10+ (beyond2lte)
 ./build.sh config
 
-# Build kernel Image
-./build.sh build
-
-# Package into AnyKernel3 zip
-./build.sh package
-\\\
-
----
-
-## 📜 Version History
-
-<details>
-<summary><b>Click to expand Changelog (v1.0 ➔ v3.2)</b></summary>
-
-### v3.2 (Current)
-* **Multi-Gen LRU (MGLRU):** Enabled generational page reclamation (\CONFIG_LRU_GEN=y\, \CONFIG_LRU_GEN_ENABLED=y\) for reduced swap overhead and smoother UI multitasking.
-* **Energy Determinism (TASK_IDLE):** Backported \wait_event_idle\ and converted TrustZone \	zdev\ kthreads to \TASK_IDLE\, dropping phantom loadavg by ~11 points.
-* **In-Kernel Wakelock Blocker:** Dynamic sysfs control to suppress abusive background wakelocks (\wlan_rx_wake\, \NETLINK\, etc.).
-* **Multi-Queue & Zero Swap Latency:** Defaulted SCSI/DM to multi-queue (\mq-deadline\) and set \page_cluster = 0\ for instantaneous ZRAM decompression.
-* **Security & Stealth Hardening:** Added \-ftrivial-auto-var-init=zero\ and \-fzero-call-used-regs=used-gpr\; stripped \CONFIG_KPROBES\ to hide from dynamic root checkers.
-* **Cyber-Dark WebUI:** Embedded HTML5/JS control panel in KernelSU Manager for LED controls, telemetry, and wakelock monitoring.
-* **Repository Sanitation:** Vendored KernelSU-Next directly into the tree, removed submodule dependencies, and purged build objects from tracking.
-
-### v3.1
-* **Neutron Clang 24.0.0git:** Upgraded compiler toolchain with full LLVM integrated binutils (\llvm-ar\, \llvm-nm\, \llvm-objdump\, \llvm-strip\).
-* **Microarchitecture Tuning:** Targeted \-mcpu=exynos-m4+crypto\ pipeline optimizations.
-* **Purged 12 CPU Erratas:** Removed obsolete Cortex-A55, A75, and M4 errata workarounds and disabled \ARM_ARCH_TIMER_OOL_WORKAROUND\.
-* **Optimized Thermal Headroom:** Maintained 29°C–33°C cold idle thermals.
-
-### v3.0
-* **One UI 6.1.1 Port Support:** Kernel stability adjustments for Android 14 ports (Apricity ROM).
-* **KernelSU-Next v3.4.2:** Upgraded to code 33355 with manual hooks.
-* **Filesystem Enhancements:** Integrated EROFS with LZ4 decompression and OverlayFS.
-* **Scheduler & Memory Tuning:** Tuned tri-cluster EAS and enabled ZSTD compression on ZRAM.
-* **Rear Optical LED Subsystem:** Sysfs interface and boot POST signature.
-
-### v2.2
-* **Initial Architecture Split:** Dedicated profiles for One UI 4 and LineageOS.
-* **ZRAM ZSTD:** Defaulted swap algorithm to ZSTD.
-* **Display Sync Stabilization:** Resolved DSC slice synchronization issues.
-
-### v2.0 – v2.1
-* **OpenELA LTS 4.14.357:** Upgraded to upstream OpenELA Extended LTS tree.
-* **Hi-Fi DAC Fix:** Enforced 0 dBFS ceiling in Madera audio driver.
-* **UFS Multi-Queue:** Activated \lk-mq\ for storage subsystem.
-
-### v1.0 – v1.3
-* Initial public release with Proton Clang 13, AnyKernel3 packaging, WireGuard, and BBR.
-</details>
+# Compile Image and package AnyKernel3 ZIP automatically
+JOBS=$(nproc) ./build.sh
+```
 
 ---
 
 ## 🤝 Credits & Acknowledgements
 
-* **Linux Kernel & OpenELA Project** — For the upstream 4.14.y LTS source.
-* **Samsung Electronics** — For the base Exynos 9820 kernel sources.
-* **LineageOS Team (\linux4\, \Ivan_Meler\)** — For Exynos 9820 AOSP hardware enablement.
-* **osm0sis** — For the ubiquitous **AnyKernel3** deployment template.
-* **KernelSU-Next Team** — For the modern Android root solution.
-* **Neutron Toolchains** — For the LLVM Clang compiler suite.
-* **Apricity ROM Team** — For the Galaxy S10 One UI 6.1.1 port ecosystem.
+* **Linux Kernel & OpenELA Project** — Upstream `4.14.y` Extended LTS base.
+* **Samsung Electronics** — Exynos 9820 OSRC kernel sources.
+* **osm0sis** — **AnyKernel3** deployment framework.
+* **KernelSU-Next Team** — Modern kernel-based Android root solution.
+* **Neutron Toolchains / ClangBuiltLinux** — LLVM/Clang compiler suite.
+* **Apricity ROM Team** — Galaxy S10 One UI 6.1.1 port ecosystem.
 
 ---
 
 ## 📄 License & Source Compliance
 
-This project is licensed under the terms of the **GNU General Public License version 2 (GPL-2.0)** in accordance with the Linux Kernel license requirements. Full source code is publicly accessible at [GitHub](https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series).
+Licensed under the **GNU General Public License v2.0 (GPL-2.0)** in accordance with Linux Kernel licensing requirements. Full commit history and build configurations are publicly auditable at [SOVR-Kernel-S10-Series](https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series).
 
 **Crafted with precision by [SOVR Technologies](https://github.com/SOVR-Technologies).**
