@@ -915,6 +915,14 @@ int kbase_mem_flags_change(struct kbase_context *kctx, u64 gpu_addr, unsigned in
 	if (kbase_is_region_invalid_or_free(reg))
 		goto out_unlock;
 
+	/*
+	 * CVE-2022-38181: disallow flag changes on allocations that have
+	 * NO_USER_FREE set (e.g. JIT memory), which could otherwise be
+	 * marked evictable and freed out-of-order by the shrinker (UAF).
+	 */
+	if (reg->flags & KBASE_REG_NO_USER_FREE)
+		goto out_unlock;
+
 	/* Is the region being transitioning between not needed and needed? */
 	prev_needed = (KBASE_REG_DONT_NEED & reg->flags) == KBASE_REG_DONT_NEED;
 	new_needed = (BASE_MEM_DONT_NEED & flags) == BASE_MEM_DONT_NEED;
@@ -2400,6 +2408,13 @@ static vm_fault_t kbase_cpu_vm_fault(struct vm_fault *vmf)
 	map_start_pgoff = vma->vm_pgoff - map->region->start_pfn;
 
 	kbase_gpu_vm_lock(map->kctx);
+	/*
+	 * Disallow CPU page faults on imported user_buf mappings to prevent
+	 * stale VM_PFNMAP PTEs surviving user_buf unpin (CVE-2022-36449).
+	 */
+	if (map->alloc->type == KBASE_MEM_TYPE_IMPORTED_USER_BUF)
+		goto exit;
+
 	if (unlikely(map->region->cpu_alloc->type == KBASE_MEM_TYPE_ALIAS)) {
 		struct kbase_aliased *aliased =
 		      get_aliased_alloc(vma, map->region, &map_start_pgoff, 1);
@@ -3145,6 +3160,7 @@ static void kbasep_os_process_page_usage_drain(struct kbase_context *kctx)
 	kbasep_add_mm_counter(mm, MM_FILEPAGES, -pages);
 	spin_unlock(&mm->page_table_lock);
 #endif
+	mmdrop(mm);
 }
 
 static void kbase_special_vm_close(struct vm_area_struct *vma)
@@ -3161,6 +3177,9 @@ static const struct vm_operations_struct kbase_vm_special_ops = {
 
 static int kbase_tracking_page_setup(struct kbase_context *kctx, struct vm_area_struct *vma)
 {
+	if (vma_pages(vma) != 1)
+		return -EINVAL;
+
 	/* check that this is the only tracking page */
 	spin_lock(&kctx->mm_update_lock);
 	if (rcu_dereference_protected(kctx->process_mm, lockdep_is_held(&kctx->mm_update_lock))) {
@@ -3168,6 +3187,7 @@ static int kbase_tracking_page_setup(struct kbase_context *kctx, struct vm_area_
 		return -EFAULT;
 	}
 
+	mmgrab(current->mm);
 	rcu_assign_pointer(kctx->process_mm, current->mm);
 
 	spin_unlock(&kctx->mm_update_lock);

@@ -18,6 +18,7 @@
 #include <linux/io.h>
 #include <linux/kthread.h>
 #include <linux/delay.h>
+#include <linux/sched/clock.h>
 #include <linux/debug-snapshot.h>
 
 #include <soc/samsung/exynos-cpupm.h>
@@ -33,17 +34,18 @@ atomic_t hiu_normdvfs_req = ATOMIC_INIT(0);
 static void hiu_stats_create_table(struct cpufreq_policy *policy);
 
 #define POLL_PERIOD 100
+#define HIU_POLL_TIMEOUT_NS (50ULL * NSEC_PER_MSEC)
 
 /****************************************************************/
 /*			HIU HELPER FUNCTION			*/
 /****************************************************************/
-static unsigned int hiu_get_freq_level(unsigned int freq)
+static int hiu_get_freq_level(unsigned int freq)
 {
 	int level;
 	struct hiu_stats *stats = data->stats;
 
-	if (unlikely(!stats))
-		return 0;
+	if (unlikely(!stats || !stats->freq_table))
+		return -ENODEV;
 
 	for (level = 0; level < stats->last_level; level++)
 		if (stats->freq_table[level] == freq)
@@ -97,18 +99,22 @@ static void hiu_control_mailbox(int enable)
 
 static void hiu_set_limit_dvfs(unsigned int freq)
 {
-	unsigned int level;
+	int level;
 
 	level = hiu_get_freq_level(freq);
+	if (level < 0)
+		return;
 
 	hiu_update_reg(HIUTOPCTL2, LIMITDVFS_MASK, LIMITDVFS_SHIFT, level);
 }
 
 static void hiu_set_tb_dvfs(unsigned int freq)
 {
-	unsigned int level;
+	int level;
 
 	level = hiu_get_freq_level(freq);
+	if (level < 0)
+		return;
 
 	hiu_update_reg(HIUTBCTL, TBDVFS_MASK, TBDVFS_SHIFT, level);
 }
@@ -230,10 +236,21 @@ static void hiu_mailbox_err_handler(void)
 
 static bool check_hiu_req_freq_updated(unsigned int req_freq)
 {
-	unsigned int cur_level, cur_freq;
+	unsigned int cur_level, cur_freq, idx;
+	struct hiu_stats *stats = data->stats;
+
+	if (unlikely(!stats || !stats->freq_table))
+		return false;
 
 	cur_level = hiu_get_act_dvfs();
-	cur_freq = data->stats->freq_table[cur_level - data->level_offset];
+	if (cur_level < data->level_offset)
+		return false;
+
+	idx = cur_level - data->level_offset;
+	if (idx >= stats->last_level)
+		return false;
+
+	cur_freq = stats->freq_table[idx];
 
 	return cur_freq == req_freq;
 }
@@ -251,7 +268,8 @@ static bool check_hiu_need_register_restore(void)
 
 static int request_dvfs_on_sr0(unsigned int req_freq)
 {
-	unsigned int val, level, budget;
+	unsigned int val;
+	int level, budget;
 
 	/* Get dvfs level */
 	level = hiu_get_freq_level(req_freq);
@@ -309,9 +327,35 @@ static int hiu_set_bl_tbpwr_thresholds(void)
 /*			     HIU API				*/
 /****************************************************************/
 static void __exynos_hiu_update_data(struct cpufreq_policy *policy);
+static int hiu_wait_polling_done(unsigned int req_freq)
+{
+	u64 start = sched_clock();
+
+	while (!check_hiu_normal_req_done(req_freq) &&
+	       !check_hiu_mailbox_err_pending()) {
+		if (sched_clock() - start >= HIU_POLL_TIMEOUT_NS) {
+			pr_warn_ratelimited("exynos-hiu: polling timeout req=%u cur=%u act=%u ctl1=0x%x ctl2=0x%x\n",
+					    req_freq, data->cur_freq, hiu_get_act_dvfs(),
+					    __raw_readl(data->base + HIUTOPCTL1),
+					    __raw_readl(data->base + HIUTOPCTL2));
+			return -ETIMEDOUT;
+		}
+		usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
+	}
+
+	if (check_hiu_mailbox_err_pending()) {
+		hiu_mailbox_err_handler();
+		BUG_ON(1);
+	}
+
+	clear_hiu_sr1_irq_pending();
+	return 0;
+}
+
 int exynos_hiu_set_freq(unsigned int id, unsigned int req_freq)
 {
 	bool cpd_blocked_changed = false;
+	int ret = -EIO;
 
 	if (unlikely(!data))
 		return -ENODEV;
@@ -324,19 +368,15 @@ int exynos_hiu_set_freq(unsigned int id, unsigned int req_freq)
 
 	/*
 	 * If HIU H/W communicates with ACPM depending on middle core's p-state,
-	 * there might be ITMON error due to big core's cpd and releated register access at the same time
-	 * These codes below prevent that case.
+	 * there might be ITMON error due to big core's cpd and related register
+	 * access at the same time. Disable CPD before touching HIU and only
+	 * re-enable it after the request completes.
 	 */
 	if (req_freq >= data->boost_threshold && !data->cpd_blocked) {
 		data->cpd_blocked = true;
 		cpd_blocked_changed = true;
 
 		disable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
-	} else if (req_freq < data->boost_threshold && data->cpd_blocked) {
-		data->cpd_blocked = false;
-		cpd_blocked_changed = true;
-
-		enable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
 	}
 
 	/* In interrupt mode, need to set normal dvfs request flag */
@@ -349,18 +389,17 @@ int exynos_hiu_set_freq(unsigned int id, unsigned int req_freq)
 
 	dbg_snapshot_printk("HIU_enter:%u->%u\n", data->cur_freq, req_freq);
 	if (data->operation_mode == POLLING_MODE) {
-		while (!check_hiu_normal_req_done(req_freq) &&
-			!check_hiu_mailbox_err_pending())
-			usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
-
-		if (check_hiu_mailbox_err_pending()) {
-			hiu_mailbox_err_handler();
-			BUG_ON(1);
-		}
-
-		clear_hiu_sr1_irq_pending();
+		ret = hiu_wait_polling_done(req_freq);
+		if (ret)
+			goto fail_request_on_sr0;
 	} else if (data->operation_mode == INTERRUPT_MODE) {
-		wait_event(data->normdvfs_wait, data->normdvfs_done);
+		if (!wait_event_timeout(data->normdvfs_wait, data->normdvfs_done,
+					msecs_to_jiffies(50))) {
+			atomic_dec_if_positive(&hiu_normdvfs_req);
+			pr_warn_ratelimited("exynos-hiu: wait timeout req=%u\n", req_freq);
+			ret = -ETIMEDOUT;
+			goto fail_request_on_sr0;
+		}
 
 		data->normdvfs_done = false;
 	}
@@ -368,23 +407,24 @@ int exynos_hiu_set_freq(unsigned int id, unsigned int req_freq)
 
 	data->cur_freq = req_freq;
 
+	if (req_freq < data->boost_threshold && data->cpd_blocked) {
+		data->cpd_blocked = false;
+		enable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
+	}
+
 	pr_debug("exynos-hiu: set REQDVFS to HIU : %ukHz\n", req_freq);
 
 	return 0;
 
 fail_request_on_sr0:
-	if (cpd_blocked_changed) {
-		if (data->cpd_blocked)
-			enable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
-		else
-			disable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
-
-		data->cpd_blocked = !data->cpd_blocked;
+	if (cpd_blocked_changed && data->cpd_blocked) {
+		data->cpd_blocked = false;
+		enable_power_mode(cpumask_any(&data->cpus), POWERMODE_TYPE_CLUSTER);
 	}
 
 	dbg_snapshot_printk("HIU_request_on_sr0_fail:%ukHz\n", req_freq);
 
-	return -EIO;
+	return ret;
 }
 
 int exynos_hiu_get_freq(unsigned int id)
@@ -422,20 +462,37 @@ unsigned int exynos_pstate_get_boost_freq(int cpu)
 
 static bool check_hiu_act_freq_changed(void)
 {
-	unsigned int act_freq, level;
+	unsigned int act_freq, level, idx;
 	struct hiu_stats *stats = data->stats;
 
+	if (unlikely(!stats || !stats->freq_table))
+		return false;
+
 	level = hiu_get_act_dvfs();
-	act_freq = stats->freq_table[level - data->level_offset];
+	if (level < data->level_offset)
+		return false;
+
+	idx = level - data->level_offset;
+	if (idx >= stats->last_level)
+		return false;
+
+	act_freq = stats->freq_table[idx];
 
 	return data->cur_freq != act_freq;
 }
 
 static void exynos_hiu_work(struct work_struct *work)
 {
+	u64 start = sched_clock();
+
 	/* To do if needed */
-	while (!check_hiu_act_freq_changed())
+	while (!check_hiu_act_freq_changed()) {
+		if (sched_clock() - start >= HIU_POLL_TIMEOUT_NS) {
+			pr_warn_ratelimited("exynos-hiu: work polling timeout\n");
+			break;
+		}
 		usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
+	}
 
 	data->normdvfs_done = true;
 	wake_up(&data->normdvfs_wait);
@@ -483,17 +540,7 @@ static void hiu_dummy_request(unsigned int dummy_freq)
 	request_dvfs_on_sr0(dummy_freq);
 
 	if (data->operation_mode == POLLING_MODE) {
-		while (!check_hiu_normal_req_done(dummy_freq) &&
-			!check_hiu_mailbox_err_pending())
-			usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
-
-		if (check_hiu_mailbox_err_pending()) {
-			hiu_mailbox_err_handler();
-			BUG_ON(1);
-		}
-
-		clear_hiu_sr1_irq_pending();
-
+		hiu_wait_polling_done(dummy_freq);
 	} else if (data->operation_mode == INTERRUPT_MODE) {
 		mutex_unlock(&data->lock);
 		wait_event(data->normdvfs_wait, data->normdvfs_done);

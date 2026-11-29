@@ -9,6 +9,11 @@ endif
 ifeq ($(CC_NO_CLANG), 1)
 CFLAGS_fmp_fips_selftest.o = -fno-merge-constants
 endif
+ifdef CONFIG_LTO_CLANG
+KBUILD_CFLAGS := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS))
+KBUILD_CFLAGS_KERNEL := $(filter-out $(lto-flags) -flto=thin -flto -fsplit-lto-unit -ffunction-sections -fdata-sections,$(KBUILD_CFLAGS_KERNEL))
+endif
+
 obj-$(CONFIG_EXYNOS_FMP_FIPS) += first_file.o
 obj-$(CONFIG_EXYNOS_FMP) += fmp.o fmp_test.o
 obj-$(CONFIG_EXYNOS_FMP_FIPS) += fmp_fips_main.o fmp_fips_fops.o fmp_fips_selftest.o \

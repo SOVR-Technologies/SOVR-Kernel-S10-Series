@@ -35,7 +35,7 @@ LDFLAGS_vmlinux	+= --fix-cortex-a53-843419
 else
   ifeq ($(ld-name),gold)
 # Pass --no-fix-cortex-a53-843419 to ensure the erratum fix is disabled
-LDFLAGS	+= --no-fix-cortex-a53-843419
+LDFLAGS	+= $(call ld-option, --no-fix-cortex-a53-843419)
   endif
 endif
 
@@ -64,21 +64,16 @@ $(warning Detected assembler with broken .inst; disassembly will be unreliable)
   endif
 endif
 
+KBUILD_CFLAGS	+= -mgeneral-regs-only
+
 ifeq ($(cc-name),clang)
-# This is a workaround for https://bugs.llvm.org/show_bug.cgi?id=30792.
-# TODO: revert when this is fixed in LLVM.
-KBUILD_CFLAGS	+= -mno-implicit-float
 KBUILD_CFLAGS	+= $(call cc-option,-mstrict-align)
-# SOVR Silicon Unlock: ARMv8.2-A + Samsung Exynos M4 Pipeline Tuning + LLVM Auto-Vectorization
+# SOVR Silicon Unlock: ARMv8.2-A + Samsung Exynos M4 Pipeline Tuning
 KBUILD_CFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16 -mtune=exynos-m4
-KBUILD_CFLAGS	+= $(call cc-option,-fvectorize)
-KBUILD_CFLAGS	+= $(call cc-option,-fslp-vectorize)
 # SOVR Memory Hardening: Zero-init stack variables & wipe caller-saved GPRs on return
 KBUILD_CFLAGS	+= $(call cc-option,-ftrivial-auto-var-init=zero)
 KBUILD_CFLAGS	+= $(call cc-option,-fzero-call-used-regs=used-gpr)
 KBUILD_AFLAGS	+= -march=armv8.2-a+crypto+crc+rcpc+dotprod+fp16
-else
-KBUILD_CFLAGS	+= -mgeneral-regs-only
 endif
 KBUILD_CFLAGS	+= $(lseinstr) $(brokengasinst)
 KBUILD_CFLAGS	+= -fno-asynchronous-unwind-tables
@@ -93,22 +88,20 @@ ifeq ($(CONFIG_CPU_BIG_ENDIAN), y)
 KBUILD_CPPFLAGS	+= -mbig-endian
 CHECKFLAGS	+= -D__AARCH64EB__
 AS		+= -EB
-LD		+= -EB
 ifeq ($(ld-name),gold)
-LDFLAGS		+= -maarch64_elf64_be_vec
+LDFLAGS		+= -EB -maarch64_elf64_be_vec
 else
-LDFLAGS		+= -maarch64linuxb
+LDFLAGS		+= -EB $(call ld-option, -maarch64elfb, -maarch64linuxb)
 endif
 UTS_MACHINE	:= aarch64_be
 else
 KBUILD_CPPFLAGS	+= -mlittle-endian
 CHECKFLAGS	+= -D__AARCH64EL__
 AS		+= -EL
-LD		+= -EL
 ifeq ($(ld-name),gold)
-LDFLAGS		+= -maarch64_elf64_le_vec
+LDFLAGS		+= -EL -maarch64_elf64_le_vec
 else
-LDFLAGS		+= -maarch64linux
+LDFLAGS		+= -EL $(call ld-option, -maarch64elf, -maarch64linux)
 endif
 UTS_MACHINE	:= aarch64
 endif
@@ -118,9 +111,15 @@ CHECKFLAGS	+= -D__aarch64__ -m64
 ifeq ($(CONFIG_ARM64_MODULE_CMODEL_LARGE), y)
 KBUILD_CFLAGS_MODULE	+= -mcmodel=large
 ifeq ($(CONFIG_LTO_CLANG), y)
-# Code model is not stored in LLVM IR, so we need to pass it also to LLVMgold
-LDFLAGS		+= -plugin-opt=-code-model=large
+# Code model is not stored in LLVM IR, so we need to pass it also to LLVMgold/LLD
+KBUILD_LDFLAGS_MODULE	+= -plugin-opt=-code-model=large
 endif
+endif
+
+ifeq ($(CONFIG_LTO_CLANG), y)
+# Clang omits target-features on outlined .inline helpers under LTO,
+# which otherwise lets LTO codegen emit NEON/FP instructions in kernel code.
+LDFLAGS		+= -plugin-opt=-mattr=+v8.2a,+crc,+lse,+ras,+rcpc,+strict-align,-fp-armv8,-neon
 endif
 
 ifeq ($(CONFIG_ARM64_MODULE_PLTS),y)

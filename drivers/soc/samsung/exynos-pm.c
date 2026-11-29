@@ -34,6 +34,7 @@
  */
 #define EXYNOS_PMU_EINT_WAKEUP_MASK	0x060C
 #define EXYNOS_PMU_EINT_WAKEUP_MASK2	0x061C
+#define EXYNOS_PMU_FSYS0A_STATUS	0x2204
 
 extern u32 exynos_eint_to_pin_num(int eint);
 #define EXYNOS_EINT_PEND(b, x)      ((b) + 0xA00 + (((x) >> 3) * 4))
@@ -288,6 +289,23 @@ static int exynos_pm_syscore_suspend(void)
 	if (pm_info->usbl2_suspend_available) {
 		if (!IS_ERR_OR_NULL(pm_info->usb_is_connect))
 			pm_info->is_usbl2_suspend = !!pm_info->usb_is_connect();
+	}
+
+	if (pm_info->is_usbl2_suspend || pm_dbg->test_usbl2_suspend) {
+		unsigned int fsys0a_stat = 0;
+
+		/*
+		 * SYS_SLEEP_USBL2 directly writes to CMU_FSYS0A registers (0x10A00100).
+		 * If pd-fsys0a is powered OFF (e.g. 10c00000.usb is runtime suspended),
+		 * accessing CMU_FSYS0A triggers an interconnect SLVERR and a fatal SError panic!
+		 * Fall back to standard SYS_SLEEP if pd-fsys0a is not powered ON.
+		 */
+		if (exynos_pmu_read(EXYNOS_PMU_FSYS0A_STATUS, &fsys0a_stat) || !(fsys0a_stat & 1)) {
+			pr_info("%s %s: pd-fsys0a is off (status=0x%x), bypass usbl2 suspend\n",
+				EXYNOS_PM_PREFIX, __func__, fsys0a_stat);
+			pm_info->is_usbl2_suspend = false;
+			pm_dbg->test_usbl2_suspend = 0;
+		}
 	}
 
 	if (pm_info->is_usbl2_suspend || pm_dbg->test_usbl2_suspend) {

@@ -634,6 +634,10 @@ int dwc3_event_buffers_setup(struct dwc3 *dwc)
 	if (!dwc->ev_buf)
 		return 0;
 
+	if (pm_runtime_status_suspended(dwc->dev) ||
+	    (dwc->dev->parent && pm_runtime_status_suspended(dwc->dev->parent)))
+		return 0;
+
 	evt = dwc->ev_buf;
 	if (evt == NULL) {
 		dev_err(dwc->dev, "Event buffer is NULL!!!\n");
@@ -657,6 +661,10 @@ void dwc3_event_buffers_cleanup(struct dwc3 *dwc)
 	u32				reg;
 
 	if (!dwc->ev_buf)
+		return;
+
+	if (pm_runtime_status_suspended(dwc->dev) ||
+	    (dwc->dev->parent && pm_runtime_status_suspended(dwc->dev->parent)))
 		return;
 	/*
 	 * Exynos platforms may not be able to access event buffer if the
@@ -1811,6 +1819,8 @@ static int dwc3_suspend_common(struct dwc3 *dwc)
 		spin_lock_irqsave(&dwc->lock, flags);
 		dwc3_gadget_suspend(dwc);
 		spin_unlock_irqrestore(&dwc->lock, flags);
+		if (dwc->irq_gadget)
+			synchronize_irq(dwc->irq_gadget);
 		break;
 	case USB_DR_MODE_OTG:
 		dwc3_event_buffers_cleanup(dwc);
@@ -1868,6 +1878,13 @@ static int dwc3_suspend(struct device *dev)
 	int		ret;
 
 	pr_info("[%s]\n", __func__);
+
+	if (pm_runtime_status_suspended(dev) ||
+	    (dev->parent && pm_runtime_status_suspended(dev->parent))) {
+		pr_info("[%s] device or parent is runtime suspended, skipping\n", __func__);
+		return 0;
+	}
+
 	ret = dwc3_suspend_common(dwc);
 	if (ret)
 		return ret;
@@ -1883,6 +1900,13 @@ static int dwc3_resume(struct device *dev)
 	int		ret;
 
 	pr_info("[%s]\n", __func__);
+
+	if (pm_runtime_status_suspended(dev) ||
+	    (dev->parent && pm_runtime_status_suspended(dev->parent))) {
+		pr_info("[%s] device or parent is runtime suspended, skipping\n", __func__);
+		return 0;
+	}
+
 	pinctrl_pm_select_default_state(dev);
 
 	ret = dwc3_resume_common(dwc);

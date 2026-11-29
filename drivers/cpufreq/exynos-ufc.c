@@ -119,7 +119,7 @@ static ssize_t store_cpufreq_min_limit(struct kobject *kobj,
 	struct exynos_cpufreq_domain *domain;
 	int input, scale = -1;
 	unsigned int freq;
-	unsigned int req_limit_freq, req_last_freq;
+	unsigned int req_limit_freq = 0, req_last_freq = 0;
 	bool set_max = false;
 	bool set_limit = false;
 	int index = 0;
@@ -274,7 +274,7 @@ static ssize_t store_cpufreq_min_limit_wo_boost(struct kobject *kobj,
 	struct exynos_cpufreq_domain *domain;
 	int input, scale = -1;
 	unsigned int freq;
-	unsigned int req_limit_freq;
+	unsigned int req_limit_freq = 0;
 	bool set_max = false;
 	bool set_limit = false;
 	int index = 0;
@@ -484,7 +484,7 @@ static void cpufreq_max_limit_update(int input_freq)
 	int scale = -1;
 	unsigned int freq;
 	bool set_max = false;
-	unsigned int req_limit_freq;
+	unsigned int req_limit_freq = 0;
 	bool set_limit = false;
 	int index = 0;
 	struct cpumask mask;

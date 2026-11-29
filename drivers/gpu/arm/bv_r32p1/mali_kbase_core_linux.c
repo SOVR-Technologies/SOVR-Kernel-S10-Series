@@ -24,6 +24,7 @@
 #include <gpu/mali_kbase_gpu_regmap.h>
 #include <mali_kbase_gator.h>
 #include <mali_kbase_mem_linux.h>
+#include <linux/capability.h>
 #ifdef CONFIG_MALI_DEVFREQ
 #include <linux/devfreq.h>
 #include <backend/gpu/mali_kbase_devfreq.h>
@@ -1115,6 +1116,9 @@ static int kbase_api_get_context_id(struct kbase_context *kctx,
 static int kbase_api_tlstream_acquire(struct kbase_context *kctx,
 		struct kbase_ioctl_tlstream_acquire *acquire)
 {
+	if (!capable(CAP_SYS_ADMIN))
+		return -EPERM;
+
 	return kbase_timeline_io_acquire(kctx->kbdev, acquire->flags);
 }
 

@@ -88,9 +88,12 @@ case "$ACTION" in
             CC="${CCACHE}clang" \
             HOSTCC="${CCACHE}clang" \
             HOSTCXX="${CCACHE}clang++" \
+            LD=ld.lld \
             AR=llvm-ar \
             NM=llvm-nm \
+            OBJCOPY=llvm-objcopy \
             OBJDUMP=llvm-objdump \
+            OBJSIZE=llvm-size \
             STRIP=llvm-strip \
             CLANG_TRIPLE="aarch64-linux-gnu-" \
             CROSS_COMPILE="aarch64-linux-gnu-" \

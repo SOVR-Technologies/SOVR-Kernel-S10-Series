@@ -1129,6 +1129,13 @@ void run_posix_cpu_timers(struct task_struct *tsk)
 	WARN_ON_ONCE(!irqs_disabled());
 
 	/*
+	 * Avoid firing timers for an exiting task past exit_notify(),
+	 * preventing a UAF race with posix_cpu_timer_del() (CVE-2025-38352).
+	 */
+	if (tsk->exit_state)
+		return;
+
+	/*
 	 * The fast path checks that there are no expired thread or thread
 	 * group timers.  If that's so, just return.
 	 */

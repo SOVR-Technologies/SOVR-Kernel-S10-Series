@@ -139,3 +139,20 @@ security/samsung/defex_lsm/pack_rules
 # Samsung RKP/CFP temporary files
 scripts/rkp_cfp/tmp/
 
+
+#
+# SOVR build outputs & generated artifacts
+#
+/out/
+/include/config/
+/include/generated/
+/arch/*/include/generated/
+/anykernel3/Image
+/.thinlto-cache/
+modules.order
+*.reverse.dts
+*.tmp
+*~
+*.pyc
+__pycache__/
+*.symversions

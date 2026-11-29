@@ -2098,8 +2098,15 @@ out:
 		break;
 	case BLK_STS_RESOURCE:
 		if (atomic_read(&sdev->device_busy) == 0 &&
-		    !scsi_device_blocked(sdev))
-			blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);
+		    !scsi_device_blocked(sdev)) {
+			unsigned long delay = SCSI_QUEUE_DELAY;
+
+			if (sdev->sdev_state == SDEV_QUIESCE &&
+			    !(req->rq_flags & RQF_PREEMPT))
+				delay = 100;
+
+			blk_mq_delay_run_hw_queue(hctx, delay);
+		}
 		break;
 	default:
 		if (unlikely(!scsi_device_online(sdev)))

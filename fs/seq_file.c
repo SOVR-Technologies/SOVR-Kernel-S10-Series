@@ -676,45 +676,64 @@ void seq_puts(struct seq_file *m, const char *s)
 }
 EXPORT_SYMBOL(seq_puts);
 
-/*
- * A helper routine for putting decimal numbers without rich format of printf().
+/**
+ * seq_put_decimal_ull_width - A helper routine for putting decimal numbers
+ *			       without rich format of printf().
  * only 'unsigned long long' is supported.
+ * @m: seq_file identifying the buffer to which data should be written
+ * @delimiter: a string which is printed before the number
+ * @num: the number
+ * @width: a minimum field width
+ *
  * This routine will put strlen(delimiter) + number into seq_file.
  * This routine is very quick when you show lots of numbers.
  * In usual cases, it will be better to use seq_printf(). It's easier to read.
  */
-void seq_put_decimal_ull(struct seq_file *m, const char *delimiter,
-			 unsigned long long num)
+void seq_put_decimal_ull_width(struct seq_file *m, const char *delimiter,
+			       unsigned long long num, unsigned int width)
 {
 	int len;
 
 	if (m->count + 2 >= m->size) /* we'll write 2 bytes at least */
 		goto overflow;
 
-	len = strlen(delimiter);
+	len = delimiter ? strlen(delimiter) : 0;
 	if (m->count + len >= m->size)
 		goto overflow;
 
 	memcpy(m->buf + m->count, delimiter, len);
 	m->count += len;
 
-	if (m->count + 1 >= m->size)
+	if (!width)
+		width = 1;
+
+	if (m->count + width >= m->size)
 		goto overflow;
 
-	if (num < 10) {
-		m->buf[m->count++] = num + '0';
-		return;
-	}
-
-	len = num_to_str(m->buf + m->count, m->size - m->count, num);
+	len = num_to_str(m->buf + m->count, m->size - m->count - 1, num);
 	if (!len)
 		goto overflow;
+
+	if (len < width) {
+		int pad = width - len;
+
+		memmove(m->buf + m->count + pad, m->buf + m->count, len);
+		memset(m->buf + m->count, ' ', pad);
+		len = width;
+	}
 
 	m->count += len;
 	return;
 
 overflow:
 	seq_set_overflow(m);
+}
+EXPORT_SYMBOL(seq_put_decimal_ull_width);
+
+void seq_put_decimal_ull(struct seq_file *m, const char *delimiter,
+			 unsigned long long num)
+{
+	return seq_put_decimal_ull_width(m, delimiter, num, 0);
 }
 EXPORT_SYMBOL(seq_put_decimal_ull);
 

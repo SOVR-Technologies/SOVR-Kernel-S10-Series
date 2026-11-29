@@ -224,8 +224,7 @@ static int devfreq_simple_interactive_func(struct devfreq *df,
 			data->freq_timer.expires > jiffies) {
 		*freq = df->previous_freq;
 		if (!timer_pending(&data->freq_timer))
-			/* timer is bound to cpu0 */
-			add_timer_on(&data->freq_timer, BOUND_CPU_NUM);
+			add_timer(&data->freq_timer);
 
 		goto out;
 	} else if (timer_pending(&data->freq_timer)) {
@@ -357,11 +356,9 @@ static int devfreq_simple_interactive_register_notifier(struct devfreq *df)
 		add_timer(&data->freq_timer);
 		data->freq_slack_timer.expires = jiffies +
 			msecs_to_jiffies(data->alt_data.hold_sample_time);
-		add_timer_on(&data->freq_slack_timer, BOUND_CPU_NUM);
+		add_timer(&data->freq_slack_timer);
 	}
 
-#else
-	kthread_bind(data->change_freq_task, BOUND_CPU_NUM);
 #endif
 
 	wake_up_process(data->change_freq_task);

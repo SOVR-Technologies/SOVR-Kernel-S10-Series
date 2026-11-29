@@ -4,3 +4,8 @@
 *.csp
 *.dsp
 ihex2fw
+
+# Static vendor firmware binaries required by in-tree drivers (not build artifacts)
+!npu/NPU.bin
+!tsp_sec/*.bin
+!key_stm/*.fw

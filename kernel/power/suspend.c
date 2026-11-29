@@ -551,7 +551,9 @@ int suspend_devices_and_enter(suspend_state_t state)
 
 	suspend_console();
 	suspend_test_start();
+	s3c2410wdt_suspend_keepalive();
 	error = dpm_suspend_start(PMSG_SUSPEND);
+	s3c2410wdt_suspend_keepalive();
 	if (error) {
 		pr_err("Some devices failed to suspend, or early wake event detected\n");
 		log_suspend_abort_reason("Some devices failed to suspend, or early wake event detected");

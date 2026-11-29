@@ -18,6 +18,7 @@
 #include <linux/io.h>
 #include <linux/kthread.h>
 #include <linux/delay.h>
+#include <linux/sched/clock.h>
 
 #include <soc/samsung/exynos-cpupm.h>
 
@@ -30,6 +31,7 @@ static struct exynos_hiu_data *data;
 static void hiu_stats_create_table(struct cpufreq_policy *policy);
 
 #define POLL_PERIOD 100
+#define HIU_POLL_TIMEOUT_NS (50ULL * NSEC_PER_MSEC)
 
 /****************************************************************/
 /*			HIU HELPER FUNCTION			*/
@@ -236,10 +238,21 @@ static void hiu_mailbox_err_handler(void)
 
 static bool check_hiu_req_freq_updated(unsigned int req_freq)
 {
-	unsigned int cur_level, cur_freq;
+	unsigned int cur_level, cur_freq, idx;
+	struct hiu_stats *stats = data->stats;
+
+	if (unlikely(!stats || !stats->freq_table))
+		return false;
 
 	cur_level = hiu_get_act_dvfs();
-	cur_freq = data->stats->freq_table[cur_level - data->level_offset];
+	if (cur_level < data->level_offset)
+		return false;
+
+	idx = cur_level - data->level_offset;
+	if (idx >= stats->last_level)
+		return false;
+
+	cur_freq = stats->freq_table[idx];
 
 	/*
 	 * If req_freq == boost_threshold, HIU could request turbo boost
@@ -387,9 +400,18 @@ int exynos_hiu_set_freq(unsigned int id, unsigned int req_freq)
 	request_dvfs_on_sr0(req_freq);
 
 	if (data->operation_mode == POLLING_MODE) {
+		u64 start = sched_clock();
+
 		while (!check_hiu_normal_req_done(req_freq) &&
-			!check_hiu_mailbox_err_pending())
+		       !check_hiu_mailbox_err_pending()) {
+			if (sched_clock() - start >= HIU_POLL_TIMEOUT_NS) {
+				pr_warn_ratelimited("exynos-hiu-tb: polling timeout req=%u\n",
+						    req_freq);
+				mutex_unlock(&data->lock);
+				return -ETIMEDOUT;
+			}
 			usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
+		}
 
 		if (check_hiu_mailbox_err_pending()) {
 			hiu_mailbox_err_handler();
@@ -591,14 +613,22 @@ poll:
 	if (data->cur_freq < data->boost_threshold)
 		goto done;
 
-	while (!check_hiu_sr1_irq_pending() &&
-		!check_hiu_mailbox_err_pending()) {
-		mutex_unlock(&data->lock);
-		usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
-		mutex_lock(&data->lock);
+	{
+		u64 start = sched_clock();
 
-		if (data->cur_freq < data->boost_threshold)
-			goto done;
+		while (!check_hiu_sr1_irq_pending() &&
+		       !check_hiu_mailbox_err_pending()) {
+			if (sched_clock() - start >= HIU_POLL_TIMEOUT_NS) {
+				pr_warn_ratelimited("exynos-hiu-tb: loop polling timeout\n");
+				goto done;
+			}
+			mutex_unlock(&data->lock);
+			usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
+			mutex_lock(&data->lock);
+
+			if (data->cur_freq < data->boost_threshold)
+				goto done;
+		}
 	}
 
 	if (check_hiu_mailbox_err_pending()) {
@@ -640,9 +670,16 @@ static void hiu_dummy_request(void)
 	request_dvfs_on_sr0(data->boost_threshold);
 
 	if (data->operation_mode == POLLING_MODE) {
+		u64 start = sched_clock();
+
 		while (!check_hiu_normal_req_done(data->boost_threshold) &&
-			!check_hiu_mailbox_err_pending())
+		       !check_hiu_mailbox_err_pending()) {
+			if (sched_clock() - start >= HIU_POLL_TIMEOUT_NS) {
+				pr_warn_ratelimited("exynos-hiu-tb: dummy polling timeout\n");
+				break;
+			}
 			usleep_range(POLL_PERIOD, 2 * POLL_PERIOD);
+		}
 
 		if (check_hiu_mailbox_err_pending()) {
 			hiu_mailbox_err_handler();

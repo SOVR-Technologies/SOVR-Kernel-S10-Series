@@ -1,1 +1,0 @@
-#define UTS_RELEASE "4.14.357-OpenELA+ELTS-SOVR-3.2-KSU"

@@ -72,6 +72,7 @@ class ELF:
         self.__readelf_path = readelf_path
         self.__sections = OrderedDict()
         self.__symbols = OrderedDict()
+        self.__symbols_by_name = dict()
         self.__relocs = list()
         self.__re_hexdecimal = "\s*[0-9A-Fa-f]+\s*"
         self.__re_sec_name = "\s*[._a-zA-Z]+\s*"
@@ -145,9 +146,14 @@ class ELF:
                     of the real objects
                     """
                     if line[6] not in ("$d", "$x"):
-                        self.__symbols[int(line[0], 16)] = Symbol(addr=int(line[0], 16), size=size, sym_type=line[2],
-                                                                  bind=line[3], visibility=line[4], ndx=line[5],
-                                                                  name=line[6])
+                        addr = int(line[0], 16)
+                        sym = Symbol(addr=addr, size=size, sym_type=line[2],
+                                     bind=line[3], visibility=line[4], ndx=line[5],
+                                     name=line[6])
+                        if line[6] not in self.__symbols_by_name or line[3] == "GLOBAL":
+                            self.__symbols_by_name[line[6]] = sym
+                        if addr not in self.__symbols or (size > 0 and self.__symbols[addr].size == 0):
+                            self.__symbols[addr] = sym
             self.__symbols = OrderedDict(sorted(self.__symbols.items()))
         return self.__symbols
 
@@ -237,9 +243,8 @@ class ELF:
         :return: Symbol() or [Symbol()]
         """
         if isinstance(sym_names, str):
-            for addr, symbol_obj in self.get_symbols().items():
-                if symbol_obj.name == sym_names:
-                    return symbol_obj
+            self.get_symbols()
+            return self.__symbols_by_name.get(sym_names, None)
         elif isinstance(sym_names, list):
             symbols = [self.get_symbol_by_name(sym_name) for sym_name in sym_names]
             return symbols
