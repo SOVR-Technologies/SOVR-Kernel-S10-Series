@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sovr_kernel_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/sovr_kernel_light.png">
+    <img alt="SOVR Kernel" src="assets/sovr_kernel_light.png" width="100%">
+  </picture>
+</p>
+
 # SOVR Kernel — Samsung Galaxy S10 Series (Exynos 9820)
 
 [![Linux Kernel](https://img.shields.io/badge/Linux-4.14.357-blue.svg)](https://kernel.org/)
