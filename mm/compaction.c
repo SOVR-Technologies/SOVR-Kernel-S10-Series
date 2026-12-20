@@ -1377,8 +1377,8 @@ static enum compact_result __compact_finished(struct zone *zone,
 	if (cc->proactive_compaction) {
 		unsigned int score, wmark_low;
 
-		score = fragmentation_score_zone(cc->zone);
-		wmark_low = fragmentation_score_wmark(cc->zone->zone_pgdat, true);
+		score = fragmentation_score_zone(zone);
+		wmark_low = fragmentation_score_wmark(zone->zone_pgdat, true);
 		return (score > wmark_low) ? COMPACT_CONTINUE : COMPACT_SUCCESS;
 	}
 
@@ -2105,7 +2105,7 @@ static void proactive_compact_node(pg_data_t *pgdat)
 			continue;
 
 		cc.zone = zone;
-		compact_zone(&cc, NULL);
+		compact_zone(zone, &cc);
 
 		VM_BUG_ON(!list_empty(&cc.freepages));
 		VM_BUG_ON(!list_empty(&cc.migratepages));
