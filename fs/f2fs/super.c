@@ -1735,8 +1735,10 @@ restore_flag:
 	return err;
 }
 
-static void f2fs_enable_checkpoint(struct f2fs_sb_info *sbi)
+static int f2fs_enable_checkpoint(struct f2fs_sb_info *sbi)
 {
+	int ret;
+
 	mutex_lock(&sbi->gc_mutex);
 	f2fs_dirty_to_prefree(sbi);
 
@@ -1749,7 +1751,12 @@ static void f2fs_enable_checkpoint(struct f2fs_sb_info *sbi)
 			"Failed to initialize F2FS issue_checkpoint_thread");
 	}
 
-	f2fs_sync_fs(sbi->sb, 1);
+	ret = f2fs_sync_fs(sbi->sb, 1);
+	if (ret)
+		f2fs_msg(sbi->sb, KERN_ERR,
+			"%s sync_fs failed, ret: %d", __func__, ret);
+
+	return ret;
 }
 
 static int f2fs_remount(struct vfsmount *mnt, struct super_block *sb,
@@ -1887,7 +1894,9 @@ static int f2fs_remount(struct vfsmount *mnt, struct super_block *sb,
 			if (err)
 				goto restore_gc;
 		} else {
-			f2fs_enable_checkpoint(sbi);
+			err = f2fs_enable_checkpoint(sbi);
+			if (err)
+				goto restore_gc;
 		}
 	}
 
@@ -3665,7 +3674,9 @@ skip_recovery:
 		if (err)
 			goto sync_free_meta;
 	} else if (is_set_ckpt_flags(sbi, CP_DISABLED_FLAG)) {
-		f2fs_enable_checkpoint(sbi);
+		err = f2fs_enable_checkpoint(sbi);
+		if (err)
+			goto sync_free_meta;
 	}
 
 	/*
