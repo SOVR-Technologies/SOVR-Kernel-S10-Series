@@ -2243,7 +2243,10 @@ int xfrm_state_mtu(struct xfrm_state *x, int mtu)
 
 	if (x->km.state == XFRM_STATE_VALID &&
 	    type && type->get_mtu)
-		return type->get_mtu(x, mtu);
+		return max_t(int, 1, type->get_mtu(x, mtu));
+
+	if (mtu <= x->props.header_len)
+		return 1;
 
 	return mtu - x->props.header_len;
 }
