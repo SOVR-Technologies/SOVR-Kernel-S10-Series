@@ -1,6 +1,6 @@
 id=sovr_led
 name=SOVR Hardware Control & LED
-version=v3.3
-versionCode=330
+version=v3.4
+versionCode=340
 author=ruuiii / SOVR Technologies
-description=Panel WebUI integrado en KernelSU: Control RGB del sensor trasero MAX86915 y gestor de Wakelocks.
+description=Panel WebUI integrado en KernelSU: Control RGB del sensor trasero MAX86915, persistencia al iniciar y gestor de Wakelocks.

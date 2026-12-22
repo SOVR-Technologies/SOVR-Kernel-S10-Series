@@ -110,6 +110,7 @@
             <div class="btn btn-purple" onclick="setPreset(140, 0, 160)">🟣 Alerta</div>
             <div class="btn" style="color: #f0f6fc" onclick="testPulse()">⚡ Test Flash</div>
             <div class="btn btn-off" onclick="setPreset(0, 0, 0)">⏹️ Apagar Todo (LED Off)</div>
+            <div class="btn" style="grid-column: span 2; background: #1f6feb; border-color: #388bfd; color: #fff;" onclick="persistLed()">Guardar Color al Iniciar</div>
         </div>
     </div>
 
@@ -146,7 +147,19 @@
         </div>
         <div class="info-row">
             <span class="info-label">Congestión TCP</span>
-            <span class="info-value" id="tcp">BBR + fq</span>
+            <span class="info-value" id="tcp">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">CPUIdle</span>
+            <span class="info-value" id="cpuidle">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Compactación Proactiva</span>
+            <span class="info-value" id="procomp">Cargando...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">SuSFS</span>
+            <span class="info-value" id="susfs">Cargando...</span>
         </div>
     </div>
 
@@ -197,9 +210,24 @@
             }
         }
 
+        function clampByte(v) {
+            const n = parseInt(v, 10);
+            if (isNaN(n)) return 0;
+            return Math.max(0, Math.min(255, n));
+        }
+
         async function applyLed(r, g, b) {
+            const cr = clampByte(r), cg = clampByte(g), cb = clampByte(b);
+            red.value = cr; green.value = cg; blue.value = cb;
             updatePreview();
-            await runShell(`echo ${r} > /sys/class/leds/hrm_red/brightness 2>/dev/null; echo ${g} > /sys/class/leds/hrm_green/brightness 2>/dev/null; echo ${b} > /sys/class/leds/hrm_blue/brightness 2>/dev/null`);
+            await runShell(`printf '%s' ${cr} > /sys/class/leds/hrm_red/brightness 2>/dev/null; printf '%s' ${cg} > /sys/class/leds/hrm_green/brightness 2>/dev/null; printf '%s' ${cb} > /sys/class/leds/hrm_blue/brightness 2>/dev/null`);
+        }
+
+        async function persistLed() {
+            const cr = clampByte(red.value), cg = clampByte(green.value), cb = clampByte(blue.value);
+            await applyLed(cr, cg, cb);
+            await runShell(`mkdir -p /data/adb/modules/sovr_led && printf '%d %d %d\n' ${cr} ${cg} ${cb} > /data/adb/modules/sovr_led/led.conf && chmod 0644 /data/adb/modules/sovr_led/led.conf`);
+            showToast(`Guardado al iniciar: RGB(${cr}, ${cg}, ${cb})`);
         }
 
         red.addEventListener('input', () => applyLed(red.value, green.value, blue.value));
@@ -236,10 +264,15 @@
             }
         }
 
+        function sanitizeWakelocks(raw) {
+            return (raw || "").replace(/[^a-zA-Z0-9_.,:\-\[\] ]/g, "").trim();
+        }
+
         async function saveWakelocks() {
-            const val = document.getElementById('wakelockList').value.trim();
-            await runShell(`echo "${val}" > /sys/module/wakeup/parameters/blocked_wakelocks 2>/dev/null`);
-            showToast("Wakelocks actualizados");
+            const clean = sanitizeWakelocks(document.getElementById('wakelockList').value);
+            document.getElementById('wakelockList').value = clean;
+            await runShell(`printf '%s' '${clean}' > /sys/module/wakeup/parameters/blocked_wakelocks 2>/dev/null && mkdir -p /data/adb/modules/sovr_led && printf '%s\n' '${clean}' > /data/adb/modules/sovr_led/wakelocks.conf && chmod 0644 /data/adb/modules/sovr_led/wakelocks.conf`);
+            showToast("Wakelocks actualizados y guardados");
         }
 
         async function loadSystemInfo() {
@@ -254,9 +287,22 @@
 
             const zram = await runShell("cat /sys/block/zram0/disksize 2>/dev/null");
             if (zram) {
-                const mb = parseInt(zram.trim()) / (1024 * 1024);
+                const mb = Math.round(parseInt(zram.trim(), 10) / (1024 * 1024));
                 document.getElementById('zram').textContent = `${mb} MB [zstd]`;
             }
+
+            const cc = await runShell("sysctl -n net.ipv4.tcp_congestion_control 2>/dev/null");
+            const qd = await runShell("sysctl -n net.core.default_qdisc 2>/dev/null");
+            if (cc || qd) document.getElementById('tcp').textContent = `${(cc || '').trim()} + ${(qd || '').trim()}`;
+
+            const ci = await runShell("cat /sys/devices/system/cpu/cpuidle/current_governor_ro 2>/dev/null");
+            if (ci) document.getElementById('cpuidle').textContent = ci.trim();
+
+            const pc = await runShell("cat /proc/sys/vm/compaction_proactiveness 2>/dev/null");
+            if (pc) document.getElementById('procomp').textContent = `${pc.trim()}%`;
+
+            const sf = await runShell("zcat /proc/config.gz 2>/dev/null | grep -q '^CONFIG_KSU_SUSFS=y' && echo 'v1.5.5 (Activo)' || echo 'Inactivo'");
+            if (sf) document.getElementById('susfs').textContent = sf.trim();
         }
 
         window.onload = () => {

@@ -12,7 +12,7 @@ AK3_DIR = os.path.join(KERNEL_DIR, "anykernel3")
 IMAGE_SRC = os.path.join(KERNEL_DIR, "arch/arm64/boot/Image")
 OUT_WINDOWS_DIR = "/mnt/d/Kernels/SOVR S10/out"
 
-BANNER_TEXT = """==========================================
+BANNER_TEXT = r"""==========================================
     _____ _____  _    _ _____  
    / ____/ __ \ | |  | |  __ \ 
   | (___| |  | || |  | |  _  / 
@@ -21,30 +21,31 @@ BANNER_TEXT = """==========================================
 ==========================================
          S O V R   K E R N E L
     Samsung Galaxy S10 Series (Exynos 9820)
-       Base: 4.14.357-OpenELA ELTS (v3.3)
+       Base: 4.14.357-OpenELA ELTS (v3.4)
 ==========================================
 """
 
 def generate_anykernel_sh(variant="oneui6"):
     if variant == "lineageos":
-        kernel_str = "SOVR Kernel v3.3 (LineageOS / AOSP) - Galaxy S10 Series"
+        kernel_str = "SOVR Kernel v3.4 (LineageOS / AOSP) - Galaxy S10 Series"
         ksu_block = ""
         cmdline_block = "# Preserving LineageOS native cmdline"
     elif variant == "oneui6-noksu":
-        kernel_str = "SOVR Kernel v3.3 (OneUI 6 / No-KSU) - Galaxy S10 Series"
+        kernel_str = "SOVR Kernel v3.4 (OneUI 6 / No-KSU) - Galaxy S10 Series"
         ksu_block = ""
         cmdline_block = """# Preserving One UI 6 native cmdline
 if [ -f "$ramdisk/fstab.exynos9820" ] && [ ! -f "$ramdisk/fstab.default" ]; then
     cp -f "$ramdisk/fstab.exynos9820" "$ramdisk/fstab.default";
 fi;"""
     else: # oneui6 (default)
-        kernel_str = "SOVR Kernel v3.3 (OneUI 6 / Android 14) - Galaxy S10 Series"
+        kernel_str = "SOVR Kernel v3.4 (OneUI 6 / Android 14) - Galaxy S10 Series"
         ksu_block = """
 if [ -d "/data/adb/modules" ]; then
     ui_print "  • Instalando módulo SOVR LED Notifier v2 en KernelSU...";
     mkdir -p /data/adb/modules/sovr_led;
     cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
-    chmod 755 /data/adb/modules/sovr_led/*.sh 2>/dev/null;
+    chmod 755 /data/adb/modules/sovr_led/service.sh 2>/dev/null;
+    chmod 644 /data/adb/modules/sovr_led/module.prop /data/adb/modules/sovr_led/webroot/index.html 2>/dev/null;
 fi;
 """
         cmdline_block = """# Preserving One UI 6 native cmdline
@@ -99,7 +100,7 @@ split_boot;
 ui_print "  • Inyectando SOVR Kernel Image...";
 flash_boot;
 {ksu_block}
-ui_print "  • ¡Instalación de SOVR Kernel v3.3 completada!";
+ui_print "  • ¡Instalación de SOVR Kernel v3.4 completada!";
 ## end boot install
 """
 
@@ -124,14 +125,14 @@ def main():
             variant = "oneui6" 
             
     if variant == "lineageos":
-        zip_name = "SOVR-Kernel-v3.3-LineageOS-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.3 para LineageOS / AOSP (Sin KSU) ===")
+        zip_name = "SOVR-Kernel-v3.4-LineageOS-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.4 para LineageOS / AOSP (Sin KSU) ===")
     elif variant == "oneui6-noksu":
-        zip_name = "SOVR-Kernel-v3.3-OneUI6-NoKSU-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.3 para One UI 6 (Sin KSU - Stock Clean) ===")
+        zip_name = "SOVR-Kernel-v3.4-OneUI6-NoKSU-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.4 para One UI 6 (Sin KSU - Stock Clean) ===")
     else:
-        zip_name = "SOVR-Kernel-v3.3-OneUI6-beyond2lte.zip"
-        print("=== Empaquetando SOVR Kernel v3.3 para One UI 6 (Con KSU Next v3.4.2) ===")
+        zip_name = "SOVR-Kernel-v3.4-OneUI6-beyond2lte.zip"
+        print("=== Empaquetando SOVR Kernel v3.4 para One UI 6 (Con KSU Next v3.4.2 + SuSFS v1.5.5) ===")
     
     if not os.path.isfile(IMAGE_SRC):
         print(f"[-] Error: No se encontró el binario del kernel en {IMAGE_SRC}")
