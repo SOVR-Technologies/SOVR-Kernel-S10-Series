@@ -762,8 +762,8 @@ void sec_debug_set_sysrq_crash(struct task_struct *task)
 				sdn->kernd.sysrq_ptr = sec_debug_get_curr_init_ptr();
 			else
 				sdn->kernd.sysrq_ptr = dbg_snapshot_get_curr_ptr_for_sysrq();
-#endif
 		}
+#endif
 	}
 }
 
