@@ -1289,6 +1289,7 @@ dt_failed:
 	return rc;
 }
 
+#ifdef CONFIG_QBT2000_DEBUG_TIMER
 static void qbt2000_work_func_debug(struct work_struct *work)
 {
 #ifndef QBT2000_AVOID_NOISE
@@ -1308,28 +1309,37 @@ static void qbt2000_work_func_debug(struct work_struct *work)
 		g_data->noise_onoff_flag);
 #endif
 }
+#endif /* CONFIG_QBT2000_DEBUG_TIMER */
 
 static void qbt2000_enable_debug_timer(void)
 {
+	/* SOVR: disabled periodic 10.9s debug timer to stop dmesg spam & wakeups */
+#ifdef CONFIG_QBT2000_DEBUG_TIMER
 	mod_timer(&g_data->dbg_timer,
 		round_jiffies_up(jiffies + FPSENSOR_DEBUG_TIMER_SEC));
+#endif
 }
 
 static void qbt2000_disable_debug_timer(void)
 {
+#ifdef CONFIG_QBT2000_DEBUG_TIMER
 	del_timer_sync(&g_data->dbg_timer);
 	cancel_work_sync(&g_data->work_debug);
+#endif
 }
 
+#ifdef CONFIG_QBT2000_DEBUG_TIMER
 static void qbt2000_timer_func(unsigned long ptr)
 {
 	queue_work(g_data->wq_dbg, &g_data->work_debug);
 	mod_timer(&g_data->dbg_timer,
 		round_jiffies_up(jiffies + FPSENSOR_DEBUG_TIMER_SEC));
 }
+#endif
 
 static int qbt2000_set_timer(struct qbt2000_drvdata *drvdata)
 {
+#ifdef CONFIG_QBT2000_DEBUG_TIMER
 	int rc = 0;
 
 	setup_timer(&drvdata->dbg_timer, qbt2000_timer_func,
@@ -1343,6 +1353,9 @@ static int qbt2000_set_timer(struct qbt2000_drvdata *drvdata)
 	INIT_WORK(&drvdata->work_debug, qbt2000_work_func_debug);
 
 	return rc;
+#else
+	return 0;
+#endif
 }
 
 /**
