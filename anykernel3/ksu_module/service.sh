@@ -37,3 +37,7 @@ if [ -f "$MODDIR/led.conf" ]; then
             ;;
     esac
 fi
+
+# Restore SOVR MM tunables overwritten by One UI 6 init.memory.rc
+[ -w /proc/sys/vm/compaction_proactiveness ] && printf '20' > /proc/sys/vm/compaction_proactiveness 2>/dev/null
+[ -w /proc/sys/vm/watermark_boost_factor ] && printf '15000' > /proc/sys/vm/watermark_boost_factor 2>/dev/null

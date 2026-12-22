@@ -16,7 +16,7 @@ BANNER_TEXT = r"""==========================================
     _____ _____  _    _ _____  
    / ____/ __ \ | |  | |  __ \ 
   | (___| |  | || |  | |  _  / 
-   ____) | |__| |\ \_/ /| | \ \ 
+   \___ \| |__| |\ \_/ /| | \ \ 
   |_____/ \____/  \___/ |_|  \_\
 ==========================================
          S O V R   K E R N E L
@@ -44,8 +44,13 @@ if [ -d "/data/adb/modules" ]; then
     ui_print "  • Instalando módulo SOVR LED Notifier v2 en KernelSU...";
     mkdir -p /data/adb/modules/sovr_led;
     cp -rf $home/ksu_module/* /data/adb/modules/sovr_led/;
-    chmod 755 /data/adb/modules/sovr_led/service.sh 2>/dev/null;
+    chown -R 0:0 /data/adb/modules/sovr_led 2>/dev/null;
+    chmod 755 /data/adb/modules/sovr_led /data/adb/modules/sovr_led/webroot /data/adb/modules/sovr_led/service.sh 2>/dev/null;
     chmod 644 /data/adb/modules/sovr_led/module.prop /data/adb/modules/sovr_led/webroot/index.html 2>/dev/null;
+    [ -d /data/adb/modules/sovr_led/scripts ] && chmod 755 /data/adb/modules/sovr_led/scripts /data/adb/modules/sovr_led/scripts/*.sh 2>/dev/null;
+    for f in config.json led.state profile.state wakelocks.conf led.conf; do
+        [ -f "/data/adb/modules/sovr_led/$f" ] && chmod 644 "/data/adb/modules/sovr_led/$f" 2>/dev/null;
+    done;
 fi;
 """
         cmdline_block = """# Preserving One UI 6 native cmdline
