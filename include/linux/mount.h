@@ -72,6 +72,9 @@ struct vfsmount {
 #endif
 	int mnt_flags;
 	void *data;
+#if defined(CONFIG_KSU_SUSFS) && !defined(__GENKSYMS__)
+	u64 susfs_mnt_id_backup;
+#endif
 } __randomize_layout;
 
 struct file; /* forward dec */

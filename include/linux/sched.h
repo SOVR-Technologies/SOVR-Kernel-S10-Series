@@ -1346,6 +1346,10 @@ struct task_struct {
 	 *
 	 * Do not put anything below here!
 	 */
+#if defined(CONFIG_KSU_SUSFS) && !defined(__GENKSYMS__)
+	u64 susfs_task_state;
+	u64 susfs_last_fake_mnt_id;
+#endif
 };
 
 static inline struct pid *task_pid(struct task_struct *task)
