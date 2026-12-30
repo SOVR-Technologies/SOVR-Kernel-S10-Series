@@ -1016,6 +1016,9 @@ LDFLAGS_BUILD_ID := $(patsubst -Wl$(comma)%,%,\
 KBUILD_LDFLAGS_MODULE += $(LDFLAGS_BUILD_ID)
 ifeq ($(ld-name),lld)
 LDFLAGS += -O3
+ifdef CONFIG_LTO_CLANG
+LDFLAGS += --lto-O3
+endif
 endif
 
 LDFLAGS_vmlinux += $(LDFLAGS_BUILD_ID)
