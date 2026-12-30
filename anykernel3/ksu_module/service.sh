@@ -81,5 +81,7 @@ pin_irq "18500000\.mali|19030000\.decon_f|19050000\.decon_t|sec_ts" "0-5"
 [ -w /proc/sys/net/core/bpf_jit_kallsyms ] && printf '0' > /proc/sys/net/core/bpf_jit_kallsyms 2>/dev/null
 [ -w /proc/sys/net/ipv4/conf/all/send_redirects ] && printf '0' > /proc/sys/net/ipv4/conf/all/send_redirects 2>/dev/null
 [ -w /proc/sys/net/ipv4/conf/default/send_redirects ] && printf '0' > /proc/sys/net/ipv4/conf/default/send_redirects 2>/dev/null
-[ -w /proc/sys/kernel/unprivileged_bpf_disabled ] && printf '1' > /proc/sys/kernel/unprivileged_bpf_disabled 2>/dev/null
+# Keep kernel.unprivileged_bpf_disabled=0 on Linux 4.14 (lacks CAP_BPF): Android 14
+# NetworkStack and netd (libnetd_updatable) require bpf(BPF_OBJ_GET) without
+# CAP_SYS_ADMIN; SELinux Enforcing already blocks BPF access for unprivileged apps.
 [ -w /proc/sys/kernel/modules_disabled ] && printf '1' > /proc/sys/kernel/modules_disabled 2>/dev/null
