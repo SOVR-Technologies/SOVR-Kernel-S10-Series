@@ -3942,6 +3942,7 @@ wl_cfg80211_get_sta_info(struct net_device *dev, char* command, int total_len)
 	struct maclist *assoc_maclist = (struct maclist *)mac_buf;
 
 	BCM_REFERENCE(if_stats);
+	BCM_REFERENCE(bands);
 	/* This Command used during only SoftAP mode. */
 	WL_DBG(("%s\n", command));
 

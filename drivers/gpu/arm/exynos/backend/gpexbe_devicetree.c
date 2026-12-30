@@ -95,10 +95,10 @@ static int read_interactive_info_array(void)
 
 	gpexbe_devicetree_read_u32_array("interactive_info", interactive_info, 3);
 
-	/* SOVR v2.1: Proactive Mali GPU Interactive governor tuning */
-	dt_info.interactive_info.highspeed_clock = 433000; /* 433 MHz proactive boost tier */
-	dt_info.interactive_info.highspeed_load = 80;     /* Boost at 80% load to eliminate frame stutters */
-	dt_info.interactive_info.highspeed_delay = 0;
+	/* SOVR v4.0 Quantum: Balanced Mali-G76 MP12 Interactive governor tuning */
+	dt_info.interactive_info.highspeed_clock = 433000;
+	dt_info.interactive_info.highspeed_load = 85;
+	dt_info.interactive_info.highspeed_delay = 1;
 
 	return 0;
 }
@@ -130,6 +130,11 @@ static int build_clk_table(void)
 		clock_table[row].min_threshold = raw_table[table_idx + 1];
 		clock_table[row].max_threshold = raw_table[table_idx + 2];
 		clock_table[row].down_staycount = raw_table[table_idx + 3];
+		/* SOVR v4.0 Quantum: Trim excessive Mali-G76 upper-tier down_staycount (9/5/5 -> 2/2/1) */
+		if (clock_table[row].clock >= 650000 && clock_table[row].down_staycount > 2)
+			clock_table[row].down_staycount = 2;
+		else if (clock_table[row].clock >= 572000 && clock_table[row].down_staycount > 1)
+			clock_table[row].down_staycount = 1;
 		clock_table[row].mem_freq = raw_table[table_idx + 4];
 		clock_table[row].cpu_little_min_freq = raw_table[table_idx + 5];
 

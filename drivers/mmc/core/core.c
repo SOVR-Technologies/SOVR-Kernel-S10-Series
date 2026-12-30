@@ -1873,9 +1873,12 @@ static void _mmc_detect_change(struct mmc_host *host, unsigned long delay,
 		pm_wakeup_event(mmc_dev(host), 5000);
 
 	host->detect_change = 1;
-	/* wake lock: 500ms */
-	if (!(host->caps & MMC_CAP_NONREMOVABLE))
-		wake_lock_timeout(&host->detect_wake_lock, HZ / 2);
+	/* wake lock: 500ms (100ms for empty-slot non-IRQ polls) */
+	if (!(host->caps & MMC_CAP_NONREMOVABLE)) {
+		unsigned long wl_timeout = (!host->card && !cd_irq) ?
+					   msecs_to_jiffies(100) : HZ / 2;
+		wake_lock_timeout(&host->detect_wake_lock, wl_timeout);
+	}
 	mmc_schedule_delayed_work(&host->detect, delay);
 }
 
@@ -2726,8 +2729,12 @@ void mmc_rescan(struct work_struct *work)
 	mmc_release_host(host);
 
  out:
-	if (!host->rescan_disable)
-		wake_lock_timeout(&host->detect_wake_lock, HZ / 2);
+	if (!host->rescan_disable) {
+		unsigned long wl_timeout = (!host->card &&
+					    !(host->caps & MMC_CAP_NONREMOVABLE)) ?
+					   msecs_to_jiffies(100) : HZ / 2;
+		wake_lock_timeout(&host->detect_wake_lock, wl_timeout);
+	}
 	if (host->caps & MMC_CAP_NEEDS_POLL)
 		mmc_schedule_delayed_work(&host->detect, HZ);
 }

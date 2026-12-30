@@ -456,13 +456,13 @@ module_param(logdump_max_bufsize, int, 0644);
 int logdump_periodic_flush = FALSE;
 module_param(logdump_periodic_flush, int, 0644);
 #ifdef EWP_ECNTRS_LOGGING
-int logdump_ecntr_enable = TRUE;
+int logdump_ecntr_enable = FALSE;
 #else
 int logdump_ecntr_enable = FALSE;
 #endif /* EWP_ECNTRS_LOGGING */
 module_param(logdump_ecntr_enable, int, 0644);
 #ifdef EWP_RTT_LOGGING
-int logdump_rtt_enable = TRUE;
+int logdump_rtt_enable = FALSE;
 #else
 int logdump_rtt_enable = FALSE;
 #endif /* EWP_RTT_LOGGING */

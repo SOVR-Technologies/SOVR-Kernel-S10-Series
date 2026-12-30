@@ -123,7 +123,7 @@ endif
 	# PCIe interrupt affinity control interface
 	DHDCFLAGS += -DSET_PCIE_IRQ_CPU_CORE
 	# ROT and Scan timeout debugging due to Kernel scheduling problem
-	DHDCFLAGS += -DDHD_KERNEL_SCHED_DEBUG
+	#DHDCFLAGS += -DDHD_KERNEL_SCHED_DEBUG
 	# Disable watchdog thread
 	DHDCFLAGS += -DCUSTOM_DHD_WATCHDOG_MS=0
 	# Runtime PM
@@ -161,11 +161,11 @@ DHDCFLAGS += -DSIMPLE_MAC_PRINT
 # Enable wakelock for legacy scan
 DHDCFLAGS += -DDHD_USE_SCAN_WAKELOCK
 # Enable wakelock debug function
-DHDCFLAGS += -DDHD_TRACE_WAKE_LOCK
+#DHDCFLAGS += -DDHD_TRACE_WAKE_LOCK
 # Print out kernel panic point of file and line info when assertion happened
 DHDCFLAGS += -DBCMASSERT_LOG
 # Collect Current Assoc/Reject Status for Big Data logging
-DHDCFLAGS += -DDHD_ENABLE_BIGDATA_LOGGING
+#DHDCFLAGS += -DDHD_ENABLE_BIGDATA_LOGGING
 # Collect roaming related information for Big Data logging
 DHDCFLAGS += -DDHD_PUB_ROAM_EVT
 
@@ -351,7 +351,7 @@ DHDCFLAGS += -DSET_SSID_FAIL_CUSTOM_RC=100
 # AUTH/ASSOC status code extension
 DHDCFLAGS += -DAUTH_ASSOC_STATUS_EXT
 # PKTLOG dump buffer length
-DHDCFLAGS += -DCUSTOM_MULTIPLE_PKTLOG_BUF=4
+DHDCFLAGS += -DCUSTOM_MULTIPLE_PKTLOG_BUF=1
 # 6GHz support
 DHDCFLAGS += -DWL_6G_BAND
 
@@ -797,7 +797,7 @@ ifneq ($(filter y m,$(CONFIG_BCM4375)),)
  DHDCFLAGS += -DWL_DISABLE_HE_P2P
 ifeq ($(CONFIG_WLAN_SOFTAP_HE_ENABLE),y)
  DHDCFLAGS := $(filter-out -DWL_DISABLE_HE_SOFTAP,$(DHDCFLAGS))
- DHDCFLAGS += -DTPUT_DEBUG_DUMP
+ #DHDCFLAGS += -DTPUT_DEBUG_DUMP
 endif
 # tput enhancement for PCIE
 ifeq ($(BUS_IFACE_PCIE),y)
@@ -844,7 +844,7 @@ endif
 endif
 
 # New Features
-  DHDCFLAGS += -DRTT_SUPPORT -DRTT_DEBUG
+  DHDCFLAGS += -DRTT_SUPPORT
   DHDCFLAGS += -DRTT_GEOFENCE_INTERVAL -DRTT_GEOFENCE_CONT
   DHDCFLAGS += -DWL11U -DMFP
   DHDCFLAGS += -DWES_SUPPORT
@@ -945,7 +945,7 @@ endif
   DHDCFLAGS += -DDHD_COMPACT_PKT_LOG
   DHDCFLAGS += -DDHD_STATUS_LOGGING
   DHDCFLAGS += -DBCM_SDC
-  DHDCFLAGS += -DDHD_PKTDUMP_ROAM
+  #DHDCFLAGS += -DDHD_PKTDUMP_ROAM
 # Debug Wakeup pkt reason
   DHDCFLAGS += -DDHD_WAKE_STATUS -DDHD_WAKE_RX_STATUS -DDHD_WAKE_EVENT_STATUS
   DHDCFLAGS += -DDHD_WAKEPKT_DUMP
@@ -958,7 +958,7 @@ endif
 # To send hang evnet for Samsung phone platform
   DHDCFLAGS += -DWL_CFGVENDOR_SEND_HANG_EVENT
 # Enable BIGDATA_SOFTAP
-  DHDCFLAGS += -DBIGDATA_SOFTAP
+  #DHDCFLAGS += -DBIGDATA_SOFTAP
 # Enable DHD_DUMP_MNGR
   DHDCFLAGS += -DDHD_DUMP_MNGR
 # Silent roam
